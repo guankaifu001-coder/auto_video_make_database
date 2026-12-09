@@ -1,6 +1,6 @@
-# 美鹰内容工作台（auto_video_database）
+# 内容工作台（auto_video_database）
 
-面向跨境家居/宠物类目短视频的**选品 → 爆款参考 → 反解 → 素材库 → 组合 → 制作包**内部工作台。前端是纯静态页面（无框架、无构建），后端是 Python 的本地桥与数据流水线；AI 环节采用「人工免费交接即梦」的方式，不依赖付费 API。
+面向跨境家居/类目短视频的**选品 → 爆款参考 → 反解 → 素材库 → 组合 → 制作包**内部工作台。前端是纯静态页面（无框架、无构建），后端是 Python 的本地桥与数据流水线；AI 环节采用「人工免费交接即梦」的方式，不依赖付费 API。
 
 > 内部工具仓库，默认私有。数据快照、密钥、浏览器登录态均不入库（见 `.gitignore`）。
 
@@ -37,7 +37,7 @@ demo/            前端静态应用（studio.mjs 入口，无构建步骤）
   catalog/       商品/候选/反解快照（大文件，不入库；见 catalog/README.md）
   shots/         教程截图
 pipeline/        数据流水线与本地工作流服务（Python）
-connectors/      Kalodata MCP、Miro ASIN 映射、DTC ASIN 知识库、美鹰知识库只读客户端
+connectors/      Kalodata MCP、Miro ASIN 映射、DTC ASIN 知识库、my知识库只读客户端
 browser/         Edge CDP 封装与即梦反解脚本
 backend/         早期可执行画布原型（非当前主线）
 design/          交互设计稿、MVP 范围与接口设计
@@ -70,7 +70,7 @@ python -m pipeline.rebuild_batch --product SF24-0770
 | --- | --- |
 | `.runtime/kalodata.key` 或 `KALODATA_API_KEY` | Kalodata MCP Bearer Key |
 | `.runtime/miro_asin.key` 或 `MIRO_ASIN_KEY` | Miro ASIN 映射与产品主数据 |
-| `.runtime/read-token.txt` 或 `MEIYING_KB_TOKEN` | 美鹰知识库只读 token（`X-Myhome-Token`） |
+| `.runtime/read-token.txt` 或 `MEIYING_KB_TOKEN` | my知识库只读 token（`X-Myhome-Token`） |
 | `DTC_BASE` / `DTC_USER` / `DTC_PASSWORD` | 内网 DTC 产品库（`http://192.168.0.97:8088`） |
 
 复制 `.env.example` 为 `.env` 后按需填写。
