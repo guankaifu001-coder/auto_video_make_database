@@ -1,0 +1,47 @@
+body.canvas-page{margin:0;background:#eef2ef;color:#1f2a24;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;overflow:hidden}
+.cv-top{height:56px;display:flex;align-items:center;gap:18px;padding:0 18px;background:#0f2e25;color:#eaf3ee;position:relative;z-index:5}
+.cv-brand{display:flex;align-items:center;gap:8px;font-size:15px}
+.cv-mark{width:26px;height:26px;border-radius:8px;background:#1b5c46;display:grid;place-items:center;font-weight:700;color:#fff}
+.cv-sub{opacity:.65;font-weight:400}
+.cv-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;overflow:auto}
+.cv-sep{width:1px;height:22px;background:#ffffff2e;margin:0 4px}
+.cv-btn{border:1px solid #ffffff33;background:#ffffff12;color:#eaf3ee;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.cv-btn:hover{background:#ffffff22}
+.cv-btn.is-primary{background:#1fbf8f;border-color:#1fbf8f;color:#06281d;font-weight:600}
+.cv-tip{position:fixed;left:16px;bottom:12px;color:#6b7d74;font-size:12px;z-index:4;pointer-events:none}
+.cv-stage{position:fixed;inset:56px 0 0 0;overflow:hidden;cursor:grab;background:
+  radial-gradient(#cfd9d3 1px,transparent 1px) 0 0/24px 24px,#eef2ef}
+.cv-stage:active{cursor:grabbing}
+.cv-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.cv-edges{position:absolute;left:0;top:0;width:4000px;height:3000px;overflow:visible;pointer-events:none}
+.cv-edge{fill:none;stroke:#1fbf8f;stroke-width:2;stroke-dasharray:6 5;opacity:.85}
+.cv-node{position:absolute;width:300px;background:#fff;border:1px solid #d5e0d9;border-radius:14px;box-shadow:0 8px 22px #0f2e2520;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.cv-node.is-picked{border-color:#1fbf8f;box-shadow:0 0 0 2px #1fbf8f40,0 10px 26px #0f2e2526}
+.cv-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#f5f9f6;border-bottom:1px solid #e3ece6;cursor:grab;user-select:none}
+.cv-kind{font-size:12px;letter-spacing:.04em;color:#3c6b57;font-weight:700}
+.cv-x{border:0;background:transparent;color:#98a8a0;cursor:pointer;font-size:13px}
+.cv-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.cv-line{font-size:12.5px;color:#40534a}
+.cv-img{width:100%;height:120px;object-fit:cover;border-radius:8px;background:#e8efeb}
+.cv-facts{font-size:12px;color:#4a5f54;display:flex;flex-direction:column;gap:3px;max-height:180px;overflow:auto}
+.cv-facts i{font-style:normal;color:#1fbf8f;font-weight:700;margin-right:4px}
+.cv-text,.cv-prompt{width:100%;border:1px solid #d9e4dd;border-radius:8px;padding:8px;font:inherit;font-size:12.5px;resize:vertical;background:#fbfdfc;color:#22332b}
+.cv-text:focus,.cv-prompt:focus{outline:2px solid #1fbf8f55;border-color:#1fbf8f}
+.cv-tag{font-size:11px;color:#7d8f86}
+.cv-foot{display:flex;gap:8px;padding:8px 12px;border-top:1px solid #eef4f0;background:#fbfdfc}
+.cv-mini{border:1px solid #cfe0d6;background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:11.5px;color:#2c5b47;cursor:pointer}
+.cv-mini.on{background:#1fbf8f;border-color:#1fbf8f;color:#06281d;font-weight:600}
+.cv-combo{position:absolute;left:1420px;top:40px;width:320px;background:#0f2e25;color:#eaf3ee;border-radius:16px;box-shadow:0 16px 40px #0f2e2540;border:1px solid #1fbf8f55}
+.cv-combo .cv-head{background:#123a2d;border-color:#1fbf8f33;color:#cfe9dc;cursor:default}
+.cv-combo .cv-kind{color:#9fe3c6}
+.cv-combo .cv-body{gap:10px}
+.cv-slot{display:flex;flex-direction:column;gap:5px}
+.cv-slot label{font-size:11.5px;color:#9fc4b2}
+.cv-slot em{font-size:12px;color:#6e8d7e;font-style:normal}
+.cv-chip{display:inline-block;background:#1b5c46;border:1px solid #2a7a5d;color:#e9fff5;border-radius:999px;padding:3px 10px;font-size:11.5px;cursor:pointer;margin:0 4px 4px 0}
+.cv-time{font-size:12px;color:#9fc4b2;border-top:1px dashed #ffffff1f;padding-top:8px}
+.cv-shots{font-size:12px;color:#40534a;display:flex;flex-direction:column;gap:4px}
+.cv-shots b{color:#1fbf8f}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#0f2e25;color:#eaf3ee;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:20;font-size:13px}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.cv-node{width:260px}.cv-combo{display:none}}

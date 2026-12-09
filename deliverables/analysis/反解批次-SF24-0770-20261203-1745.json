@@ -1,0 +1,434 @@
+{
+  "kind": "meiying_reverse_batch",
+  "schema": "three-frequency-v1",
+  "product": "SF24-0770",
+  "videos": [
+    {
+      "videoId": "7695759515593100577",
+      "url": "https://live.kalowave.cn/video/7695759515593100577.mp4",
+      "title": null
+    },
+    {
+      "videoId": "7639383548134165782",
+      "url": "https://live.kalowave.cn/video/7639383548134165782.mp4",
+      "title": ""
+    }
+  ],
+  "segments": [
+    {
+      "视频": "7695759515593100577",
+      "段": "A",
+      "起": 0,
+      "止": 2.2,
+      "画面": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+      "原文": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "中文": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+      "钩子类型": "情绪",
+      "卖点": "网购沙发实物超出预期、没踩坑，暗含强烈好评",
+      "分级": "S"
+    },
+    {
+      "视频": "7695759515593100577",
+      "段": "C",
+      "起": 2.2,
+      "止": 5.834,
+      "画面": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+      "原文": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "中文": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+      "钩子类型": "场景",
+      "卖点": "L型大尺寸布艺沙发、抱枕套组搭配现成、真实居家颜值高",
+      "分级": "A"
+    },
+    {
+      "视频": "7639383548134165782",
+      "段": "A",
+      "起": 0,
+      "止": 2.2,
+      "画面": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+      "原文": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "中文": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+      "钩子类型": "情绪",
+      "卖点": "网购沙发实物超出预期、没踩坑，暗含强烈好评",
+      "分级": "S"
+    },
+    {
+      "视频": "7639383548134165782",
+      "段": "C",
+      "起": 2.2,
+      "止": 5.834,
+      "画面": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+      "原文": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "中文": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+      "钩子类型": "场景",
+      "卖点": "L型大尺寸布艺沙发、抱枕套组搭配现成、真实居家颜值高",
+      "分级": "A"
+    }
+  ],
+  "hooks": [
+    {
+      "视频": "7695759515593100577",
+      "type": "情绪",
+      "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "text_zh": "心情好，因为我在 ttshop 买沙发没踩坑",
+      "why": "第一人称口语化字幕+转圈得意姿态，把'网购家具没被骗'拍成炫耀式情绪，比硬广更可信，勾起观众好奇沙发实物到底多好看"
+    },
+    {
+      "视频": "7695759515593100577",
+      "type": "文案",
+      "text_en": "buying a sofa off ttshop",
+      "text_zh": "在 ttshop 买沙发",
+      "why": "直接点出平台晒单身份，利用买家秀的真实感降低观众对'网图沙发翻车'的戒备"
+    },
+    {
+      "视频": "7639383548134165782",
+      "type": "情绪",
+      "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "text_zh": "心情好，因为我在 ttshop 买沙发没踩坑",
+      "why": "第一人称口语化字幕+转圈得意姿态，把'网购家具没被骗'拍成炫耀式情绪，比硬广更可信，勾起观众好奇沙发实物到底多好看"
+    },
+    {
+      "视频": "7639383548134165782",
+      "type": "文案",
+      "text_en": "buying a sofa off ttshop",
+      "text_zh": "在 ttshop 买沙发",
+      "why": "直接点出平台晒单身份，利用买家秀的真实感降低观众对'网图沙发翻车'的戒备"
+    }
+  ],
+  "sellingPoints": [
+    {
+      "视频": "7695759515593100577",
+      "text_zh": "沙发实物与网购一致、颜值不踩坑，值得买",
+      "text_en": "didn't get scammed buying a sofa off ttshop",
+      "tier": "S",
+      "audience": "想网购沙发又怕翻车的年轻租房/首次家装人群",
+      "buying_point": "网购家具的安全感与颜值确定性"
+    },
+    {
+      "视频": "7695759515593100577",
+      "text_zh": "L型大尺寸布艺沙发，抱枕套组搭配丰富现成",
+      "text_en": "L-shaped light fabric sofa with coordinated cushion set",
+      "tier": "A",
+      "audience": "小户型客厅布置人群",
+      "buying_point": "大户型感+拿到手就是杂志摆放效果"
+    },
+    {
+      "视频": "7695759515593100577",
+      "text_zh": "真实居家采光与北欧风场景，生活感强",
+      "text_en": "real natural-light Nordic home setting",
+      "tier": "B",
+      "audience": "追求温馨家居氛围的年轻女性",
+      "buying_point": "场景代入，想象自家放进去的样子"
+    },
+    {
+      "视频": "7639383548134165782",
+      "text_zh": "沙发实物与网购一致、颜值不踩坑，值得买",
+      "text_en": "didn't get scammed buying a sofa off ttshop",
+      "tier": "S",
+      "audience": "想网购沙发又怕翻车的年轻租房/首次家装人群",
+      "buying_point": "网购家具的安全感与颜值确定性"
+    },
+    {
+      "视频": "7639383548134165782",
+      "text_zh": "L型大尺寸布艺沙发，抱枕套组搭配丰富现成",
+      "text_en": "L-shaped light fabric sofa with coordinated cushion set",
+      "tier": "A",
+      "audience": "小户型客厅布置人群",
+      "buying_point": "大户型感+拿到手就是杂志摆放效果"
+    },
+    {
+      "视频": "7639383548134165782",
+      "text_zh": "真实居家采光与北欧风场景，生活感强",
+      "text_en": "real natural-light Nordic home setting",
+      "tier": "B",
+      "audience": "追求温馨家居氛围的年轻女性",
+      "buying_point": "场景代入，想象自家放进去的样子"
+    }
+  ],
+  "editPlan": [
+    {
+      "视频": "7695759515593100577",
+      "shot": 1,
+      "start": 0,
+      "end": 2.2,
+      "reuse": "女子在沙发前摆身转圈的情绪钩子开场",
+      "gap": "缺口播讲解、缺人物对沙发的直接评价台词"
+    },
+    {
+      "视频": "7695759515593100577",
+      "shot": 2,
+      "start": 2.2,
+      "end": 5.834,
+      "reuse": "手持横移扫过L型沙发全貌与落地庭院的实景展示",
+      "gap": "缺面料/坐感/储物等功能特写，缺尺寸标注与购买引导"
+    },
+    {
+      "视频": "7639383548134165782",
+      "shot": 1,
+      "start": 0,
+      "end": 2.2,
+      "reuse": "女子在沙发前摆身转圈的情绪钩子开场",
+      "gap": "缺口播讲解、缺人物对沙发的直接评价台词"
+    },
+    {
+      "视频": "7639383548134165782",
+      "shot": 2,
+      "start": 2.2,
+      "end": 5.834,
+      "reuse": "手持横移扫过L型沙发全貌与落地庭院的实景展示",
+      "gap": "缺面料/坐感/储物等功能特写，缺尺寸标注与购买引导"
+    }
+  ],
+  "assets": [
+    {
+      "id": "7695759515593100577-1",
+      "kind": "H",
+      "band": "A",
+      "text": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+      "textLocal": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "picture": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+      "tag": "情绪",
+      "tier": "S",
+      "sourceVideo": "7695759515593100577",
+      "sourceUrl": "https://live.kalowave.cn/video/7695759515593100577.mp4",
+      "sourceStart": 0,
+      "sourceEnd": 2.2
+    },
+    {
+      "id": "7695759515593100577-2",
+      "kind": "C",
+      "band": "C",
+      "text": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+      "textLocal": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "picture": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+      "tag": "场景",
+      "tier": "A",
+      "sourceVideo": "7695759515593100577",
+      "sourceUrl": "https://live.kalowave.cn/video/7695759515593100577.mp4",
+      "sourceStart": 2.2,
+      "sourceEnd": 5.834
+    },
+    {
+      "id": "7639383548134165782-3",
+      "kind": "H",
+      "band": "A",
+      "text": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+      "textLocal": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "picture": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+      "tag": "情绪",
+      "tier": "S",
+      "sourceVideo": "7639383548134165782",
+      "sourceUrl": "https://live.kalowave.cn/video/7639383548134165782.mp4",
+      "sourceStart": 0,
+      "sourceEnd": 2.2
+    },
+    {
+      "id": "7639383548134165782-4",
+      "kind": "C",
+      "band": "C",
+      "text": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+      "textLocal": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "picture": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+      "tag": "场景",
+      "tier": "A",
+      "sourceVideo": "7639383548134165782",
+      "sourceUrl": "https://live.kalowave.cn/video/7639383548134165782.mp4",
+      "sourceStart": 2.2,
+      "sourceEnd": 5.834
+    }
+  ],
+  "builtAt": "2026-12-03T17:45:18",
+  "_bundles": [
+    {
+      "video_id": "7695759515593100577",
+      "video_url": "https://live.kalowave.cn/video/7695759515593100577.mp4",
+      "source": "jimeng.video_reverse_skill",
+      "analysis": {
+        "script_type": "买家卖家秀型",
+        "language": "en",
+        "segments": [
+          {
+            "label": "A",
+            "name": "钩子",
+            "start": 0,
+            "end": 2.2,
+            "visual": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+            "hook_type": "情绪",
+            "selling_point": "网购沙发实物超出预期、没踩坑，暗含强烈好评",
+            "selling_point_tier": "S"
+          },
+          {
+            "label": "C",
+            "name": "信息/卖点",
+            "start": 2.2,
+            "end": 5.834,
+            "visual": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+            "hook_type": "场景",
+            "selling_point": "L型大尺寸布艺沙发、抱枕套组搭配现成、真实居家颜值高",
+            "selling_point_tier": "A"
+          }
+        ],
+        "hooks": [
+          {
+            "type": "情绪",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop 买沙发没踩坑",
+            "why": "第一人称口语化字幕+转圈得意姿态，把'网购家具没被骗'拍成炫耀式情绪，比硬广更可信，勾起观众好奇沙发实物到底多好看"
+          },
+          {
+            "type": "文案",
+            "text_en": "buying a sofa off ttshop",
+            "text_zh": "在 ttshop 买沙发",
+            "why": "直接点出平台晒单身份，利用买家秀的真实感降低观众对'网图沙发翻车'的戒备"
+          }
+        ],
+        "selling_points": [
+          {
+            "text_zh": "沙发实物与网购一致、颜值不踩坑，值得买",
+            "text_en": "didn't get scammed buying a sofa off ttshop",
+            "tier": "S",
+            "audience": "想网购沙发又怕翻车的年轻租房/首次家装人群",
+            "buying_point": "网购家具的安全感与颜值确定性"
+          },
+          {
+            "text_zh": "L型大尺寸布艺沙发，抱枕套组搭配丰富现成",
+            "text_en": "L-shaped light fabric sofa with coordinated cushion set",
+            "tier": "A",
+            "audience": "小户型客厅布置人群",
+            "buying_point": "大户型感+拿到手就是杂志摆放效果"
+          },
+          {
+            "text_zh": "真实居家采光与北欧风场景，生活感强",
+            "text_en": "real natural-light Nordic home setting",
+            "tier": "B",
+            "audience": "追求温馨家居氛围的年轻女性",
+            "buying_point": "场景代入，想象自家放进去的样子"
+          }
+        ],
+        "cta": {
+          "text_en": "",
+          "text_zh": "",
+          "type": "无"
+        },
+        "edit_plan": [
+          {
+            "shot": 1,
+            "start": 0,
+            "end": 2.2,
+            "reuse": "女子在沙发前摆身转圈的情绪钩子开场",
+            "gap": "缺口播讲解、缺人物对沙发的直接评价台词"
+          },
+          {
+            "shot": 2,
+            "start": 2.2,
+            "end": 5.834,
+            "reuse": "手持横移扫过L型沙发全貌与落地庭院的实景展示",
+            "gap": "缺面料/坐感/储物等功能特写，缺尺寸标注与购买引导"
+          }
+        ],
+        "notes": "视频仅5.834秒，不足10秒，按真实时长切分为A(0-2.2s)与C(2.2-5.834s)，无独立B段，且全片无行动号召（CTA为无）；音轨为流行BGM人声演唱而非口播，text_en取自画面居中白色英文字幕；576x1024分辨率有限，面料细节需补充特写。"
+      },
+      "reply_chars": 3569
+    },
+    {
+      "video_id": "7639383548134165782",
+      "video_url": "https://live.kalowave.cn/video/7639383548134165782.mp4",
+      "title": "",
+      "source": "jimeng.video_reverse_skill",
+      "analyzed_at": "2026-12-03T17:40:06",
+      "reply_chars": 3569,
+      "analysis": {
+        "script_type": "买家卖家秀型",
+        "language": "en",
+        "segments": [
+          {
+            "label": "A",
+            "name": "钩子",
+            "start": 0,
+            "end": 2.2,
+            "visual": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+            "hook_type": "情绪",
+            "selling_point": "网购沙发实物超出预期、没踩坑，暗含强烈好评",
+            "selling_point_tier": "S"
+          },
+          {
+            "label": "C",
+            "name": "信息/卖点",
+            "start": 2.2,
+            "end": 5.834,
+            "visual": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+            "hook_type": "场景",
+            "selling_point": "L型大尺寸布艺沙发、抱枕套组搭配现成、真实居家颜值高",
+            "selling_point_tier": "A"
+          }
+        ],
+        "hooks": [
+          {
+            "type": "情绪",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop 买沙发没踩坑",
+            "why": "第一人称口语化字幕+转圈得意姿态，把'网购家具没被骗'拍成炫耀式情绪，比硬广更可信，勾起观众好奇沙发实物到底多好看"
+          },
+          {
+            "type": "文案",
+            "text_en": "buying a sofa off ttshop",
+            "text_zh": "在 ttshop 买沙发",
+            "why": "直接点出平台晒单身份，利用买家秀的真实感降低观众对'网图沙发翻车'的戒备"
+          }
+        ],
+        "selling_points": [
+          {
+            "text_zh": "沙发实物与网购一致、颜值不踩坑，值得买",
+            "text_en": "didn't get scammed buying a sofa off ttshop",
+            "tier": "S",
+            "audience": "想网购沙发又怕翻车的年轻租房/首次家装人群",
+            "buying_point": "网购家具的安全感与颜值确定性"
+          },
+          {
+            "text_zh": "L型大尺寸布艺沙发，抱枕套组搭配丰富现成",
+            "text_en": "L-shaped light fabric sofa with coordinated cushion set",
+            "tier": "A",
+            "audience": "小户型客厅布置人群",
+            "buying_point": "大户型感+拿到手就是杂志摆放效果"
+          },
+          {
+            "text_zh": "真实居家采光与北欧风场景，生活感强",
+            "text_en": "real natural-light Nordic home setting",
+            "tier": "B",
+            "audience": "追求温馨家居氛围的年轻女性",
+            "buying_point": "场景代入，想象自家放进去的样子"
+          }
+        ],
+        "cta": {
+          "text_en": "",
+          "text_zh": "",
+          "type": "无"
+        },
+        "edit_plan": [
+          {
+            "shot": 1,
+            "start": 0,
+            "end": 2.2,
+            "reuse": "女子在沙发前摆身转圈的情绪钩子开场",
+            "gap": "缺口播讲解、缺人物对沙发的直接评价台词"
+          },
+          {
+            "shot": 2,
+            "start": 2.2,
+            "end": 5.834,
+            "reuse": "手持横移扫过L型沙发全貌与落地庭院的实景展示",
+            "gap": "缺面料/坐感/储物等功能特写，缺尺寸标注与购买引导"
+          }
+        ],
+        "notes": "视频仅5.834秒，不足10秒，按真实时长切分为A(0-2.2s)与C(2.2-5.834s)，无独立B段，且全片无行动号召（CTA为无）；音轨为流行BGM人声演唱而非口播，text_en取自画面居中白色英文字幕；576x1024分辨率有限，面料细节需补充特写。"
+      }
+    }
+  ]
+}

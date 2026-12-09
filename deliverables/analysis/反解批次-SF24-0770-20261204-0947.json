@@ -1,0 +1,527 @@
+{
+  "kind": "meiying_reverse_batch",
+  "schema": "three-frequency-v1",
+  "product": "SF24-0770",
+  "videos": [
+    {
+      "videoId": "7679859682655145248",
+      "url": "https://live.kalowave.cn/video/7679859682655145248.mp4",
+      "title": "片长46.2s超过10s，按规则 A=0-4s、B=4-42.2s、C=42.2",
+      "scriptType": "卖点讲解型",
+      "language": "en",
+      "dna": "",
+      "notes": "片长46.2s超过10s，按规则 A=0-4s、B=4-42.2s、C=42.2-46.2s；口播为第一人称英文、ASR全程完整（0.12-46.1s，26句）；全程画面无可见字幕/文字；'a nail fabric'一句ASR存在识别不确定性，结合面料特写与'easy to clean'语境，疑为防刮（耐抓）面料表述；口播'long chase'按语境应为chaise（贵妃榻）；22.8-28.1s口播在讲变床/贵妃榻但画面为材质横移扫景，模块变形实际动作未出现，复刻时需注意声画对位；收尾为软性推荐（this is the one）+补货信息，无明确购买指令、无价格数字、无品牌名，CTA类型按枚举记为无。"
+    }
+  ],
+  "segments": [
+    {
+      "视频": "7679859682655145248",
+      "段": "A",
+      "起": 0,
+      "止": 4,
+      "画面": "女模特光脚站在粉色模块沙发上屈膝挪步保持平衡，随后弯腰拖动带滚轮的粉色脚凳调整位置，毛绒毯随移动垂落扫过地毯",
+      "原文": "This is how you convince your husband to get a pink couch. Was my husband mad that I got a pink couch? No.",
+      "中文": "我就是这么说服老公买粉色沙发的。我买粉色沙发，我老公生气了吗？没有。",
+      "钩子类型": "文案",
+      "卖点": "家庭情景悬念：粉色沙发无需说服，老公不生气",
+      "分级": "S"
+    },
+    {
+      "视频": "7679859682655145248",
+      "段": "B",
+      "起": 4,
+      "止": 42.2,
+      "画面": "依次演示：按压脚凳软垫凹陷回弹、坐上躺平侧躺头枕爱心枕、盘腿张开双臂展示座面宽度、整理毛绒毯、手持扫过毯子抱枕面料与绿植、拉开脚凳到窗边拍平、半躺舒展、微距手抚面料、拉开侧边隐藏储物开口",
+      "原文": "But let me explain. Do you see the squish? And do you see the size? For size reference, I'm 5 foot 2. Why would he be mad? You can't be mad with this couch. It's modular, so we can make it however we want to. Pour this over here. See, it turns into a bed. You can make it have a long chaise. Or scoop this back here. Move this over here and he will not be able to be disappointed. A nail fabric, so it's very easy to clean. There's even pockets for the remotes.",
+      "中文": "听我解释。你看到这个软糯的回弹了吗？再看看这个尺寸。给个参照，我身高1米58（5英尺2）。他怎么会生气呢？这沙发你根本气不起来。它是模块化的，想怎么组合就怎么组合。把这个挪过来。看，它变成一张床。还能加长贵妃榻。或者把这块兜回来。挪到这里，他绝不会失望。防刮面料，非常好清洁。甚至连遥控器都有专属口袋。",
+      "钩子类型": "功能",
+      "卖点": "软糯回弹坐感、以身高1米58为参照的大尺寸、模块化可变床/加贵妃榻、防刮易清洁面料、侧边遥控器储物",
+      "分级": "S"
+    },
+    {
+      "视频": "7679859682655145248",
+      "段": "C",
+      "起": 42.2,
+      "止": 46.2,
+      "画面": "模特半躺靠在沙发上双腿搭着毛绒毯，双手在身前比划讲解，姿态慵懒放松收尾",
+      "原文": "If you want a good, comfortable, affordable couch, this is the one.",
+      "中文": "如果你想要一款舒服又实惠的好沙发，就是它了。",
+      "钩子类型": "营销·促销",
+      "卖点": "舒适+实惠双重定位的收尾推荐，多色可选且刚补货",
+      "分级": "A"
+    }
+  ],
+  "hooks": [
+    {
+      "视频": "7679859682655145248",
+      "type": "文案",
+      "text_en": "This is how you convince your husband to get a pink couch",
+      "text_zh": "我就是这么说服老公买粉色沙发的",
+      "why": "把购买决策包装成家庭小剧场，'说服老公'天然带冲突和站队感，已婚女性观众瞬间代入，想知道结果就必须看下去"
+    },
+    {
+      "视频": "7679859682655145248",
+      "type": "情绪",
+      "text_en": "Was my husband mad that I got a pink couch? No.",
+      "text_zh": "我买粉色沙发老公生气了吗？没有。",
+      "why": "自问自答快速兑现悬念，轻松幽默的语气建立'真实妻子分享'的可信人设，为后面卖点铺平信任"
+    },
+    {
+      "视频": "7679859682655145248",
+      "type": "视觉·生理",
+      "text_en": "Do you see the squish?",
+      "text_zh": "你看到这个软糯的回弹了吗？",
+      "why": "掌压凹陷缓慢回弹的画面直接触发触觉联想，配合站上沙发展示座深，把'软'和'大'变成肉眼证据"
+    }
+  ],
+  "sellingPoints": [
+    {
+      "视频": "7679859682655145248",
+      "text_zh": "软糯回弹坐感，按压可见",
+      "text_en": "Do you see the squish?",
+      "tier": "S",
+      "audience": "追求瘫坐舒适感的年轻女性",
+      "buying_point": "坐下去像被接住，回弹看得见"
+    },
+    {
+      "视频": "7679859682655145248",
+      "text_zh": "模块化自由组合：变床、加长贵妃榻、移动脚凳",
+      "text_en": "It's modular, so we can make it however we want to. See, it turns into a bed.",
+      "tier": "S",
+      "audience": "客厅多用途、常调整布局的小家庭",
+      "buying_point": "一套沙发=沙发+床+贵妃榻，跟着需求变形"
+    },
+    {
+      "视频": "7679859682655145248",
+      "text_zh": "大尺寸座面，以1米58身高为参照",
+      "text_en": "Do you see the size? For size reference, I'm 5 foot 2.",
+      "tier": "A",
+      "audience": "担心网图尺寸缩水的网购用户",
+      "buying_point": "用真人身高对比打消尺寸焦虑"
+    },
+    {
+      "视频": "7679859682655145248",
+      "text_zh": "防刮易清洁面料",
+      "text_en": "A nail fabric, so it's very easy to clean",
+      "tier": "A",
+      "audience": "有宠物或小孩的家庭",
+      "buying_point": "耐抓耐脏，日常好打理"
+    },
+    {
+      "视频": "7679859682655145248",
+      "text_zh": "侧边隐藏储物口袋，遥控器有专属位置",
+      "text_en": "There's even pockets for the remotes",
+      "tier": "B",
+      "audience": "细节控与收纳爱好者",
+      "buying_point": "遥控器不再满沙发找"
+    },
+    {
+      "视频": "7679859682655145248",
+      "text_zh": "高性价比，舒服又实惠",
+      "text_en": "If you want a good, comfortable, affordable couch",
+      "tier": "A",
+      "audience": "预算敏感的首次置家人群",
+      "buying_point": "不花大钱也能买到舒适大牌感"
+    },
+    {
+      "视频": "7679859682655145248",
+      "text_zh": "多色可选，部分颜色刚补货",
+      "text_en": "They just restocked some of the colors. There's actually quite a few to choose from.",
+      "tier": "B",
+      "audience": "纠结配色、担心断货的买家",
+      "buying_point": "配色选择多+补货制造'现在不买又要等'的紧迫感"
+    }
+  ],
+  "editPlan": [
+    {
+      "视频": "7679859682655145248",
+      "shot": 1,
+      "start": 0,
+      "end": 2.7,
+      "reuse": "站上沙发挪步展示座面+家庭情景钩子口播",
+      "gap": "缺老公出镜的呼应镜头"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 2,
+      "start": 2.7,
+      "end": 7.3,
+      "reuse": "拉开/推回滚轮脚凳的连贯滑动",
+      "gap": "缺滚轮底部特写"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 3,
+      "start": 7.3,
+      "end": 9.6,
+      "reuse": "掌压软垫凹陷回弹特写演示",
+      "gap": "缺回弹慢动作版本"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 4,
+      "start": 9.6,
+      "end": 11.6,
+      "reuse": "坐下抬腿搭脚凳躺平",
+      "gap": "缺座深尺寸标注"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 5,
+      "start": 11.6,
+      "end": 13.8,
+      "reuse": "侧躺头枕爱心枕的慵懒构图",
+      "gap": "缺夜晚氛围版本"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 6,
+      "start": 13.8,
+      "end": 17.4,
+      "reuse": "躺姿猛起站到地毯+身高参照口播",
+      "gap": "缺身高标尺图形"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 7,
+      "start": 17.4,
+      "end": 21.4,
+      "reuse": "盘腿张开双臂展示横向宽度",
+      "gap": "缺俯视全景宽度对比"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 8,
+      "start": 21.4,
+      "end": 22.8,
+      "reuse": "整理脚凳毛绒毯",
+      "gap": "缺毯子材质特写"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 9,
+      "start": 22.8,
+      "end": 28.1,
+      "reuse": "手持横移扫毯子/抱枕/绿植/地毯软装细节",
+      "gap": "缺模块变床与加贵妃榻的实际操作画面（口播已讲）"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 10,
+      "start": 28.1,
+      "end": 31.2,
+      "reuse": "再次拉开脚凳到窗边+拍平软垫",
+      "gap": "缺脚凳单独作为坐具的画面"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 11,
+      "start": 31.2,
+      "end": 33.8,
+      "reuse": "半躺一臂舒展的放松构图",
+      "gap": "缺承托结构细节"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 12,
+      "start": 33.8,
+      "end": 36.1,
+      "reuse": "手抚面料微距+易清洁口播",
+      "gap": "缺泼水/防刮实测画面"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 13,
+      "start": 36.1,
+      "end": 38.4,
+      "reuse": "拉开侧边储物开口微距",
+      "gap": "缺放入遥控器的完整动作"
+    },
+    {
+      "视频": "7679859682655145248",
+      "shot": 14,
+      "start": 38.4,
+      "end": 46.2,
+      "reuse": "半躺比划讲解收尾+价格定位推荐",
+      "gap": "缺品牌logo/价格牌/购买链接引导画面"
+    }
+  ],
+  "assets": [
+    {
+      "id": "7679859682655145248-1",
+      "kind": "H",
+      "band": "A",
+      "text": "我就是这么说服老公买粉色沙发的。我买粉色沙发，我老公生气了吗？没有。",
+      "textLocal": "This is how you convince your husband to get a pink couch. Was my husband mad that I got a pink couch? No.",
+      "picture": "女模特光脚站在粉色模块沙发上屈膝挪步保持平衡，随后弯腰拖动带滚轮的粉色脚凳调整位置，毛绒毯随移动垂落扫过地毯",
+      "tag": "文案",
+      "tier": "S",
+      "sourceVideo": "7679859682655145248",
+      "sourceUrl": "https://live.kalowave.cn/video/7679859682655145248.mp4",
+      "sourceStart": 0,
+      "sourceEnd": 4
+    },
+    {
+      "id": "7679859682655145248-2",
+      "kind": "S",
+      "band": "B",
+      "text": "听我解释。你看到这个软糯的回弹了吗？再看看这个尺寸。给个参照，我身高1米58（5英尺2）。他怎么会生气呢？这沙发你根本气不起来。它是模块化的，想怎么组合就怎么组合。把这个挪过来。看，它变成一张床。还能加长贵妃榻。或者把这块兜回来。挪到这里，他绝不会失望。防刮面料，非常好清洁。甚至连遥控器都有专属口袋。",
+      "textLocal": "But let me explain. Do you see the squish? And do you see the size? For size reference, I'm 5 foot 2. Why would he be mad? You can't be mad with this couch. It's modular, so we can make it however we want to. Pour this over here. See, it turns into a bed. You can make it have a long chaise. Or scoop this back here. Move this over here and he will not be able to be disappointed. A nail fabric, so it's very easy to clean. There's even pockets for the remotes.",
+      "picture": "依次演示：按压脚凳软垫凹陷回弹、坐上躺平侧躺头枕爱心枕、盘腿张开双臂展示座面宽度、整理毛绒毯、手持扫过毯子抱枕面料与绿植、拉开脚凳到窗边拍平、半躺舒展、微距手抚面料、拉开侧边隐藏储物开口",
+      "tag": "功能",
+      "tier": "S",
+      "sourceVideo": "7679859682655145248",
+      "sourceUrl": "https://live.kalowave.cn/video/7679859682655145248.mp4",
+      "sourceStart": 4,
+      "sourceEnd": 42.2
+    },
+    {
+      "id": "7679859682655145248-3",
+      "kind": "C",
+      "band": "C",
+      "text": "如果你想要一款舒服又实惠的好沙发，就是它了。",
+      "textLocal": "If you want a good, comfortable, affordable couch, this is the one.",
+      "picture": "模特半躺靠在沙发上双腿搭着毛绒毯，双手在身前比划讲解，姿态慵懒放松收尾",
+      "tag": "营销·促销",
+      "tier": "A",
+      "sourceVideo": "7679859682655145248",
+      "sourceUrl": "https://live.kalowave.cn/video/7679859682655145248.mp4",
+      "sourceStart": 42.2,
+      "sourceEnd": 46.2
+    }
+  ],
+  "builtAt": "2026-12-04T09:47:10",
+  "_bundles": [
+    {
+      "video_id": "7679859682655145248",
+      "video_url": "https://live.kalowave.cn/video/7679859682655145248.mp4",
+      "title": "",
+      "source": "jimeng.video_reverse_skill",
+      "analyzed_at": "2026-12-04T09:47:10",
+      "reply_chars": 9176,
+      "md5": "",
+      "duplicate_of": "",
+      "ok": true,
+      "failed_reason": "",
+      "analysis": {
+        "script_type": "卖点讲解型",
+        "language": "en",
+        "segments": [
+          {
+            "label": "A",
+            "name": "钩子",
+            "start": 0,
+            "end": 4,
+            "visual": "女模特光脚站在粉色模块沙发上屈膝挪步保持平衡，随后弯腰拖动带滚轮的粉色脚凳调整位置，毛绒毯随移动垂落扫过地毯",
+            "text_en": "This is how you convince your husband to get a pink couch. Was my husband mad that I got a pink couch? No.",
+            "text_zh": "我就是这么说服老公买粉色沙发的。我买粉色沙发，我老公生气了吗？没有。",
+            "hook_type": "文案",
+            "selling_point": "家庭情景悬念：粉色沙发无需说服，老公不生气",
+            "selling_point_tier": "S"
+          },
+          {
+            "label": "B",
+            "name": "信息/卖点",
+            "start": 4,
+            "end": 42.2,
+            "visual": "依次演示：按压脚凳软垫凹陷回弹、坐上躺平侧躺头枕爱心枕、盘腿张开双臂展示座面宽度、整理毛绒毯、手持扫过毯子抱枕面料与绿植、拉开脚凳到窗边拍平、半躺舒展、微距手抚面料、拉开侧边隐藏储物开口",
+            "text_en": "But let me explain. Do you see the squish? And do you see the size? For size reference, I'm 5 foot 2. Why would he be mad? You can't be mad with this couch. It's modular, so we can make it however we want to. Pour this over here. See, it turns into a bed. You can make it have a long chaise. Or scoop this back here. Move this over here and he will not be able to be disappointed. A nail fabric, so it's very easy to clean. There's even pockets for the remotes.",
+            "text_zh": "听我解释。你看到这个软糯的回弹了吗？再看看这个尺寸。给个参照，我身高1米58（5英尺2）。他怎么会生气呢？这沙发你根本气不起来。它是模块化的，想怎么组合就怎么组合。把这个挪过来。看，它变成一张床。还能加长贵妃榻。或者把这块兜回来。挪到这里，他绝不会失望。防刮面料，非常好清洁。甚至连遥控器都有专属口袋。",
+            "hook_type": "功能",
+            "selling_point": "软糯回弹坐感、以身高1米58为参照的大尺寸、模块化可变床/加贵妃榻、防刮易清洁面料、侧边遥控器储物",
+            "selling_point_tier": "S"
+          },
+          {
+            "label": "C",
+            "name": "行动号召",
+            "start": 42.2,
+            "end": 46.2,
+            "visual": "模特半躺靠在沙发上双腿搭着毛绒毯，双手在身前比划讲解，姿态慵懒放松收尾",
+            "text_en": "If you want a good, comfortable, affordable couch, this is the one.",
+            "text_zh": "如果你想要一款舒服又实惠的好沙发，就是它了。",
+            "hook_type": "营销·促销",
+            "selling_point": "舒适+实惠双重定位的收尾推荐，多色可选且刚补货",
+            "selling_point_tier": "A"
+          }
+        ],
+        "hooks": [
+          {
+            "type": "文案",
+            "text_en": "This is how you convince your husband to get a pink couch",
+            "text_zh": "我就是这么说服老公买粉色沙发的",
+            "why": "把购买决策包装成家庭小剧场，'说服老公'天然带冲突和站队感，已婚女性观众瞬间代入，想知道结果就必须看下去"
+          },
+          {
+            "type": "情绪",
+            "text_en": "Was my husband mad that I got a pink couch? No.",
+            "text_zh": "我买粉色沙发老公生气了吗？没有。",
+            "why": "自问自答快速兑现悬念，轻松幽默的语气建立'真实妻子分享'的可信人设，为后面卖点铺平信任"
+          },
+          {
+            "type": "视觉·生理",
+            "text_en": "Do you see the squish?",
+            "text_zh": "你看到这个软糯的回弹了吗？",
+            "why": "掌压凹陷缓慢回弹的画面直接触发触觉联想，配合站上沙发展示座深，把'软'和'大'变成肉眼证据"
+          }
+        ],
+        "selling_points": [
+          {
+            "text_zh": "软糯回弹坐感，按压可见",
+            "text_en": "Do you see the squish?",
+            "tier": "S",
+            "audience": "追求瘫坐舒适感的年轻女性",
+            "buying_point": "坐下去像被接住，回弹看得见"
+          },
+          {
+            "text_zh": "模块化自由组合：变床、加长贵妃榻、移动脚凳",
+            "text_en": "It's modular, so we can make it however we want to. See, it turns into a bed.",
+            "tier": "S",
+            "audience": "客厅多用途、常调整布局的小家庭",
+            "buying_point": "一套沙发=沙发+床+贵妃榻，跟着需求变形"
+          },
+          {
+            "text_zh": "大尺寸座面，以1米58身高为参照",
+            "text_en": "Do you see the size? For size reference, I'm 5 foot 2.",
+            "tier": "A",
+            "audience": "担心网图尺寸缩水的网购用户",
+            "buying_point": "用真人身高对比打消尺寸焦虑"
+          },
+          {
+            "text_zh": "防刮易清洁面料",
+            "text_en": "A nail fabric, so it's very easy to clean",
+            "tier": "A",
+            "audience": "有宠物或小孩的家庭",
+            "buying_point": "耐抓耐脏，日常好打理"
+          },
+          {
+            "text_zh": "侧边隐藏储物口袋，遥控器有专属位置",
+            "text_en": "There's even pockets for the remotes",
+            "tier": "B",
+            "audience": "细节控与收纳爱好者",
+            "buying_point": "遥控器不再满沙发找"
+          },
+          {
+            "text_zh": "高性价比，舒服又实惠",
+            "text_en": "If you want a good, comfortable, affordable couch",
+            "tier": "A",
+            "audience": "预算敏感的首次置家人群",
+            "buying_point": "不花大钱也能买到舒适大牌感"
+          },
+          {
+            "text_zh": "多色可选，部分颜色刚补货",
+            "text_en": "They just restocked some of the colors. There's actually quite a few to choose from.",
+            "tier": "B",
+            "audience": "纠结配色、担心断货的买家",
+            "buying_point": "配色选择多+补货制造'现在不买又要等'的紧迫感"
+          }
+        ],
+        "cta": {
+          "text_en": "If you want a good, comfortable, affordable couch, this is the one.",
+          "text_zh": "如果你想要一款舒服又实惠的好沙发，就是它了。",
+          "type": "无"
+        },
+        "edit_plan": [
+          {
+            "shot": 1,
+            "start": 0,
+            "end": 2.7,
+            "reuse": "站上沙发挪步展示座面+家庭情景钩子口播",
+            "gap": "缺老公出镜的呼应镜头"
+          },
+          {
+            "shot": 2,
+            "start": 2.7,
+            "end": 7.3,
+            "reuse": "拉开/推回滚轮脚凳的连贯滑动",
+            "gap": "缺滚轮底部特写"
+          },
+          {
+            "shot": 3,
+            "start": 7.3,
+            "end": 9.6,
+            "reuse": "掌压软垫凹陷回弹特写演示",
+            "gap": "缺回弹慢动作版本"
+          },
+          {
+            "shot": 4,
+            "start": 9.6,
+            "end": 11.6,
+            "reuse": "坐下抬腿搭脚凳躺平",
+            "gap": "缺座深尺寸标注"
+          },
+          {
+            "shot": 5,
+            "start": 11.6,
+            "end": 13.8,
+            "reuse": "侧躺头枕爱心枕的慵懒构图",
+            "gap": "缺夜晚氛围版本"
+          },
+          {
+            "shot": 6,
+            "start": 13.8,
+            "end": 17.4,
+            "reuse": "躺姿猛起站到地毯+身高参照口播",
+            "gap": "缺身高标尺图形"
+          },
+          {
+            "shot": 7,
+            "start": 17.4,
+            "end": 21.4,
+            "reuse": "盘腿张开双臂展示横向宽度",
+            "gap": "缺俯视全景宽度对比"
+          },
+          {
+            "shot": 8,
+            "start": 21.4,
+            "end": 22.8,
+            "reuse": "整理脚凳毛绒毯",
+            "gap": "缺毯子材质特写"
+          },
+          {
+            "shot": 9,
+            "start": 22.8,
+            "end": 28.1,
+            "reuse": "手持横移扫毯子/抱枕/绿植/地毯软装细节",
+            "gap": "缺模块变床与加贵妃榻的实际操作画面（口播已讲）"
+          },
+          {
+            "shot": 10,
+            "start": 28.1,
+            "end": 31.2,
+            "reuse": "再次拉开脚凳到窗边+拍平软垫",
+            "gap": "缺脚凳单独作为坐具的画面"
+          },
+          {
+            "shot": 11,
+            "start": 31.2,
+            "end": 33.8,
+            "reuse": "半躺一臂舒展的放松构图",
+            "gap": "缺承托结构细节"
+          },
+          {
+            "shot": 12,
+            "start": 33.8,
+            "end": 36.1,
+            "reuse": "手抚面料微距+易清洁口播",
+            "gap": "缺泼水/防刮实测画面"
+          },
+          {
+            "shot": 13,
+            "start": 36.1,
+            "end": 38.4,
+            "reuse": "拉开侧边储物开口微距",
+            "gap": "缺放入遥控器的完整动作"
+          },
+          {
+            "shot": 14,
+            "start": 38.4,
+            "end": 46.2,
+            "reuse": "半躺比划讲解收尾+价格定位推荐",
+            "gap": "缺品牌logo/价格牌/购买链接引导画面"
+          }
+        ],
+        "notes": "片长46.2s超过10s，按规则 A=0-4s、B=4-42.2s、C=42.2-46.2s；口播为第一人称英文、ASR全程完整（0.12-46.1s，26句）；全程画面无可见字幕/文字；'a nail fabric'一句ASR存在识别不确定性，结合面料特写与'easy to clean'语境，疑为防刮（耐抓）面料表述；口播'long chase'按语境应为chaise（贵妃榻）；22.8-28.1s口播在讲变床/贵妃榻但画面为材质横移扫景，模块变形实际动作未出现，复刻时需注意声画对位；收尾为软性推荐（this is the one）+补货信息，无明确购买指令、无价格数字、无品牌名，CTA类型按枚举记为无。"
+      }
+    }
+  ]
+}

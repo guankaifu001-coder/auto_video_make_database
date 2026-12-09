@@ -1,0 +1,262 @@
+{
+  "schema": "video_analysis_normalized_v1",
+  "created_at": "2026-12-01",
+  "source": {
+    "video_id": "7709047852214799638",
+    "url": "https://live.kalowave.cn/video/7709047852214799638.mp4",
+    "original_input_cleanup": "移除粘贴链接尾部混入的svg视频反解；未更改视频ID。",
+    "input_type": "user_pasted_analysis",
+    "independently_watched": false,
+    "reported_metadata": {
+      "duration_seconds": 10.026,
+      "ratio": "9:16",
+      "width": 576,
+      "height": 1024,
+      "metadata_verified": false
+    }
+  },
+  "product_reported": "L型布艺软包靠背金属床架",
+  "claims_status": "原文中的可确认是反解结果自述，尚未独立核实",
+  "dna_summary": {
+    "reported_style": "暖调低饱和北欧简约卧室，平顶与阁楼两场景",
+    "reported_editing": "5镜头硬切，功能蒙太奇，末段拉远",
+    "reported_audio": "无人声、无BGM；操作拟音",
+    "audio_verified": false,
+    "generation_instruction_policy": "拆解记录不固定生成模型，也不自动补拟音"
+  },
+  "shots": [
+    {
+      "id": "SHOT01",
+      "start": 0,
+      "end": 2,
+      "visual": "两名体验者在床架两侧推合床底抽屉，内部可见织物与玩偶。",
+      "camera": "平视固定全景",
+      "audio_reported": "滚轮声、布料摩擦声"
+    },
+    {
+      "id": "SHOT02",
+      "start": 2,
+      "end": 3,
+      "visual": "硬切铺好床品的状态，女性抚平蓝色盖毯。",
+      "camera": "固定全景",
+      "audio_reported": "织物摩擦声"
+    },
+    {
+      "id": "SHOT03",
+      "start": 3,
+      "end": 5,
+      "visual": "床头台面近景，手拂台面、接线至手机、屏幕出现充电图形；灯色由暖黄切为青绿。",
+      "camera": "近俯特写，焦点转移",
+      "audio_reported": "台面触碰与电子提示声"
+    },
+    {
+      "id": "SHOT04",
+      "start": 5,
+      "end": 7,
+      "visual": "织带拉手外拉床底抽屉，可见网篮、收纳物及床体边框。",
+      "camera": "低角度特写",
+      "audio_reported": "滑动与织带牵拉声"
+    },
+    {
+      "id": "SHOT05",
+      "start": 7,
+      "end": 10.026,
+      "visual": "阁楼场景女性阅读，床底抽屉拉开，灯呈冰蓝，男性入画展示床体。",
+      "camera": "斜俯拉远全景",
+      "audio_reported": "翻书与脚步声"
+    }
+  ],
+  "assets": [
+    {
+      "id": "H-7709047852214799638-01",
+      "kind": "H",
+      "title": "功能动作前置：双人推合床底抽屉",
+      "source_shots": [
+        "SHOT01"
+      ],
+      "ranges": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "classification": "功能钩子候选",
+      "evidence": "开场即有抽屉推合动作与收纳物。",
+      "performance_status": "未验证传播效果",
+      "inferred_claims": [],
+      "source_video_id": "7709047852214799638",
+      "origin": "user_provided_jimeng_analysis",
+      "review_status": "pending_original_video_review",
+      "product_adaptation_status": "not_adapted",
+      "product_fact_ids": []
+    },
+    {
+      "id": "S-7709047852214799638-01",
+      "kind": "S",
+      "title": "床底抽屉推拉与收纳展示",
+      "source_shots": [
+        "SHOT01",
+        "SHOT04"
+      ],
+      "ranges": [
+        {
+          "start": 0,
+          "end": 2
+        },
+        {
+          "start": 5,
+          "end": 7
+        }
+      ],
+      "classification": "B1使用场景 / B3证据链",
+      "evidence": "推合、外拉、拉手和内部收纳物的画面。",
+      "audience_hypothesis": "有床下收纳需求的用户",
+      "benefit_hypothesis": "便于整理物品",
+      "inferred_claims": [
+        "静音",
+        "大容量",
+        "顺滑性能"
+      ],
+      "verification_needed": "性能需产品资料或测试；片段运动只能支持“可推拉”，不能直接证明静音或容量。",
+      "source_video_id": "7709047852214799638",
+      "origin": "user_provided_jimeng_analysis",
+      "review_status": "pending_original_video_review",
+      "product_adaptation_status": "not_adapted",
+      "product_fact_ids": []
+    },
+    {
+      "id": "S-7709047852214799638-02",
+      "kind": "S",
+      "title": "铺好床品后的整体外观展示",
+      "source_shots": [
+        "SHOT02"
+      ],
+      "ranges": [
+        {
+          "start": 2,
+          "end": 3
+        }
+      ],
+      "classification": "B4美好呈现",
+      "evidence": "完整床品、盖毯抚平动作。",
+      "audience_hypothesis": "关注卧室布置的用户",
+      "benefit_hypothesis": "呈现卧室布置效果",
+      "inferred_claims": [
+        "舒适",
+        "治愈"
+      ],
+      "verification_needed": "这是外观与氛围表达，不是床垫舒适性或睡眠功效证据。",
+      "source_video_id": "7709047852214799638",
+      "origin": "user_provided_jimeng_analysis",
+      "review_status": "pending_original_video_review",
+      "product_adaptation_status": "not_adapted",
+      "product_fact_ids": []
+    },
+    {
+      "id": "S-7709047852214799638-03",
+      "kind": "S",
+      "title": "床头置物、接线与灯色变化展示",
+      "source_shots": [
+        "SHOT03"
+      ],
+      "ranges": [
+        {
+          "start": 3,
+          "end": 5
+        }
+      ],
+      "classification": "B3证据链",
+      "evidence": "台面、面板、手机支架、接线动作、屏幕充电图形和灯色变化。",
+      "audience_hypothesis": "有床边置物和手机充电需求的用户",
+      "benefit_hypothesis": "床边使用便利",
+      "inferred_claims": [
+        "USB/Type-C接口具体类型",
+        "充电协议和功率",
+        "不堆线"
+      ],
+      "suggested_children": [
+        "床头置物/手机放置",
+        "接线与充电图形",
+        "灯光颜色变化"
+      ],
+      "verification_needed": "接口类型、功率与协议由说明书/属性核实；多个功能可共享同一片段，不应虚增独立镜头时长。",
+      "source_video_id": "7709047852214799638",
+      "origin": "user_provided_jimeng_analysis",
+      "review_status": "pending_original_video_review",
+      "product_adaptation_status": "not_adapted",
+      "product_fact_ids": []
+    },
+    {
+      "id": "S-7709047852214799638-04",
+      "kind": "S",
+      "title": "阁楼阅读场景与冰蓝灯光展示",
+      "source_shots": [
+        "SHOT05"
+      ],
+      "ranges": [
+        {
+          "start": 7,
+          "end": 10.026
+        }
+      ],
+      "classification": "B1使用场景 / B4美好呈现",
+      "evidence": "阁楼卧室、阅读动作、冰蓝灯光、抽屉外拉。",
+      "audience_hypothesis": "关注卧室使用氛围的用户",
+      "benefit_hypothesis": "阅读生活场景的视觉表达",
+      "inferred_claims": [
+        "空间百搭",
+        "适配多种户型",
+        "支持更多灯光模式"
+      ],
+      "suggested_children": [
+        "阅读生活场景",
+        "冰蓝灯光外观"
+      ],
+      "verification_needed": "单一阁楼场景不能证明所有户型适配；仅保留报告中出现的颜色，不推断模式总数。",
+      "source_video_id": "7709047852214799638",
+      "origin": "user_provided_jimeng_analysis",
+      "review_status": "pending_original_video_review",
+      "product_adaptation_status": "not_adapted",
+      "product_fact_ids": []
+    },
+    {
+      "id": "C-7709047852214799638-01",
+      "kind": "C",
+      "title": "阅读生活场景收束",
+      "source_shots": [
+        "SHOT05"
+      ],
+      "ranges": [
+        {
+          "start": 7,
+          "end": 10.026
+        }
+      ],
+      "classification": "生活方式收尾",
+      "evidence": "阅读与展示床体画面延续到结束。",
+      "has_ending_scene": true,
+      "has_explicit_cta": false,
+      "cta_text": null,
+      "cutoff_note": "反解文本报告男性展示动作进行中结束；不能据此认定已有稳定定格。",
+      "inferred_claims": [],
+      "source_video_id": "7709047852214799638",
+      "origin": "user_provided_jimeng_analysis",
+      "review_status": "pending_original_video_review",
+      "product_adaptation_status": "not_adapted",
+      "product_fact_ids": []
+    }
+  ],
+  "counts": {
+    "hook_candidates": 1,
+    "selling_point_groups": 4,
+    "ending_scenes": 1,
+    "explicit_ctas": 0
+  },
+  "notes": [
+    "SHOT01同时被钩子与卖点引用；SHOT05同时被卖点与收尾引用。组合时应去重或重新分配镜头，原片总长不能重复累加。",
+    "S01是两个不连续区间，不得合并为0–7秒。",
+    "合并卖点可进一步拆成子单元，子单元继续共享来源片段。",
+    "候选可入库保存，但未原片校对、未映射我方SKU，不标记生成就绪。",
+    "原文中“静音滚轮”等由推断进入基础信息可确认字段，需在正式导入时降为待核实。"
+  ]
+}

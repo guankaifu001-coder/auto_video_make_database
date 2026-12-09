@@ -1,0 +1,856 @@
+{
+  "kind": "meiying_reverse_batch",
+  "schema": "three-frequency-v1",
+  "product": "SF24-0770",
+  "videos": [
+    {
+      "videoId": "7697273203726535958",
+      "url": "https://live.kalowave.cn/video/7697273203726535958.mp4",
+      "title": "反解参考 · 7697273203726535958",
+      "scriptType": "生活场景型",
+      "language": "en",
+      "dna": "",
+      "notes": "音轨为英文BGM人声演唱（歌词 anywhere everywhere / baby it's your world），非口播；text_en 取自画面上半段居中白色英文字幕原文，COMFRIER 为原字幕拼写、保留原样；全片无人物出镜、无CTA与促销信息；片长14.534s超过10s，按规则 A=0-4s、B=4-10.534s、C=10.534-14.534s；576x1024分辨率有限，织物纹理细节建议补充特写素材。"
+    },
+    {
+      "videoId": "7695759515593100577",
+      "url": "https://live.kalowave.cn/video/7695759515593100577.mp4",
+      "title": "反解参考 · 7695759515593100577",
+      "scriptType": "买家卖家秀型",
+      "language": "en",
+      "dna": "",
+      "notes": "视频仅5.834秒，不足10秒，按真实时长切分为A(0-2.2s)与C(2.2-5.834s)，无独立B段，且全片无行动号召（CTA为无）；音轨为流行BGM人声演唱而非口播，text_en取自画面居中白色英文字幕；576x1024分辨率有限，面料细节需补充特写。"
+    },
+    {
+      "videoId": "7697592624085044502",
+      "url": "https://live.kalowave.cn/video/7697592624085044502.mp4",
+      "title": "反解参考 · 7697592624085044502",
+      "scriptType": "卖点讲解型",
+      "language": "en",
+      "dna": "",
+      "notes": "片长19.5s超过10s，按规则 A=0-4s、B=4-15.5s、C=15.5-19.5s；口播为第一人称英文、ASR完整可信（1.28-19.34s连续），无独立BGM证据；C段首句 'It works brilliantly for lounging' 实际自15.16s起、略早于C段边界0.34s；左上角常驻字幕含引号与emoji（93\"、☁️）；全片无CTA与价格信息；576x1024分辨率有限，面料与滚轮细节建议补特写。"
+    }
+  ],
+  "segments": [
+    {
+      "视频": "7697273203726535958",
+      "段": "A",
+      "起": 0,
+      "止": 4,
+      "画面": "粉紫暖调客厅左区右摇开场：黑框挂钟、暖光水族缸、竖栅格边几依次入画，深棕粗灯芯绒L型沙发与盖白色针织毯的脚凳占据主位，白色英文大字幕压在上半段",
+      "原文": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+      "中文": "为什么这沙发比我床还舒服？！😭☁️",
+      "钩子类型": "文案",
+      "卖点": "沙发舒适度超越床，用夸张疑问句制造好奇",
+      "分级": "S"
+    },
+    {
+      "视频": "7697273203726535958",
+      "段": "B",
+      "起": 4,
+      "止": 10.534,
+      "画面": "右摇继续扫过L型转角贵妃位与转角小靠枕，露出大象图案装饰画、暖橙串灯与墙面充电线，粉紫光占比提升，白色针织毯更显蓬松",
+      "原文": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+      "中文": "为什么这沙发比我床还舒服？！😭☁️",
+      "钩子类型": "场景",
+      "卖点": "大尺寸L型沙发+转角贵妃位，深棕粗灯芯绒材质与完整软装搭配",
+      "分级": "A"
+    },
+    {
+      "视频": "7697273203726535958",
+      "段": "C",
+      "起": 10.534,
+      "止": 14.534,
+      "画面": "左回摇完整呈现整组L型沙发横向全貌，随后小幅右微调落回白色针织毯脚凳，轻微停顿收尾定格",
+      "原文": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+      "中文": "为什么这沙发比我床还舒服？！😭☁️",
+      "钩子类型": "场景",
+      "卖点": "沙发全尺寸横向长度+针织毯软装氛围，强化躺卧舒适感",
+      "分级": "A"
+    },
+    {
+      "视频": "7695759515593100577",
+      "段": "A",
+      "起": 0,
+      "止": 2.2,
+      "画面": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+      "原文": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "中文": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+      "钩子类型": "情绪",
+      "卖点": "网购沙发实物超出预期、没踩坑，暗含强烈好评",
+      "分级": "S"
+    },
+    {
+      "视频": "7695759515593100577",
+      "段": "C",
+      "起": 2.2,
+      "止": 5.834,
+      "画面": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+      "原文": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "中文": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+      "钩子类型": "场景",
+      "卖点": "L型大尺寸布艺沙发、抱枕套组搭配现成、真实居家颜值高",
+      "分级": "A"
+    },
+    {
+      "视频": "7697592624085044502",
+      "段": "A",
+      "起": 0,
+      "止": 4,
+      "画面": "女模特从黑色灯芯绒L型沙发右端起身站到地毯上，双手摊开展示沙发横向尺寸，随后坐回捞起黑色靠垫抱腿微笑看镜头，坐垫缓慢回弹",
+      "原文": "I could live on this",
+      "中文": "这沙发我能直接住上面",
+      "钩子类型": "文案",
+      "卖点": "93英寸大尺寸两件套模块沙发，舒适到想住在上面",
+      "分级": "S"
+    },
+    {
+      "视频": "7697592624085044502",
+      "段": "B",
+      "起": 4,
+      "止": 15.5,
+      "画面": "镜像转场切换视角后，特写手掌按压坐垫面料压出凹陷缓慢回弹、攥压黑色靠垫展示松软填充，随后抱靠垫后靠口播介绍，再前倾推动整个沙发模块在地毯上顺滑滑动换位",
+      "原文": "I didn't expect this sofa to feel this cozy. It's really deep, really soft and I love these chunky cushions. The best bit is that it comes in two movable sections so I can change the layout whenever I fancy.",
+      "中文": "没想到这沙发坐起来这么舒服。坐深真的大、超级软，我特别喜欢这些厚实的靠枕。最棒的是它由两个可移动模块组成，随时想换布局就换。",
+      "钩子类型": "功能",
+      "卖点": "坐感深且软、厚靠枕、两段模块可移动随时改布局",
+      "分级": "S"
+    },
+    {
+      "视频": "7697592624085044502",
+      "段": "C",
+      "起": 15.5,
+      "止": 19.5,
+      "画面": "模特坐进L型转角、双腿舒展搭在贵妃榻模块上放松后靠，最后站在沙发后方双手调整靠垫摆放角度，展示最终完整摆放形态",
+      "原文": "It works brilliantly for lounging, stretching out or just making the room feel different.",
+      "中文": "不管是窝着躺、伸直腿，还是换个摆法让房间焕然一新，它都特别好用。",
+      "钩子类型": "场景",
+      "卖点": "躺坐伸展舒适，换布局即可改变房间氛围",
+      "分级": "A"
+    }
+  ],
+  "hooks": [
+    {
+      "视频": "7697273203726535958",
+      "type": "文案",
+      "text_en": "WHY IS THIS SOFA COMFRIER THAN MY BED?!",
+      "text_zh": "为什么这沙发比我床还舒服？！",
+      "why": "把'很舒服'升级成'比床还舒服'的夸张反差疑问句，第一人称视角自带真实感，观众会想知道'到底多舒服'并看完全片找答案"
+    },
+    {
+      "视频": "7697273203726535958",
+      "type": "情绪",
+      "text_en": "😭☁️",
+      "text_zh": "哭笑不得+云朵柔软的情绪符号",
+      "why": "emoji放大'舒服到想哭'的情绪浓度，云朵暗示柔软触感；配合无人物纯场景，把想象空间全部留给观众"
+    },
+    {
+      "视频": "7695759515593100577",
+      "type": "情绪",
+      "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "text_zh": "心情好，因为我在 ttshop 买沙发没踩坑",
+      "why": "第一人称口语化字幕+转圈得意姿态，把'网购家具没被骗'拍成炫耀式情绪，比硬广更可信，勾起观众好奇沙发实物到底多好看"
+    },
+    {
+      "视频": "7695759515593100577",
+      "type": "文案",
+      "text_en": "buying a sofa off ttshop",
+      "text_zh": "在 ttshop 买沙发",
+      "why": "直接点出平台晒单身份，利用买家秀的真实感降低观众对'网图沙发翻车'的戒备"
+    },
+    {
+      "视频": "7697592624085044502",
+      "type": "文案",
+      "text_en": "I could live on this",
+      "text_zh": "这沙发我能直接住上面",
+      "why": "开场第一句就用'能住在上面'的夸张第一人称表达，把舒适度推到极致，比'很舒服'更有画面感和记忆点，瞬间拉起好奇"
+    },
+    {
+      "视频": "7697592624085044502",
+      "type": "情绪",
+      "text_en": "I didn't expect this sofa to feel this cozy",
+      "text_zh": "没想到这沙发坐起来这么舒服",
+      "why": "'没想到'制造预期违背，暗示网图与实物存在惊喜落差，削弱观众对电商沙发的默认怀疑"
+    },
+    {
+      "视频": "7697592624085044502",
+      "type": "场景",
+      "text_en": "93\" 2-Piece Modular Sofa",
+      "text_zh": "93英寸两件套模块沙发",
+      "why": "左上角常驻字幕直接给出尺寸与模块数，配合真人摊手对比展示，把抽象的'大'变成可信的具体参数"
+    }
+  ],
+  "sellingPoints": [
+    {
+      "视频": "7697273203726535958",
+      "text_zh": "沙发舒适度超过自己的床",
+      "text_en": "comfier than my bed",
+      "tier": "S",
+      "audience": "久坐办公、下班只想瘫沙发追剧的年轻人",
+      "buying_point": "客厅即躺卧区，回家就想陷进去"
+    },
+    {
+      "视频": "7697273203726535958",
+      "text_zh": "大尺寸L型+转角贵妃位，深棕粗灯芯绒",
+      "text_en": "oversized L-shaped sofa with chaise corner in dark brown chunky corduroy",
+      "tier": "A",
+      "audience": "想要大沙发包裹感的小户型家庭",
+      "buying_point": "小客厅也能放下带贵妃位的大沙发，转角可坐可躺"
+    },
+    {
+      "视频": "7697273203726535958",
+      "text_zh": "粗针织盖毯+暖光氛围软装，到手即成景",
+      "text_en": "cozy chunky knit blanket & warm ambient lighting styling",
+      "tier": "B",
+      "audience": "ins风居家美学爱好者",
+      "buying_point": "不用自己搭配就有杂志感客厅氛围"
+    },
+    {
+      "视频": "7695759515593100577",
+      "text_zh": "沙发实物与网购一致、颜值不踩坑，值得买",
+      "text_en": "didn't get scammed buying a sofa off ttshop",
+      "tier": "S",
+      "audience": "想网购沙发又怕翻车的年轻租房/首次家装人群",
+      "buying_point": "网购家具的安全感与颜值确定性"
+    },
+    {
+      "视频": "7695759515593100577",
+      "text_zh": "L型大尺寸布艺沙发，抱枕套组搭配丰富现成",
+      "text_en": "L-shaped light fabric sofa with coordinated cushion set",
+      "tier": "A",
+      "audience": "小户型客厅布置人群",
+      "buying_point": "大户型感+拿到手就是杂志摆放效果"
+    },
+    {
+      "视频": "7695759515593100577",
+      "text_zh": "真实居家采光与北欧风场景，生活感强",
+      "text_en": "real natural-light Nordic home setting",
+      "tier": "B",
+      "audience": "追求温馨家居氛围的年轻女性",
+      "buying_point": "场景代入，想象自家放进去的样子"
+    },
+    {
+      "视频": "7697592624085044502",
+      "text_zh": "坐感深且软，回弹蓬松",
+      "text_en": "It's really deep, really soft",
+      "tier": "S",
+      "audience": "下班瘫沙发、爱窝着追剧的年轻人",
+      "buying_point": "深座面+软填充=全身被接住的放松感"
+    },
+    {
+      "视频": "7697592624085044502",
+      "text_zh": "两段可移动模块，布局随心换",
+      "text_en": "it comes in two movable sections so I can change the layout whenever I fancy",
+      "tier": "S",
+      "audience": "常调整客厅布局、搬家频率高的租房/年轻家庭",
+      "buying_point": "一个人就能重摆客厅，沙发跟着生活方式变"
+    },
+    {
+      "视频": "7697592624085044502",
+      "text_zh": "厚实蓬松的chunky靠枕",
+      "text_en": "I love these chunky cushions",
+      "tier": "A",
+      "audience": "注重抱靠体验与颜值细节的女性用户",
+      "buying_point": "靠枕即抱枕，舒适与软装效果兼得"
+    },
+    {
+      "视频": "7697592624085044502",
+      "text_zh": "93英寸超大两件套，躺卧伸展两相宜",
+      "text_en": "93\" 2-Piece Modular Sofa / works brilliantly for lounging, stretching out",
+      "tier": "A",
+      "audience": "大平层/客厅有空间余量的家庭",
+      "buying_point": "一人横躺两人同坐，客厅即影音室"
+    },
+    {
+      "视频": "7697592624085044502",
+      "text_zh": "轻推即可滑动换位，不伤地面",
+      "text_en": "pushing the sofa glides smoothly on the rug",
+      "tier": "B",
+      "audience": "独居者与经常打扫布置的人群",
+      "buying_point": "打扫、换位不费力，滚轮设计省腰"
+    }
+  ],
+  "editPlan": [
+    {
+      "视频": "7697273203726535958",
+      "shot": 1,
+      "start": 0,
+      "end": 5,
+      "reuse": "客厅左区右摇氛围开场：挂钟+水族缸+边几+沙发与脚凳毯，字幕钩子全程压屏",
+      "gap": "缺人物坐/躺演示与舒适度证明动作"
+    },
+    {
+      "视频": "7697273203726535958",
+      "shot": 2,
+      "start": 5,
+      "end": 9,
+      "reuse": "转角贵妃位+装饰画+串灯扫过的细节段",
+      "gap": "缺尺寸标注、缺灯芯绒面料纹理特写"
+    },
+    {
+      "视频": "7697273203726535958",
+      "shot": 3,
+      "start": 9,
+      "end": 14.534,
+      "reuse": "回摇沙发全貌+脚凳毯定格收尾",
+      "gap": "缺价格/促销/购买引导，缺开箱或对比素材"
+    },
+    {
+      "视频": "7695759515593100577",
+      "shot": 1,
+      "start": 0,
+      "end": 2.2,
+      "reuse": "女子在沙发前摆身转圈的情绪钩子开场",
+      "gap": "缺口播讲解、缺人物对沙发的直接评价台词"
+    },
+    {
+      "视频": "7695759515593100577",
+      "shot": 2,
+      "start": 2.2,
+      "end": 5.834,
+      "reuse": "手持横移扫过L型沙发全貌与落地庭院的实景展示",
+      "gap": "缺面料/坐感/储物等功能特写，缺尺寸标注与购买引导"
+    },
+    {
+      "视频": "7697592624085044502",
+      "shot": 1,
+      "start": 0,
+      "end": 4,
+      "reuse": "模特起身摊手展示横向尺寸+坐回捞靠垫，配口播 'I could live on this'",
+      "gap": "缺沙发正面全景静场定帧"
+    },
+    {
+      "视频": "7697592624085044502",
+      "shot": 2,
+      "start": 4,
+      "end": 5,
+      "reuse": "镜像对称快速转场（壁炉侧→落地窗侧）",
+      "gap": "转场需两侧同构图机位素材，缺对称运镜"
+    },
+    {
+      "视频": "7697592624085044502",
+      "shot": 3,
+      "start": 5,
+      "end": 10,
+      "reuse": "手掌按压坐垫回弹+攥靠垫填充特写",
+      "gap": "缺坐深尺寸标注、缺面料纹理微距"
+    },
+    {
+      "视频": "7697592624085044502",
+      "shot": 4,
+      "start": 10,
+      "end": 13,
+      "reuse": "抱靠垫后靠承托展示+口播",
+      "gap": "缺侧背视角与靠背结构细节"
+    },
+    {
+      "视频": "7697592624085044502",
+      "shot": 5,
+      "start": 13,
+      "end": 15,
+      "reuse": "单人轻推整组沙发在地毯滑动换位",
+      "gap": "缺滚轮/底部结构特写"
+    },
+    {
+      "视频": "7697592624085044502",
+      "shot": 6,
+      "start": 15,
+      "end": 18,
+      "reuse": "转角躺卧+双腿搭贵妃榻的舒适演示",
+      "gap": "缺多角度躺姿与贵妃榻单独使用画面"
+    },
+    {
+      "视频": "7697592624085044502",
+      "shot": 7,
+      "start": 18,
+      "end": 19.5,
+      "reuse": "站沙发后整理靠垫的收尾定格",
+      "gap": "缺价格/促销/购买引导与CTA素材"
+    }
+  ],
+  "assets": [
+    {
+      "id": "7697273203726535958-1",
+      "kind": "H",
+      "band": "A",
+      "text": "为什么这沙发比我床还舒服？！😭☁️",
+      "textLocal": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+      "picture": "粉紫暖调客厅左区右摇开场：黑框挂钟、暖光水族缸、竖栅格边几依次入画，深棕粗灯芯绒L型沙发与盖白色针织毯的脚凳占据主位，白色英文大字幕压在上半段",
+      "tag": "文案",
+      "tier": "S",
+      "sourceVideo": "7697273203726535958",
+      "sourceUrl": "https://live.kalowave.cn/video/7697273203726535958.mp4",
+      "sourceStart": 0,
+      "sourceEnd": 4
+    },
+    {
+      "id": "7697273203726535958-2",
+      "kind": "S",
+      "band": "B",
+      "text": "为什么这沙发比我床还舒服？！😭☁️",
+      "textLocal": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+      "picture": "右摇继续扫过L型转角贵妃位与转角小靠枕，露出大象图案装饰画、暖橙串灯与墙面充电线，粉紫光占比提升，白色针织毯更显蓬松",
+      "tag": "场景",
+      "tier": "A",
+      "sourceVideo": "7697273203726535958",
+      "sourceUrl": "https://live.kalowave.cn/video/7697273203726535958.mp4",
+      "sourceStart": 4,
+      "sourceEnd": 10.534
+    },
+    {
+      "id": "7697273203726535958-3",
+      "kind": "C",
+      "band": "C",
+      "text": "为什么这沙发比我床还舒服？！😭☁️",
+      "textLocal": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+      "picture": "左回摇完整呈现整组L型沙发横向全貌，随后小幅右微调落回白色针织毯脚凳，轻微停顿收尾定格",
+      "tag": "场景",
+      "tier": "A",
+      "sourceVideo": "7697273203726535958",
+      "sourceUrl": "https://live.kalowave.cn/video/7697273203726535958.mp4",
+      "sourceStart": 10.534,
+      "sourceEnd": 14.534
+    },
+    {
+      "id": "7695759515593100577-4",
+      "kind": "H",
+      "band": "A",
+      "text": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+      "textLocal": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "picture": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+      "tag": "情绪",
+      "tier": "S",
+      "sourceVideo": "7695759515593100577",
+      "sourceUrl": "https://live.kalowave.cn/video/7695759515593100577.mp4",
+      "sourceStart": 0,
+      "sourceEnd": 2.2
+    },
+    {
+      "id": "7695759515593100577-5",
+      "kind": "C",
+      "band": "C",
+      "text": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+      "textLocal": "Mood bc I didn't get scammed buying a sofa off ttshop",
+      "picture": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+      "tag": "场景",
+      "tier": "A",
+      "sourceVideo": "7695759515593100577",
+      "sourceUrl": "https://live.kalowave.cn/video/7695759515593100577.mp4",
+      "sourceStart": 2.2,
+      "sourceEnd": 5.834
+    },
+    {
+      "id": "7697592624085044502-6",
+      "kind": "H",
+      "band": "A",
+      "text": "这沙发我能直接住上面",
+      "textLocal": "I could live on this",
+      "picture": "女模特从黑色灯芯绒L型沙发右端起身站到地毯上，双手摊开展示沙发横向尺寸，随后坐回捞起黑色靠垫抱腿微笑看镜头，坐垫缓慢回弹",
+      "tag": "文案",
+      "tier": "S",
+      "sourceVideo": "7697592624085044502",
+      "sourceUrl": "https://live.kalowave.cn/video/7697592624085044502.mp4",
+      "sourceStart": 0,
+      "sourceEnd": 4
+    },
+    {
+      "id": "7697592624085044502-7",
+      "kind": "S",
+      "band": "B",
+      "text": "没想到这沙发坐起来这么舒服。坐深真的大、超级软，我特别喜欢这些厚实的靠枕。最棒的是它由两个可移动模块组成，随时想换布局就换。",
+      "textLocal": "I didn't expect this sofa to feel this cozy. It's really deep, really soft and I love these chunky cushions. The best bit is that it comes in two movable sections so I can change the layout whenever I fancy.",
+      "picture": "镜像转场切换视角后，特写手掌按压坐垫面料压出凹陷缓慢回弹、攥压黑色靠垫展示松软填充，随后抱靠垫后靠口播介绍，再前倾推动整个沙发模块在地毯上顺滑滑动换位",
+      "tag": "功能",
+      "tier": "S",
+      "sourceVideo": "7697592624085044502",
+      "sourceUrl": "https://live.kalowave.cn/video/7697592624085044502.mp4",
+      "sourceStart": 4,
+      "sourceEnd": 15.5
+    },
+    {
+      "id": "7697592624085044502-8",
+      "kind": "C",
+      "band": "C",
+      "text": "不管是窝着躺、伸直腿，还是换个摆法让房间焕然一新，它都特别好用。",
+      "textLocal": "It works brilliantly for lounging, stretching out or just making the room feel different.",
+      "picture": "模特坐进L型转角、双腿舒展搭在贵妃榻模块上放松后靠，最后站在沙发后方双手调整靠垫摆放角度，展示最终完整摆放形态",
+      "tag": "场景",
+      "tier": "A",
+      "sourceVideo": "7697592624085044502",
+      "sourceUrl": "https://live.kalowave.cn/video/7697592624085044502.mp4",
+      "sourceStart": 15.5,
+      "sourceEnd": 19.5
+    }
+  ],
+  "builtAt": "2026-12-03T19:04:04",
+  "_bundles": [
+    {
+      "video_id": "7697273203726535958",
+      "video_url": "https://live.kalowave.cn/video/7697273203726535958.mp4",
+      "title": "反解参考 · 7697273203726535958",
+      "analysis": {
+        "script_type": "生活场景型",
+        "language": "en",
+        "segments": [
+          {
+            "label": "A",
+            "name": "钩子",
+            "start": 0,
+            "end": 4,
+            "visual": "粉紫暖调客厅左区右摇开场：黑框挂钟、暖光水族缸、竖栅格边几依次入画，深棕粗灯芯绒L型沙发与盖白色针织毯的脚凳占据主位，白色英文大字幕压在上半段",
+            "text_en": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+            "text_zh": "为什么这沙发比我床还舒服？！😭☁️",
+            "hook_type": "文案",
+            "selling_point": "沙发舒适度超越床，用夸张疑问句制造好奇",
+            "selling_point_tier": "S"
+          },
+          {
+            "label": "B",
+            "name": "信息/卖点",
+            "start": 4,
+            "end": 10.534,
+            "visual": "右摇继续扫过L型转角贵妃位与转角小靠枕，露出大象图案装饰画、暖橙串灯与墙面充电线，粉紫光占比提升，白色针织毯更显蓬松",
+            "text_en": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+            "text_zh": "为什么这沙发比我床还舒服？！😭☁️",
+            "hook_type": "场景",
+            "selling_point": "大尺寸L型沙发+转角贵妃位，深棕粗灯芯绒材质与完整软装搭配",
+            "selling_point_tier": "A"
+          },
+          {
+            "label": "C",
+            "name": "信息/卖点",
+            "start": 10.534,
+            "end": 14.534,
+            "visual": "左回摇完整呈现整组L型沙发横向全貌，随后小幅右微调落回白色针织毯脚凳，轻微停顿收尾定格",
+            "text_en": "WHY IS THIS SOFA COMFRIER THAN MY BED?! 😭☁️",
+            "text_zh": "为什么这沙发比我床还舒服？！😭☁️",
+            "hook_type": "场景",
+            "selling_point": "沙发全尺寸横向长度+针织毯软装氛围，强化躺卧舒适感",
+            "selling_point_tier": "A"
+          }
+        ],
+        "hooks": [
+          {
+            "type": "文案",
+            "text_en": "WHY IS THIS SOFA COMFRIER THAN MY BED?!",
+            "text_zh": "为什么这沙发比我床还舒服？！",
+            "why": "把'很舒服'升级成'比床还舒服'的夸张反差疑问句，第一人称视角自带真实感，观众会想知道'到底多舒服'并看完全片找答案"
+          },
+          {
+            "type": "情绪",
+            "text_en": "😭☁️",
+            "text_zh": "哭笑不得+云朵柔软的情绪符号",
+            "why": "emoji放大'舒服到想哭'的情绪浓度，云朵暗示柔软触感；配合无人物纯场景，把想象空间全部留给观众"
+          }
+        ],
+        "selling_points": [
+          {
+            "text_zh": "沙发舒适度超过自己的床",
+            "text_en": "comfier than my bed",
+            "tier": "S",
+            "audience": "久坐办公、下班只想瘫沙发追剧的年轻人",
+            "buying_point": "客厅即躺卧区，回家就想陷进去"
+          },
+          {
+            "text_zh": "大尺寸L型+转角贵妃位，深棕粗灯芯绒",
+            "text_en": "oversized L-shaped sofa with chaise corner in dark brown chunky corduroy",
+            "tier": "A",
+            "audience": "想要大沙发包裹感的小户型家庭",
+            "buying_point": "小客厅也能放下带贵妃位的大沙发，转角可坐可躺"
+          },
+          {
+            "text_zh": "粗针织盖毯+暖光氛围软装，到手即成景",
+            "text_en": "cozy chunky knit blanket & warm ambient lighting styling",
+            "tier": "B",
+            "audience": "ins风居家美学爱好者",
+            "buying_point": "不用自己搭配就有杂志感客厅氛围"
+          }
+        ],
+        "cta": {
+          "text_en": "",
+          "text_zh": "",
+          "type": "无"
+        },
+        "edit_plan": [
+          {
+            "shot": 1,
+            "start": 0,
+            "end": 5,
+            "reuse": "客厅左区右摇氛围开场：挂钟+水族缸+边几+沙发与脚凳毯，字幕钩子全程压屏",
+            "gap": "缺人物坐/躺演示与舒适度证明动作"
+          },
+          {
+            "shot": 2,
+            "start": 5,
+            "end": 9,
+            "reuse": "转角贵妃位+装饰画+串灯扫过的细节段",
+            "gap": "缺尺寸标注、缺灯芯绒面料纹理特写"
+          },
+          {
+            "shot": 3,
+            "start": 9,
+            "end": 14.534,
+            "reuse": "回摇沙发全貌+脚凳毯定格收尾",
+            "gap": "缺价格/促销/购买引导，缺开箱或对比素材"
+          }
+        ],
+        "notes": "音轨为英文BGM人声演唱（歌词 anywhere everywhere / baby it's your world），非口播；text_en 取自画面上半段居中白色英文字幕原文，COMFRIER 为原字幕拼写、保留原样；全片无人物出镜、无CTA与促销信息；片长14.534s超过10s，按规则 A=0-4s、B=4-10.534s、C=10.534-14.534s；576x1024分辨率有限，织物纹理细节建议补充特写素材。"
+      }
+    },
+    {
+      "video_id": "7695759515593100577",
+      "video_url": "https://live.kalowave.cn/video/7695759515593100577.mp4",
+      "title": "反解参考 · 7695759515593100577",
+      "analysis": {
+        "script_type": "买家卖家秀型",
+        "language": "en",
+        "segments": [
+          {
+            "label": "A",
+            "name": "钩子",
+            "start": 0,
+            "end": 2.2,
+            "visual": "穿浅粉毛绒浴袍的女子在L型浅灰布艺沙发前随节奏摆身、张开双臂原地转圈，浴袍扬起，表情得意放松，背景为堆满抱枕的北欧风客厅",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop（TikTok Shop）买沙发没被骗/没踩坑",
+            "hook_type": "情绪",
+            "selling_point": "网购沙发实物超出预期、没踩坑，暗含强烈好评",
+            "selling_point_tier": "S"
+          },
+          {
+            "label": "C",
+            "name": "信息/卖点",
+            "start": 2.2,
+            "end": 5.834,
+            "visual": "硬切转场，手持横移从落地玻璃门后院庭院扫过，依次展示L型浅米色布艺沙发全貌、十余个同色系抱枕、羊羔毛盖毯、托盘蜡烛与波浪纹地毯",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop 买沙发没被骗/没踩坑",
+            "hook_type": "场景",
+            "selling_point": "L型大尺寸布艺沙发、抱枕套组搭配现成、真实居家颜值高",
+            "selling_point_tier": "A"
+          }
+        ],
+        "hooks": [
+          {
+            "type": "情绪",
+            "text_en": "Mood bc I didn't get scammed buying a sofa off ttshop",
+            "text_zh": "心情好，因为我在 ttshop 买沙发没踩坑",
+            "why": "第一人称口语化字幕+转圈得意姿态，把'网购家具没被骗'拍成炫耀式情绪，比硬广更可信，勾起观众好奇沙发实物到底多好看"
+          },
+          {
+            "type": "文案",
+            "text_en": "buying a sofa off ttshop",
+            "text_zh": "在 ttshop 买沙发",
+            "why": "直接点出平台晒单身份，利用买家秀的真实感降低观众对'网图沙发翻车'的戒备"
+          }
+        ],
+        "selling_points": [
+          {
+            "text_zh": "沙发实物与网购一致、颜值不踩坑，值得买",
+            "text_en": "didn't get scammed buying a sofa off ttshop",
+            "tier": "S",
+            "audience": "想网购沙发又怕翻车的年轻租房/首次家装人群",
+            "buying_point": "网购家具的安全感与颜值确定性"
+          },
+          {
+            "text_zh": "L型大尺寸布艺沙发，抱枕套组搭配丰富现成",
+            "text_en": "L-shaped light fabric sofa with coordinated cushion set",
+            "tier": "A",
+            "audience": "小户型客厅布置人群",
+            "buying_point": "大户型感+拿到手就是杂志摆放效果"
+          },
+          {
+            "text_zh": "真实居家采光与北欧风场景，生活感强",
+            "text_en": "real natural-light Nordic home setting",
+            "tier": "B",
+            "audience": "追求温馨家居氛围的年轻女性",
+            "buying_point": "场景代入，想象自家放进去的样子"
+          }
+        ],
+        "cta": {
+          "text_en": "",
+          "text_zh": "",
+          "type": "无"
+        },
+        "edit_plan": [
+          {
+            "shot": 1,
+            "start": 0,
+            "end": 2.2,
+            "reuse": "女子在沙发前摆身转圈的情绪钩子开场",
+            "gap": "缺口播讲解、缺人物对沙发的直接评价台词"
+          },
+          {
+            "shot": 2,
+            "start": 2.2,
+            "end": 5.834,
+            "reuse": "手持横移扫过L型沙发全貌与落地庭院的实景展示",
+            "gap": "缺面料/坐感/储物等功能特写，缺尺寸标注与购买引导"
+          }
+        ],
+        "notes": "视频仅5.834秒，不足10秒，按真实时长切分为A(0-2.2s)与C(2.2-5.834s)，无独立B段，且全片无行动号召（CTA为无）；音轨为流行BGM人声演唱而非口播，text_en取自画面居中白色英文字幕；576x1024分辨率有限，面料细节需补充特写。"
+      }
+    },
+    {
+      "video_id": "7697592624085044502",
+      "video_url": "https://live.kalowave.cn/video/7697592624085044502.mp4",
+      "title": "反解参考 · 7697592624085044502",
+      "analysis": {
+        "script_type": "卖点讲解型",
+        "language": "en",
+        "segments": [
+          {
+            "label": "A",
+            "name": "钩子",
+            "start": 0,
+            "end": 4,
+            "visual": "女模特从黑色灯芯绒L型沙发右端起身站到地毯上，双手摊开展示沙发横向尺寸，随后坐回捞起黑色靠垫抱腿微笑看镜头，坐垫缓慢回弹",
+            "text_en": "I could live on this",
+            "text_zh": "这沙发我能直接住上面",
+            "hook_type": "文案",
+            "selling_point": "93英寸大尺寸两件套模块沙发，舒适到想住在上面",
+            "selling_point_tier": "S"
+          },
+          {
+            "label": "B",
+            "name": "信息/卖点",
+            "start": 4,
+            "end": 15.5,
+            "visual": "镜像转场切换视角后，特写手掌按压坐垫面料压出凹陷缓慢回弹、攥压黑色靠垫展示松软填充，随后抱靠垫后靠口播介绍，再前倾推动整个沙发模块在地毯上顺滑滑动换位",
+            "text_en": "I didn't expect this sofa to feel this cozy. It's really deep, really soft and I love these chunky cushions. The best bit is that it comes in two movable sections so I can change the layout whenever I fancy.",
+            "text_zh": "没想到这沙发坐起来这么舒服。坐深真的大、超级软，我特别喜欢这些厚实的靠枕。最棒的是它由两个可移动模块组成，随时想换布局就换。",
+            "hook_type": "功能",
+            "selling_point": "坐感深且软、厚靠枕、两段模块可移动随时改布局",
+            "selling_point_tier": "S"
+          },
+          {
+            "label": "C",
+            "name": "信息/卖点",
+            "start": 15.5,
+            "end": 19.5,
+            "visual": "模特坐进L型转角、双腿舒展搭在贵妃榻模块上放松后靠，最后站在沙发后方双手调整靠垫摆放角度，展示最终完整摆放形态",
+            "text_en": "It works brilliantly for lounging, stretching out or just making the room feel different.",
+            "text_zh": "不管是窝着躺、伸直腿，还是换个摆法让房间焕然一新，它都特别好用。",
+            "hook_type": "场景",
+            "selling_point": "躺坐伸展舒适，换布局即可改变房间氛围",
+            "selling_point_tier": "A"
+          }
+        ],
+        "hooks": [
+          {
+            "type": "文案",
+            "text_en": "I could live on this",
+            "text_zh": "这沙发我能直接住上面",
+            "why": "开场第一句就用'能住在上面'的夸张第一人称表达，把舒适度推到极致，比'很舒服'更有画面感和记忆点，瞬间拉起好奇"
+          },
+          {
+            "type": "情绪",
+            "text_en": "I didn't expect this sofa to feel this cozy",
+            "text_zh": "没想到这沙发坐起来这么舒服",
+            "why": "'没想到'制造预期违背，暗示网图与实物存在惊喜落差，削弱观众对电商沙发的默认怀疑"
+          },
+          {
+            "type": "场景",
+            "text_en": "93\" 2-Piece Modular Sofa",
+            "text_zh": "93英寸两件套模块沙发",
+            "why": "左上角常驻字幕直接给出尺寸与模块数，配合真人摊手对比展示，把抽象的'大'变成可信的具体参数"
+          }
+        ],
+        "selling_points": [
+          {
+            "text_zh": "坐感深且软，回弹蓬松",
+            "text_en": "It's really deep, really soft",
+            "tier": "S",
+            "audience": "下班瘫沙发、爱窝着追剧的年轻人",
+            "buying_point": "深座面+软填充=全身被接住的放松感"
+          },
+          {
+            "text_zh": "两段可移动模块，布局随心换",
+            "text_en": "it comes in two movable sections so I can change the layout whenever I fancy",
+            "tier": "S",
+            "audience": "常调整客厅布局、搬家频率高的租房/年轻家庭",
+            "buying_point": "一个人就能重摆客厅，沙发跟着生活方式变"
+          },
+          {
+            "text_zh": "厚实蓬松的chunky靠枕",
+            "text_en": "I love these chunky cushions",
+            "tier": "A",
+            "audience": "注重抱靠体验与颜值细节的女性用户",
+            "buying_point": "靠枕即抱枕，舒适与软装效果兼得"
+          },
+          {
+            "text_zh": "93英寸超大两件套，躺卧伸展两相宜",
+            "text_en": "93\" 2-Piece Modular Sofa / works brilliantly for lounging, stretching out",
+            "tier": "A",
+            "audience": "大平层/客厅有空间余量的家庭",
+            "buying_point": "一人横躺两人同坐，客厅即影音室"
+          },
+          {
+            "text_zh": "轻推即可滑动换位，不伤地面",
+            "text_en": "pushing the sofa glides smoothly on the rug",
+            "tier": "B",
+            "audience": "独居者与经常打扫布置的人群",
+            "buying_point": "打扫、换位不费力，滚轮设计省腰"
+          }
+        ],
+        "cta": {
+          "text_en": "",
+          "text_zh": "",
+          "type": "无"
+        },
+        "edit_plan": [
+          {
+            "shot": 1,
+            "start": 0,
+            "end": 4,
+            "reuse": "模特起身摊手展示横向尺寸+坐回捞靠垫，配口播 'I could live on this'",
+            "gap": "缺沙发正面全景静场定帧"
+          },
+          {
+            "shot": 2,
+            "start": 4,
+            "end": 5,
+            "reuse": "镜像对称快速转场（壁炉侧→落地窗侧）",
+            "gap": "转场需两侧同构图机位素材，缺对称运镜"
+          },
+          {
+            "shot": 3,
+            "start": 5,
+            "end": 10,
+            "reuse": "手掌按压坐垫回弹+攥靠垫填充特写",
+            "gap": "缺坐深尺寸标注、缺面料纹理微距"
+          },
+          {
+            "shot": 4,
+            "start": 10,
+            "end": 13,
+            "reuse": "抱靠垫后靠承托展示+口播",
+            "gap": "缺侧背视角与靠背结构细节"
+          },
+          {
+            "shot": 5,
+            "start": 13,
+            "end": 15,
+            "reuse": "单人轻推整组沙发在地毯滑动换位",
+            "gap": "缺滚轮/底部结构特写"
+          },
+          {
+            "shot": 6,
+            "start": 15,
+            "end": 18,
+            "reuse": "转角躺卧+双腿搭贵妃榻的舒适演示",
+            "gap": "缺多角度躺姿与贵妃榻单独使用画面"
+          },
+          {
+            "shot": 7,
+            "start": 18,
+            "end": 19.5,
+            "reuse": "站沙发后整理靠垫的收尾定格",
+            "gap": "缺价格/促销/购买引导与CTA素材"
+          }
+        ],
+        "notes": "片长19.5s超过10s，按规则 A=0-4s、B=4-15.5s、C=15.5-19.5s；口播为第一人称英文、ASR完整可信（1.28-19.34s连续），无独立BGM证据；C段首句 'It works brilliantly for lounging' 实际自15.16s起、略早于C段边界0.34s；左上角常驻字幕含引号与emoji（93\"、☁️）；全片无CTA与价格信息；576x1024分辨率有限，面料与滚轮细节建议补特写。"
+      }
+    }
+  ]
+}

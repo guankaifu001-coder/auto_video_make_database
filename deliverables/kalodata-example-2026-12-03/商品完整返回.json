@@ -1,0 +1,264 @@
+{
+  "retrieved_at": "2026-12-03",
+  "request": {
+    "endpoint": "http://192.168.0.133:6789/mcp",
+    "method": "tools/call",
+    "params": {
+      "name": "query_miro_kalodata_tk_3e104b388c",
+      "arguments": {
+        "exact_filters": {
+          "商品ID": [
+            "1729885631936502092"
+          ],
+          "国家站点": [
+            "GB"
+          ]
+        },
+        "order_by": "统计时间",
+        "order_direction": "desc",
+        "limit": 1,
+        "include_total": true
+      }
+    }
+  },
+  "result": {
+    "database": "miro",
+    "schema_name": "kalodata",
+    "relation_name": "TK日度分析",
+    "relation_type": "table",
+    "columns": [
+      {
+        "name": "统计时间",
+        "data_type": "date",
+        "nullable": true,
+        "semantic_type": "date"
+      },
+      {
+        "name": "国家站点",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "一级品类",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "二级品类",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "三级品类",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "排名",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "商品名称",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "商品价格",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "成交金额",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "成交金额增长率",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "销量",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "成交金额最高视频1",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "视频封面1",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "成交金额最高视频2",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "视频封面2",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "成交金额最高视频3",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "视频封面3",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "平均销售价",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "佣金比例",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "达人数量",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "上架时间",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "达人出单率",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "直播成交",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "视频成交",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "商品卡成交",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "商品评分",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "运费",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "商品首图链接",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      },
+      {
+        "name": "商品ID",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "identifier"
+      },
+      {
+        "name": "品牌",
+        "data_type": "text",
+        "nullable": true,
+        "semantic_type": "text"
+      }
+    ],
+    "rows": [
+      {
+        "统计时间": "2026-12-01",
+        "国家站点": "GB",
+        "一级品类": "宠物用品",
+        "二级品类": "猫狗如厕用品",
+        "三级品类": "猫砂盆、猫厕所",
+        "排名": "31",
+        "商品名称": "Extra Large Stainless Steel Cat Litter Box - High-Sided Open Top Leakproof Non-Stick Litter Tray, Odor Resistant, Easy Clean, Grid Entry, Non-Slip Base",
+        "商品价格": "12.73",
+        "成交金额": "76.38",
+        "成交金额增长率": "-0.8170000000000001",
+        "销量": "6",
+        "成交金额最高视频1": "https://live.kalowave.cn/video/7712759690408643862.mp4",
+        "视频封面1": "https://img.kalocdn.com/tiktok.video/7712759690408643862/cover.png",
+        "成交金额最高视频2": "https://live.kalowave.cn/video/7712392256791104790.mp4",
+        "视频封面2": "https://img.kalocdn.com/tiktok.video/7712392256791104790/cover.png",
+        "成交金额最高视频3": "https://live.kalowave.cn/video/7711707160073211158.mp4",
+        "视频封面3": "https://img.kalocdn.com/tiktok.video/7711707160073211158/cover.png",
+        "平均销售价": "12.73",
+        "佣金比例": "0.06",
+        "达人数量": "5",
+        "上架时间": "2026/08/11",
+        "达人出单率": "0.2",
+        "直播成交": "0",
+        "视频成交": "76.38",
+        "商品卡成交": "0",
+        "商品评分": "4.7",
+        "运费": "0",
+        "商品首图链接": "https://img.kalocdn.com/tiktok.product/1729885631936502092/cover.png",
+        "商品ID": "1729885631936502092",
+        "品牌": "未识别"
+      }
+    ],
+    "total_count": 54,
+    "returned_count": 1,
+    "limit": 1,
+    "offset": 0,
+    "applied_filters": {
+      "exact_filters": {
+        "商品ID": [
+          "1729885631936502092"
+        ],
+        "国家站点": [
+          "GB"
+        ]
+      }
+    },
+    "analysis_notes": [
+      "rows 是字段名到值的对象列表，可直接转换为 pandas.DataFrame。",
+      "继续分页时请保持筛选和排序不变，并递增 offset。"
+    ]
+  }
+}

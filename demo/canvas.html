@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美鹰 · 视频画布</title>
+<link rel="stylesheet" href="style.css?v=20261209-canvas-1">
+<link rel="stylesheet" href="canvas.css?v=20261209-canvas-1">
+</head>
+<body class="canvas-page">
+<header class="cv-top">
+  <div class="cv-brand"><span class="cv-mark">M</span><b>美鹰内容工作台</b><span class="cv-sub">/ 视频画布</span></div>
+  <div class="cv-actions">
+    <button class="cv-btn" data-cv="add-product">＋ 产品</button>
+    <button class="cv-btn" data-cv="add-viral">＋ 爆款视频</button>
+    <button class="cv-btn" data-cv="add-hook">＋ 钩子</button>
+    <button class="cv-btn" data-cv="add-selling">＋ 卖点</button>
+    <button class="cv-btn" data-cv="add-cta">＋ 收尾</button>
+    <button class="cv-btn" data-cv="add-script">＋ 脚本</button>
+    <span class="cv-sep"></span>
+    <button class="cv-btn is-primary" data-cv="seed-selling">用产品属性生成卖点</button>
+    <button class="cv-btn" data-cv="import-reverse">导入反解批次</button>
+    <button class="cv-btn" data-cv="fit">适应窗口</button>
+    <button class="cv-btn" data-cv="reset">重置</button>
+  </div>
+</header>
+<div class="cv-tip" id="cv-tip">拖动卡片排版 · 右侧「组合」框接收选中的钩子/卖点/收尾 · 滚轮缩放 · 空白处拖动平移</div>
+<main id="cv-stage" class="cv-stage">
+  <div class="cv-world" id="cv-world">
+    <svg class="cv-edges" id="cv-edges"></svg>
+    <div id="cv-combo" class="cv-combo-slot"></div>
+  </div>
+</main>
+<div id="toast" class="toast"></div>
+<script type="module" src="canvas.mjs?v=20261209-canvas-1"></script>
+</body>
+</html>
