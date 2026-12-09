@@ -21,6 +21,7 @@ export function renderAssetDetails(a,state={}){
  const own=a.origin==='own';
  const rows=Object.entries(fields).map(([key,value])=>row(own&&key==='text_en'?'我方原创文案':labels[key]||key,value)).join('');
  const metadata=[['来源身份',own?'我方原创构想；不是原片观察':source.title||a.sourceId||'待核对'],['来源视频',source.url||''],['品类',record.category||global.category||a.categoryKey||''],['参考产品',record.product||global.product||''],['脚本类型',record.scriptType||global.script_type||''],['原片语言',record.language||global.language||''],['原片实际时长 / 秒',source.duration??global.duration_seconds],['原片片段范围',a.ranges],['全局视听 DNA',record.dna||global.dna||''],['不确定项 / 特殊要求',record.notes||global.notes||'']];
+ if(a.crossCategoryReference)metadata.push(['跨品类参考',a.referenceCategory+'：仅借鉴表达方式，我方事实仍以当前商品资料为准']);
  if(a.adaptedText||a.adaptedVisual)metadata.push(['历史我方适配文案（需核对当前商品）',a.adaptedText],['历史我方画面与要求（需核对当前商品）',a.adaptedVisual]);
  if(own)metadata.push(['创作所依据的我方产品',a.createdForProduct?.name],['我方 ASIN / 站点',a.createdForProduct?[a.createdForProduct.asin,a.createdForProduct.market].filter(Boolean).join(' / '):''],['产品依据编号',a.factId]);
  if(!own){metadata.push(['原片钩子汇总',global.hooks],['原片卖点汇总',global.selling_points],['原片收尾 / CTA',global.cta],['原片剪辑点',global.edit_plan]);}

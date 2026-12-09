@@ -319,3 +319,36 @@
 #composer-canvas .cb-combo{left:1064px!important;width:280px!important;padding:12px}
 #composer-canvas .asset-full-details[open] .asset-details{font-size:11px}
 .asset-card .cb-scene>b{font-size:11px;color:#61796b}.asset-card .cb-scene p{font-size:12px;line-height:1.8}
+
+/* Four actual connection handles on every card, including the combination node. */
+#composer-canvas button.cb-port{position:absolute!important;width:22px!important;height:22px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:50%;z-index:12;display:block!important;cursor:crosshair;touch-action:none;overflow:visible;color:#218858;box-shadow:none}
+#composer-canvas .is-own-b button.cb-port{color:#347dd1}
+#composer-canvas .cb-combo button.cb-port{color:#8dd8b5}
+#composer-canvas button.cb-port::after{content:'';display:block;position:absolute;left:5px;top:5px;width:12px;height:12px;box-sizing:border-box;border:2px solid currentColor;border-radius:50%;background:white;box-shadow:0 0 0 2px #ffffffa6}
+#composer-canvas button.cb-port:hover::after,#composer-canvas button.cb-port:focus-visible::after,#composer-canvas button.cb-port.is-pending::after{background:currentColor;box-shadow:0 0 0 4px #a8d2e780}
+#composer-canvas .cb-port-top{left:calc(50% - 11px)!important;top:-11px!important}
+#composer-canvas .cb-port-right{right:-11px!important;top:calc(50% - 11px)!important}
+#composer-canvas .cb-port-bottom{left:calc(50% - 11px)!important;bottom:-11px!important}
+#composer-canvas .cb-port-left{left:-11px!important;top:calc(50% - 11px)!important}
+#composer-canvas .cb-lines [data-wire-preview]{stroke:#5c95c4;stroke-dasharray:5 4}
+
+/* Shared controls work in-page and in the same full-screen canvas state. */
+.canvas-studio{min-width:0}.canvas-studio-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0;font-size:12px;color:#436553}
+.canvas-studio-heading button{margin-left:auto;background:#1c6248;color:white;white-space:nowrap}
+.canvas-library-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.canvas-library-toolbar section{padding:10px;border:1px solid #d9e5dd;border-radius:9px;background:white;min-width:0}
+.canvas-library-toolbar b{display:block;font-size:12px;color:#2f5e46;margin-bottom:7px}
+.canvas-library-toolbar label{display:flex;gap:6px;align-items:center;font-size:11px;color:#718176;margin-top:5px}
+.canvas-library-toolbar select{width:100%;min-width:0;padding:6px;font-size:12px;border:1px solid #ceddd2;border-radius:5px;background:white}
+body.canvas-fullscreen-open{overflow:hidden}
+.canvas-studio.is-fullscreen{position:fixed;inset:0;z-index:3000;background:#f3f7f4;padding:12px 18px;display:flex;flex-direction:column;gap:6px;overflow:hidden;box-sizing:border-box}
+.canvas-studio.is-fullscreen .canvas-studio-heading{margin:0;flex:0 0 auto}
+.canvas-studio.is-fullscreen .canvas-library-toolbar{margin:0;flex:0 0 auto}
+.canvas-studio.is-fullscreen .canvas-library-toolbar section{padding:7px 10px}
+.canvas-studio.is-fullscreen .selling-review{flex:0 0 auto;max-height:20vh;overflow:auto;margin:0;padding:8px 12px}
+.canvas-studio.is-fullscreen>p.sub{margin:0;flex:0 0 auto}
+.canvas-studio.is-fullscreen #composer-canvas{flex:1 1 auto;height:auto;min-height:0;max-height:none}
+@media(max-width:700px){.canvas-library-toolbar{grid-template-columns:1fr}.canvas-studio.is-fullscreen .canvas-library-toolbar{max-height:26vh;overflow:auto}.canvas-studio-heading>span{font-size:11px}}
+
+.canvas-library-toolbar label{display:grid;grid-template-columns:30px minmax(0,1fr)}
+.canvas-studio.is-fullscreen .canvas-studio-heading{order:-1}

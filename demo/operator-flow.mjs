@@ -1,6 +1,6 @@
-import {adaptationContext,assessmentIssues} from './segment-flow.mjs?v=20261209-matching-1';
-import {recipeConnectionIssues} from './selling-match.mjs?v=20261209-matching-1';
-import {categoryLibrary,categoryRecipes} from './library-category.mjs?v=20261209-board-1';
+import {adaptationContext,assessmentIssues} from './segment-flow.mjs?v=20261209-match-1';
+import {recipeConnectionIssues,matchProductKey} from './selling-match.mjs?v=20261209-match-1';
+import {categoryLibrary,categoryRecipes} from './library-category.mjs?v=20261209-studio-1';
 export const roleName={H:'钩子',S:'卖点',C:'收尾'};
 export function referenceInputIssues(recipe,library=[],sources=[]){
  const issues=[];
@@ -27,11 +27,12 @@ export function productionNext(plan,choices={}){
 }
 export function refreshRecipeInputs(r,product,library){
  const changed=r.productRev!==product.rev||r.parts.some(p=>library.some(a=>a.id===p.asset.id&&a.rev!==p.asset.rev));if(!changed)return false;
- r.parts=r.parts.map(p=>({...p,asset:structuredClone(library.find(a=>a.id===p.asset.id)||p.asset)}));r.productRev=product.rev;r.productSnapshot=structuredClone(product);r.rev++;r.checks=[];if(r.returnedVideo)r.returnedVideo.reviewed=false;return true;
+ r.parts=r.parts.map(p=>{const asset=structuredClone(library.find(a=>a.id===p.asset.id)||p.asset);if(p.asset.canvasReferenceScope===matchProductKey(product))Object.assign(asset,{canvasReferenceScope:p.asset.canvasReferenceScope,referenceCategory:p.asset.referenceCategory,crossCategoryReference:p.asset.crossCategoryReference});return {...p,asset};});r.productRev=product.rev;r.productSnapshot=structuredClone(product);r.rev++;r.checks=[];if(r.returnedVideo)r.returnedVideo.reviewed=false;return true;
 }
 export function projectNext(s){
  if(!s.product?.asin&&!s.product?.ourPick?.asin&&!s.product?.sku)return {step:0,label:'选择要制作的商品',hint:'先确认商品和站点，再选择参考视频。'};
  const refs=[...s.sources||[],...s.referenceSources||[]],lib=categoryLibrary(s.library||[],s.product,refs,s.analysisRecords||{}),recipes=categoryRecipes(s.recipes||[],s.product,refs,s.analysisRecords||{}),r=recipes.find(x=>x.id===s.activeRecipe);
+ if(r&&s.selection&&JSON.stringify([s.selection.hook,...s.selection.selling||[],s.selection.cta])!==JSON.stringify(r.parts.map(p=>p.asset.id)))return {step:3,label:'完成并整合当前画布',hint:'画布连线或顺序已改变，整合当前选择后再继续制作。'};
  if(r&&recipeConnectionIssues(r,s).length)return {step:3,label:'审阅参考与我方卖点连线',hint:'绿卡借鉴表达，蓝卡提供我方事实；逐对审阅后再整合。'};
  if(r?.assessment?.approved&&!referenceInputIssues(r,s.library,refs).length&&!assessmentIssues(r.assessment,adaptationContext(r,s.product),true).length){const next=productionNext(r.segmentPlan,r.mixSelection||{});return {step:5,label:next.label,hint:'继续当前商品的分段任务；编号和文件由系统管理。'};}
  if(r)return {step:4,label:'适配并审阅这套组合',hint:'商品和参考组合自动带入，返回后只核对文案、画面和问题。'};
