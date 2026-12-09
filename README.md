@@ -75,6 +75,30 @@ python -m pipeline.rebuild_batch --product SF24-0770
 
 复制 `.env.example` 为 `.env` 后按需填写。
 
+## MCP 接入（对外提供工具）
+
+本仓库自带一个本地 MCP server，不依赖第三方 SDK：
+
+```bash
+python -m mcp_server.server
+```
+
+在 Claude Desktop / DSH 里挂载（工作目录设为仓库根目录）：
+
+```json
+{
+  "mcpServers": {
+    "meiying-workbench": {
+      "command": "python",
+      "args": ["-m", "mcp_server.server"],
+      "cwd": "C:\\path\\to\\auto_video_make_database"
+    }
+  }
+}
+```
+
+提供 7 个工具：`list_products`、`get_product`、`recommend_candidates`、`candidate_videos`、`reverse_handoff`、`parse_analysis`、`build_queue`。详见 [mcp_server/README.md](mcp_server/README.md)。
+
 ## 边界与已知限制
 
 - **即梦**：页面技能「视频反解」没有公开 API，采用人工复制交接或本地 Edge 复用登录态；免费模型为 GLM 5.3 Flash（0 积分）。

@@ -2,8 +2,8 @@
 
 仅依赖标准库。token 读取顺序：
 1. 环境变量 MEIYING_KB_TOKEN
-2. 文件 %MEIYING_KB_TOKEN_FILE% 或默认
-   C:/Users/Administrator/Desktop/knowledge/meiying_knowledge/.runtime/read-token.txt
+2. 文件 %MEIYING_KB_TOKEN_FILE% 或 <项目>/.runtime/kb.token
+   （兼容旧路径 C:/Users/Administrator/Desktop/knowledge/meiying_knowledge/.runtime/read-token.txt）
 """
 from __future__ import annotations
 
@@ -13,18 +13,25 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BASE = os.environ.get("MEIYING_KB_URL", "http://127.0.0.1:3004")
 DEFAULT_TOKEN_FILE = Path(os.environ.get(
     "MEIYING_KB_TOKEN_FILE",
-    r"C:\Users\Administrator\Desktop\knowledge\meiying_knowledge\.runtime\read-token.txt",
+    str(ROOT / ".runtime" / "kb.token"),
 ))
+LEGACY_TOKEN_FILE = Path(r"C:\Users\Administrator\Desktop\knowledge\meiying_knowledge\.runtime\read-token.txt")
 
 
 def token() -> str:
     env = (os.environ.get("MEIYING_KB_TOKEN") or "").strip()
     if env:
         return env
-    return DEFAULT_TOKEN_FILE.read_text(encoding="utf-8").strip()
+    for path in (DEFAULT_TOKEN_FILE, LEGACY_TOKEN_FILE):
+        if path.exists():
+            return path.read_text(encoding="utf-8").strip()
+    raise RuntimeError(
+        "缺少知识库 token：设置 MEIYING_KB_TOKEN，或把 token 写入 .runtime/kb.token"
+    )
 
 
 def get(path: str, params: dict | None = None, timeout: int = 60) -> dict:

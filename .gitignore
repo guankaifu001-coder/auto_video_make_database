@@ -25,3 +25,6 @@ deliverables/**/*.mp4
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# 交付密钥文件
+交付-密钥与一键配置.md

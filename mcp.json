@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "meiying-workbench": {
+      "command": "python",
+      "args": ["-m", "mcp_server.server"],
+      "cwd": "C:\\path\\to\\auto_video_make_database"
+    }
+  }
+}
