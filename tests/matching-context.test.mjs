@@ -15,5 +15,5 @@ test('reference and own product cards have distinct source classes, concise know
  const reference={id:'S1',kind:'S',origin:'reverse',confirmed:true,rev:1,title:'参考展示方式',text:'参考内容',evidence:'可见操作'};
  const state={product:{asin:'A',name:'猫砂盆',rev:1,facts:[{id:'P1',text:'我方产品事实',verified:true}]},library:[reference],selection:{selling:[]}};
  const html=renderComposerBoard({state,active:()=>null},state.library);
- for(const text of ['is-reference-b','is-own-b','data-selling-output="S1"','data-selling-input="P1"','画面展示','我方产品事实','人工审阅与连线'])assert.ok(html.includes(text),text);
+ for(const text of ['is-reference-b','is-own-b','data-selling-output="S1"','data-selling-input="P1"','画面展示','我方产品事实','匹配与确认'])assert.ok(html.includes(text),text);
 });

@@ -1,0 +1,2 @@
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const open=document.querySelector('.studio-aside.is-open');if(open)document.querySelector('[data-action="toggle-evidence"]')?.click();}});
+const observer=new MutationObserver(()=>{const header=document.querySelector('#app>header');if(!header||header.dataset.wbStyled)return;header.dataset.wbStyled='true';const brand=header.querySelector('.brand');if(brand)brand.innerHTML='<span class="mark">M</span><span>美鹰内容工作台<small>产品视频创作</small></span>';});observer.observe(document.querySelector('#app'),{childList:true});

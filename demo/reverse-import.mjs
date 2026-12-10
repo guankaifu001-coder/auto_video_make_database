@@ -1,5 +1,5 @@
 import {clone} from './domain.mjs?v=20261209-duration-1';
-export {extractAnalysisJson,extractAnalysisResult} from './reverse-json.mjs?v=20261209-board-1';
+export {extractAnalysisJson,extractAnalysisResult} from './reverse-json.mjs?v=20261210-json-1';
 export function batchFromResults(results){return {kind:'meiying_reverse_batch',schema:'three-frequency-v1',videos:results.filter(r=>r?.ok&&r.analysis).map(r=>({videoId:r.videoId,url:r.url,title:r.title||'',sourceId:r.sourceId,sourceRev:r.sourceRev,productId:r.productId,raw:r.raw||'',analysis:clone(r.analysis)}))};}
 export function migrateReverseReview(state){
  if(state.reverseReviewPolicy===1)return;

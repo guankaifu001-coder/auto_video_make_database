@@ -21,7 +21,9 @@ function syntaxMessage(error,text){
  const location=String(error.message).match(/line\s+(\d+)\s+column\s+(\d+)/);
  const before=Number.isFinite(position)?text.slice(0,position):'';
  const line=location?.[1]||before.split('\n').length,column=location?.[2]||(before.length-before.lastIndexOf('\n'));
- return `JSON格式错误：第${line}行、第${column}列附近。请复制完整返回，或使用“复制格式修复任务”；不会猜测或补写镜头。`;
+ const offset=Number.isFinite(position)?position:text.split('\n').slice(0,Number(line)-1).reduce((n,x)=>n+x.length+1,0)+Number(column)-1;
+ const nearby=text.slice(Math.max(0,offset-40),Math.min(text.length,offset+65)).replace(/[\r\n]+/g,' ');
+ return `JSON格式错误：第${line}行、第${column}列附近。出错位置附近：${nearby}。常见原因是文字中含未转义的英文双引号，例如印有 \"标签\" 应在JSON中写为 \\"标签\\"。请使用“复制格式修复任务”仅修复格式；原文保留，不猜测或补写镜头。`;
 }
 export function extractStructuredResult(input,field='segments'){
  const label=field==='rows'?'镜头评估':'镜头';

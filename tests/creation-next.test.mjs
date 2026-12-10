@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {creationSelectionStatus,newCreation} from '../demo/generation-package.mjs';
+const s=()=>{const x={product:{asin:'A',facts:[{id:'P1',text:'卖点',verified:true}],images:['image.jpg']}};x.canvasCreation=newCreation(x.product);return x;};
+test('selected facts and images advance to preparing a draft, never another selection hint',()=>{const x=s();x.canvasCreation.factIds=['P1'];x.canvasCreation.imageIds=['IMG01'];const next=creationSelectionStatus(x);assert.equal(next.canPrepare,true);assert.match(next.label,/生成首版/);assert.deepEqual(next.missing,[]);});
+test('missing selections are specific and stale IDs do not count as complete',()=>{const x=s();assert.equal(creationSelectionStatus(x).canPrepare,false);x.canvasCreation.factIds=['P1'];assert.ok(creationSelectionStatus(x).missing.some(x=>x.includes('图片')));x.canvasCreation.imageIds=['old-image'];assert.equal(creationSelectionStatus(x).canPrepare,false);x.canvasCreation.imageIds=['IMG01'];x.canvasCreation.factIds=['old-fact'];assert.equal(creationSelectionStatus(x).canPrepare,false);});

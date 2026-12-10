@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {productFromVersion} from '../demo/product-context.mjs';
+import {connectSelling,reviewConnection,captureRecipeConnections} from '../demo/selling-match.mjs';
+import {activateMatch,exportMatchVersion} from '../demo/match-advisor.mjs';
+import {adaptationContext} from '../demo/segment-flow.mjs';
+test('all ASIN bullets and specs are preserved, none auto verified',()=>{const v={asin:'X',site:'UK',bullets:Array.from({length:8},(_,i)=>({text:'卖点'+i,original:'original'+i})),specs:{尺寸:'20cm',材质:'木'},images:['main.jpg']};const p=productFromVersion({spu:{spu:'A'},version:v,category:'化妆台'});assert.equal(p.facts.length,10);assert.deepEqual(p.specs,v.specs);assert.equal(p.claims.length,8);assert.ok(p.facts.every(f=>!f.verified));});
+test('one reference can use multiple own facts and full evidence follows the exact product',()=>{const s={product:{asin:'A',market:'UK',rev:1,name:'猫砂盆',facts:[{id:'P1',text:'事实1',verified:true},{id:'P2',text:'事实2',verified:true},{id:'P3',text:'待核实',verified:false}],specs:{材质:'木'},claims:[{text:'原始五点'}],knowledge:{product:{title:'本产品'}}},library:[{id:'S1',kind:'S',origin:'reverse',categoryKey:'litter-box',confirmed:true,rev:1}]};const a=connectSelling(s,'S1','P1'),b=connectSelling(s,'S1','P2');activateMatch(s,a.id);activateMatch(s,b.id);reviewConnection(s,a.id,true);reviewConnection(s,b.id,true);const r={parts:[{asset:s.library[0],duration:4}]};captureRecipeConnections(r,s);const c=adaptationContext(r,s.product);assert.deepEqual(c.parts[0].matchedFactIds,['P1','P2']);assert.equal(c.product.evidence.allFacts.length,3);assert.equal(c.product.verifiedFacts.length,2);assert.equal(exportMatchVersion(s,a.id).product.specs.材质,'木');});
+

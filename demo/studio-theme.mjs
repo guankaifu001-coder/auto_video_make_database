@@ -1,0 +1,12 @@
+const $=s=>document.querySelector(s);
+export function installStudioTheme(h){
+ let theme;try{theme=localStorage.getItem('meiying-studio-theme')||'light';}catch{theme='light';}
+ const title=$('.workspace-head h1');if(title)title.textContent='产品视频创作';$('.workspace-head p').textContent='从我方产品出发，让素材、卖点和脚本自然衔接。';$('.brand').innerHTML='<b>M</b><span>美鹰 <small>STUDIO</small></span>';
+ const full=document.createElement('a');full.className='studio-data-link';full.href='workbench.html';full.textContent='选品与资料';full.title='打开完整选品与资料工作台';$('#save-creation').before(full);
+ const solutions=document.createElement('button');solutions.id='studio-solutions';solutions.textContent='解决方案';solutions.onclick=()=>{h.open('script');document.querySelector('.inspector [data-ca="solutions"]')?.click();};$('#export').before(solutions);
+ const switcher=document.createElement('button');switcher.id='studio-theme-switch';switcher.className='studio-icon-button';switcher.setAttribute('aria-label','切换深浅主题');$('#export').before(switcher);
+ function apply(){document.body.dataset.studioTheme=theme;switcher.innerHTML=theme==='light'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19.5 14.7A8 8 0 019.3 4.5 8 8 0 1019.5 14.7z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';switcher.title=theme==='light'?'切换深色工作室':'切换浅色工作室';try{localStorage.setItem('meiying-studio-theme',theme);}catch{}}
+ switcher.onclick=()=>{theme=theme==='light'?'dark':'light';apply();};apply();$('#save-creation').textContent='保存';$('#save-creation').title='保存当前创作项目到共享后台';$('#export').textContent='导出生成包';$('.demo-label').textContent='本机草稿';
+ document.addEventListener('error',e=>{const image=e.target;if(!(image instanceof HTMLImageElement))return;if(image.closest('.creative-card-thumbs')){image.style.display='none';if([...image.parentElement.querySelectorAll('img')].every(i=>i.style.display==='none'))image.parentElement.style.display='none';}else if(image.matches('.creative-card-image>img')){image.style.display='none';if(!image.parentElement.querySelector('.studio-missing-image')){const button=document.createElement('button');button.className='creative-empty studio-missing-image';button.dataset.creativeEdit=image.closest('[data-node]')?.dataset.node||'product';button.textContent='图片暂不可用 · 点击更换';image.parentElement.append(button);}}},true);
+ return {theme:()=>theme};
+}

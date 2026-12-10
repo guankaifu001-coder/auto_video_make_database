@@ -1,3 +1,4 @@
+import {formatVideoDuration,knownVideoDuration} from './video-duration-label.mjs?v=20261210-duration-1';
 import imageCache from './catalog/product-images.json' with {type:'json'};
 import {matchingCandidates,mainProductImage} from './product-match.mjs?v=20261209-operator-1';
 import ourProducts from './catalog/our-products.json' with {type:'json'};
@@ -54,6 +55,8 @@ export function buildQueue(picks,product={}){
 
 
 function imageCell(version,title){const image=mainProductImage(version);return `<span class="our-product-image">${image?`<img src="${esc(imageCache[image]||image)}" data-original-src="${esc(image)}" alt="${esc(title)}主图" loading="lazy" data-our-product-image><span class="our-image-fallback" hidden>主图暂不可用</span>`:'<span class="our-image-fallback">暂无主图</span>'}</span>`;}
+function imageGallery(images){if(!images||!images.length)return '';return `<div class="our-gallery">${images.map((u,i)=>`<button type="button" class="our-thumb${i===0?' on':''}" data-action="set-main-image" data-index="${i}" title="${i===0?'当前主图':'设为主图'}"><img src="${esc(imageCache[u]||u)}" alt="图${i+1}" loading="lazy" onerror="this.style.visibility='hidden'"></button>`).join('')}</div>`;}
+function productDetail(s){const facts=s.product.facts||[];const imgs=s.product.images||[];const specs=s.product.specs||{};return `<div class="product-detail"><div class="pd-section"><h4>产品事实（五点 / 规格）</h4>${facts.length?facts.map(f=>`<div class="pd-fact"><span>${esc(f.text)}</span><em>${esc(f.source||'')}</em>${f.text?`<button class="text" data-action="use-fact-asset" data-id="${esc(f.id)}">用作卖点素材</button>`:''}</div>`).join(''):'<p class="sub">还没有产品事实，请先选择产品。</p>'}</div><div class="pd-section"><h4>产品图片（${imgs.length} 张）</h4>${imgs.length?`<div class="pd-gallery">${imgs.map((u,i)=>`<figure><img src="${esc(imageCache[u]||u)}" alt="图${i+1}" loading="lazy" onerror="this.style.visibility='hidden'"><figcaption><button class="text" data-action="set-main-image" data-index="${i}">${i===0?'当前主图':'设主图'}</button><button class="text" data-action="use-image-asset" data-index="${i}" data-url="${esc(u)}">用作素材</button></figcaption></figure>`).join('')}</div>`:'<p class="sub">当前版本没有产品图。</p>'}</div>${Object.keys(specs).length?`<div class="pd-section"><h4>规格</h4><div class="pd-specs">${Object.entries(specs).slice(0,14).map(([k,v])=>`<span><b>${esc(k)}</b>${esc(String(v))}</span>`).join('')}</div></div>`:''}</div>`;}
 function matchLabel(result){return `<span class="our-type-tag">${esc(result.type.label)}</span><span class="our-match-tag ${result.items.length?'has-match':'no-match'}">Kalodata · ${result.items.length?'同类参考 '+result.items.length+' 个':'无匹配'}</span>`;}
 
 export function renderOurProducts(c){
@@ -67,7 +70,7 @@ export function renderOurProducts(c){
   const picked=state.product?.ourPick;
   const pickedVersion=picked?findVersion(picked.spu,picked.asin)?.version:null;
   const selectedMatch=matchingCandidates(state.product,ALL_RECS.flatMap(r=>r.items||[]));
-  const summary=picked?`<div class="our-picked">${imageCell(pickedVersion||{},state.product.name)}<div class="our-picked-info"><b>已选：${esc(state.product.name)}</b><span>${esc(picked.spu)} · ${esc(picked.site)} · ${esc(picked.asin)}</span><span>事实 ${state.product.facts?.length||0} 条 · 图片 ${state.product.images?.length||0} 张</span><span class="our-match-tags">${matchLabel(selectedMatch)}</span></div></div>`:'<div class="our-picked empty-pick">还没有选我们的产品；点一行选中它，脚本里的“产品事实”会替换成真实资料。</div>';
+  const summary=picked?`<div class="our-picked">${imageCell(pickedVersion||{},state.product.name)}<div class="our-picked-info"><b>已选：${esc(state.product.name)}</b><span>${esc(picked.spu)} · ${esc(picked.site)} · ${esc(picked.asin)}</span><span>事实 ${state.product.facts?.length||0} 条 · 图片 ${state.product.images?.length||0} 张</span><span class="our-match-tags">${matchLabel(selectedMatch)}</span>${imageGallery(state.product.images||[])}<button class="text our-detail-toggle" data-action="toggle-product-detail">${state.ourDetail?'收起产品详情':'查看产品详情（卖点 / 规格 / 图库）'}</button>${state.ourDetail?productDetail(state):''}</div></div>`:'<div class="our-picked empty-pick">还没有选我们的产品；点一行选中它，脚本里的“产品事实”会替换成真实资料。</div>';
   const rows=spus.map(spu=>{
     const isPicked=!!picked&&picked.spu===spu.spu;
     const version=(isPicked?(spu.versions||[]).find(v=>v.asin===picked.asin&&v.site===picked.site):null)||firstVersion(spu.spu)?.version||{};
@@ -85,7 +88,7 @@ export function renderOurProducts(c){
   const more=all.length>limit
     ? `<button class="text our-more" data-action="our-more">显示更多（还有 ${all.length-limit} 个）</button>`
     : (limit>8?`<button class="text our-more" data-action="our-more">收起</button>`:'');
-  return `<section id="our-products-panel"><div class="panel-head"><div><h2>01A / 选我们自己的产品（DTC 真实资料）</h2><div class="sub">共 ${esc(category?.spuCount||0)} 个 SPU；点一行选中，右侧可切换站点版本。</div></div><span class="chip">${esc(ourProducts.source||'DTC 知识库')}</span></div><div class="body our-products">
+  return `<section id="our-products-panel"><div class="panel-head"><div><h2>选择我方商品</h2><div class="sub">共 ${esc(category?.spuCount||0)} 个 SPU；点一行选中，右侧可切换站点版本。</div></div><span class="chip">我方商品资料</span></div><div class="body our-products">
     <div class="filters"><div class="tabs">${ourProducts.categories.map(c=>`<button class="${c.name===active?'active':''}" data-action="our-cat" data-id="${esc(c.name)}">${esc(c.name)} ${c.spuCount}</button>`).join('')}</div><input type="search" id="our-query" value="${esc(state.ourQuery||'')}" placeholder="搜 SPU 编码或标题（如 SF24-0770）" aria-label="搜索我们的产品"></div>
     ${summary}
     <div class="our-list">${rows}</div>
@@ -112,7 +115,7 @@ export function renderCandidates(c){
         <img src="${esc(v.cover||'')}" alt="视频${k+1}封面" loading="lazy">
         <span class="play">▶</span>
         <label class="pickbox" title="勾选这一条去拆解"><input type="checkbox" data-action="pick-video" data-id="${esc(vid)}" data-product-id="${esc(item.product_id||item.productId||item.id||'')}" data-product-title="${esc(item.title||'')}" data-url="${esc(v.url)}" ${on?'checked':''}><span>选</span></label>
-        <figcaption>${bad?'链接不可用':'视频'+(k+1)}</figcaption>
+        <figcaption>${bad?'链接不可用':'视频'+(k+1)}</figcaption><span class="cand-duration" data-candidate-duration="${esc(v.url)}" aria-label="视频总时长">${formatVideoDuration(v.duration||knownVideoDuration(v.url))}</span>
       </figure>`;
     }).join('');
     return `<article class="cand">
@@ -130,7 +133,7 @@ export function renderCandidates(c){
   const sites=[...new Set(items.map(i=>i.country||i.site).filter(Boolean))].join(' / ');
   const head=pick?`<div class="cand-picked-product">为「${esc(product.name)}」匹配 <span class="tiny">产品标签：${esc(want)} · ${sites?'候选站点 '+esc(sites):'当前候选库无对应类型'} · 同产品类型参考</span></div>`:'<div class="cand-picked-product">请先选择我们的产品，再展示对应类型的候选。</div>';
 
-  return `<div class="panel-head" id="candidates-panel"><div><h2>01B / 对应品类的爆款视频（Kalodata）</h2><div class="sub">按成交额排序；点封面可预览，勾选其中的视频后「去拆解」跳到第 2 步。</div></div><span class="chip">${esc(want)} · ${items.length} 个商品</span></div>
+  return `<div class="panel-head" id="candidates-panel"><div><h2>同类爆款视频参考</h2><div class="sub">按成交额排序；点封面可预览，勾选其中的视频后「去拆解」跳到第 2 步。</div></div><span class="chip">${esc(want)} · ${items.length} 个商品</span></div>
   <div class="body candidates-inline">${head}<div class="cand-grid">${cards||`<div class="empty candidate-no-match"><b>${pick?'无匹配商品':'未选择产品'}</b><p>${pick?`当前已加载的 Kalodata 候选数据中，没有「${esc(want)}」类型商品。`:'请选择上方产品。'}</p></div>`}</div>
   <div class="cand-foot"><span>已选 <b id="cand-count">${picks.length}</b> 条视频</span><div class="actions"><button type="button" class="primary" data-action="go-decompose" ${picks.length?'':'disabled'}>去拆解 →</button><button data-action="download-queue">下载反解队列 JSON</button><button class="text" data-action="clear-queue">清空勾选</button></div></div>
   <p class="sub">勾选后进入第2步，复制指令到即梦新对话进行反解，再把完整JSON粘回工作台。当前采用人工免费交接，登录及免费条件以即梦页面为准。</p></div>`;
