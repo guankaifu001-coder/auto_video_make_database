@@ -20,11 +20,10 @@ export function connectSelling(state,referenceId,factId){
  const reference=matchReferences(state).find(a=>a.id===referenceId),fact=state.product.facts?.find(f=>f.id===factId);
  if(!reference)throw Error('请先选择已校对的同类参考卖点');
  if(!fact?.text?.trim())throw Error('当前商品没有这条卖点');
- if(!fact.verified)throw Error('先核对蓝色卡片的产品资料依据，再连接');
  state.sellingConnections||=[];
  let link=state.sellingConnections.find(x=>x.productKey===matchProductKey(state.product)&&x.referenceId===referenceId&&x.factId===factId);
  if(link&&!connectionIssues(link,state.product,state.library).filter(x=>x!=='尚未人工审阅连接').length)return link;
- const next={id:link?.id||'MATCH-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)),productKey:matchProductKey(state.product),productRev:state.product.rev,referenceId,referenceRev:reference.rev,factId,factText:fact.text,reviewed:false,adopted:link?.adopted??!sellingConnections(state).some(x=>x.referenceId===referenceId&&x.adopted!==false),reviewNote:link?.reviewNote||'',createdAt:new Date().toISOString()};
+ const next={id:link?.id||'MATCH-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)),productKey:matchProductKey(state.product),productRev:state.product.rev,referenceId,referenceRev:reference.rev,factId,factText:fact.text,reviewed:false,adopted:link?.adopted??true,reviewNote:link?.reviewNote||'',createdAt:new Date().toISOString()};
  if(link){delete link.analysis;Object.assign(link,next);}else{link=next;state.sellingConnections.push(link);}
  return link;
 }

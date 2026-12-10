@@ -31,7 +31,7 @@ import {handoffText,renderImportFeedback} from './handoff.mjs?v=20261210-images-
 import {languageExport} from './i18n.mjs?v=20261209-operator-1';
 import {mountComposerBoard} from './composer-board.mjs?v=20261210-plan-1';
 import {findVersion,candidateById,firstVersion,buildQueue,filterCandidatePicks,renderOurProducts,cachedProductImage} from './our-products.mjs?v=20261210-workbench-2';
-import {shell,renderBatch,renderAnalysis,renderLibrary,renderComposer,renderDelivery} from './views.mjs?v=20261210-workbench-2';
+import {shell,renderBatch,renderAnalysis,renderLibrary,renderComposer,renderDelivery} from './views.mjs?v=20261210-flow-qa-1';
 const $=s=>document.querySelector(s);
 const productDefaults={rev:1,name:'请先选择我方商品',size:'',material:'',storage:'',bed:'',facts:[],images:[]};
 let dragged=null;
