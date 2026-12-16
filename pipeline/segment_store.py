@@ -31,8 +31,8 @@ CREATE TABLE IF NOT EXISTS segment_clips(id TEXT PRIMARY KEY,segment_id TEXT,ver
   identity=product.get('asin') or product.get('sku') or product.get('name')
   if not identity or not key or json.loads(key)!=[identity,product.get('site','')]:raise ValueError('商品身份与ASIN/站点不一致')
   if p.get('reviewed') is not True or not p.get('style','').strip():raise ValueError('先审核最终剧本及统一视觉规则')
-  if not 3<=len(rows)<=20 or len(parts)!=len(rows):raise ValueError('需要3至20个已审核片段')
-  if rows[0].get('kind')!='H' or rows[-1].get('kind')!='C' or any(r.get('kind')!='S' for r in rows[1:-1]):raise ValueError('片段应按钩子、卖点、收尾排布')
+  if not 1<=len(rows)<=20 or len(parts)!=len(rows):raise ValueError('需要1至20个已审核片段')
+  if not re.fullmatch('H*S+C*' if ctx.get('schema')=='canvas-production-v1' else 'HS+C',''.join(str(r.get('kind')) for r in rows)) or any(r.get('kind') not in ('H','S','C') for r in rows):raise ValueError('片段应按钩子、卖点、收尾排布')
   facts={f['id'] for f in product.get('verifiedFacts',[]) if f.get('text')};total=0;clean=[];seen=set()
   for row,part in zip(rows,parts):
    if row.get('assetId')!=part.get('assetId') or row.get('kind')!=part.get('kind') or row['assetId'] in seen:raise ValueError('片段身份或顺序不一致')
@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS segment_clips(id TEXT PRIMARY KEY,segment_id TEXT,ver
    if re.fullmatch(r'(无法确认|待适配|待填写)[。.!！]?',row.get('text','').strip()):raise ValueError('我方文案不能是无法确认等占位内容')
    if not row.get('visual','').strip() or not row.get('prompt','').strip() or not row.get('title','').strip():raise ValueError('缺少我方片段画面或生成指令')
    clean.append({k:row.get(k) for k in ['assetId','kind','title','text','visual','factIds','duration','prompt']})
+  if ctx.get('adaptation')=='B' and (not 15<=total<=60 or any(r['duration']>15 for r in clean)):raise ValueError('成片需15至60秒，单段最多15秒')
   if not math.isfinite(total) or total<=0:raise ValueError('审核组合总时长必须为有效正数')
   pid=digest({'context':ctx,'style':p['style'],'rows':clean})[:32];product_folder=self.root/'products'/(safe_name(identity)+'_'+safe_name(product.get('site',''))+'_'+digest(key)[:8]);now=time.time();segments=[]
   with self.store.connect() as c:
@@ -92,20 +93,26 @@ CREATE TABLE IF NOT EXISTS segment_clips(id TEXT PRIMARY KEY,segment_id TEXT,ver
    c.execute('BEGIN IMMEDIATE');version=c.execute('SELECT COALESCE(MAX(version),0)+1 FROM segment_clips WHERE segment_id=?',(sid,)).fetchone()[0];folder=Path(unit['path'])/('v'+str(version).zfill(2));folder.mkdir(parents=True,exist_ok=True);target=folder/'video.mp4';shutil.copy2(media['path'],target)
    c.execute('INSERT INTO segment_clips VALUES(?,?,?,?,?,?,0,?,?)',(cid,sid,version,mid,str(target),json.dumps(metadata),'',now))
   (folder/'manifest.json').write_text(json.dumps({'id':cid,'segmentId':sid,'code':unit['code'],'version':version,'mediaId':mid,'metadata':metadata,'reviewed':False},ensure_ascii=False,indent=2),encoding='utf-8')
-  return self.clip(cid)
+  from pipeline.clip_library import archive_clip
+  return archive_clip(self.store,self.clip(cid))
  def review_clip(self,cid,reviewed,note):
   self.clip(cid)
   if not isinstance(reviewed,bool):raise ValueError('审核状态无效')
   if reviewed and not str(note).strip():raise ValueError('请记录外观、动作与声音的审片结论')
   with self.store.connect() as c:c.execute('UPDATE segment_clips SET reviewed=?,review_note=? WHERE id=?',(int(reviewed),str(note)[:2000],cid))
-  result=self.clip(cid);(Path(result['path']).parent/'manifest.json').write_text(json.dumps({k:v for k,v in result.items() if k!='path'},ensure_ascii=False,indent=2),encoding='utf-8');return result
+  result=self.clip(cid);(Path(result['path']).parent/'manifest.json').write_text(json.dumps({k:v for k,v in result.items() if k!='path'},ensure_ascii=False,indent=2),encoding='utf-8')
+  from pipeline.clip_library import archive_clip
+  return archive_clip(self.store,result)
  def mix_payload(self,p):
+  if p.get('libraryMix') is True:
+   from pipeline.clip_library import ClipLibrary
+   return ClipLibrary(self.store).mix_payload(p)
   plan=self.plan(p.get('planId',''))
   if p.get('productKey')!=plan['productKey']:raise ValueError('混剪商品与审核剧本不一致')
   rows=p.get('rows') or [];units={s['id']:s for s in plan['segments']}
   if len(rows)!=len(units) or {r.get('segmentId') for r in rows}!=set(units):raise ValueError('混剪必须使用本审核剧本的每个片段且不重复')
   kinds=[units[r['segmentId']]['kind'] for r in rows]
-  if kinds[0]!='H' or kinds[-1]!='C' or any(k!='S' for k in kinds[1:-1]):raise ValueError('保留钩子开场、卖点展开、收尾结束')
+  if not re.fullmatch('H*S+C*',''.join(kinds)):raise ValueError('请保留卖点，钩子和收尾可选')
   shots=[];timepoint=0
   for row in rows:
    unit=units[row['segmentId']];clip=self.clip(row.get('clipId',''))
@@ -114,9 +121,9 @@ CREATE TABLE IF NOT EXISTS segment_clips(id TEXT PRIMARY KEY,segment_id TEXT,ver
    start=number(row.get('in',0));duration=number(row.get('duration',unit['duration']))
    if abs(duration-number(unit['duration']))>.02:raise ValueError('混剪时长改变了审核剧本，请回组合修改并重审')
    if start<0 or duration<=0 or start+duration>clip['metadata']['duration']+.04:raise ValueError('视频长度不足或裁剪越界，不循环补足')
-   shots.append({'start':round(timepoint,3),'end':round(timepoint+duration,3),'mediaPath':clip['path'],'kind':'video','inPoint':start,'noLoop':True,'text':unit['text'] if p.get('captions') else '','title':unit['title'],'segmentId':unit['id'],'clipId':clip['id'],'clipVersion':clip['version'],'hasAudio':clip['metadata']['hasAudio']});timepoint+=duration
+   shots.append({'start':round(timepoint,3),'end':round(timepoint+duration,3),'mediaPath':clip['path'],'kind':'video','inPoint':start,'noLoop':True,'text':unit['text'] or '','title':unit['title'],'segmentId':unit['id'],'clipId':clip['id'],'clipVersion':clip['version'],'hasAudio':clip['metadata']['hasAudio']});timepoint+=duration
   if not math.isfinite(timepoint) or timepoint<=0:raise ValueError('混剪总时长必须为有效正数')
-  return {**p,'shots':shots,'plan':plan,'productKey':plan['productKey'],'keepClipAudio':bool(p.get('keepAudio'))}
+  return {'planId':plan['id'],'shots':shots,'plan':plan,'productKey':plan['productKey'],'keepClipAudio':bool(p.get('keepAudio')),'burnCaptions':bool(p.get('captions')),'captions':bool(p.get('captions'))}
  def output_file(self,pid,name):
   with self.store.connect() as c:r=c.execute('SELECT path FROM segment_plans WHERE id=?',(pid,)).fetchone()
   if not r:raise KeyError('剧本不存在')

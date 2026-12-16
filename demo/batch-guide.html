@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><title>批量反解与分镜制作 · 美鹰内容工作台</title>
+<style>
+body{font:16px/1.9 'Microsoft Yahei UI',sans-serif;color:#1c2c43;margin:0;background:#f5f7fb}main{background:white;max-width:940px;margin:36px auto;padding:32px 54px;border-radius:20px;border:1px solid #e0e6f0}a{color:#3357ae}h1{font-size:30px;margin:22px 0 6px}h2{font-size:22px;margin-top:34px}h3{font-size:17px}td,th{padding:11px 18px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe3ee}table{border-collapse:collapse}th{background:#eff3fb}b{color:#244a9b}code{background:#f1f4fa;padding:2px 6px;border-radius:5px}li{margin:8px 0}aside{background:#f0f6ff;padding:12px 20px;border-radius:12px}summary{cursor:pointer;color:#3357ae;font-weight:600}
+</style></head><body><main>
+<a href="./#batch">← 打开批量反解</a>　·　<a href="canvas-guide.html">自由画布教程</a>
+<h1>从一批商品到逐镜脚本</h1>
+<aside>一次选择多款商品。每个 ASIN 和站点独立建项目，最多同时处理两个商品。同一商品依次处理视频，其他任务排队。关闭工作台标签页后，本机后台继续运行。使用即梦网页时请保持独立 Edge 窗口打开。</aside>
+<h2>1　选商品和参考视频</h2>
+<ol>
+<li>点击工作台顶部的 <b>批量反解</b>，展开 <b>批量选品</b>。可以用空格或逗号分隔多个 ASIN，勾选商品和每款参考数量，点 <b>匹配并加入待提交</b>。</li>
+<li>系统按当前 Kalodata 快照中的同类商品成交额匹配。展开 <b>选择参考视频</b> 核对标题和视频编号，取消不合适的参考。想精挑原片，可回到第 1 步预览并勾选，点 <b>加入自动反解队列</b>。</li>
+<li>要处理已保存的项目，在 <b>分别反解</b> 点 <b>自动反解并入库</b>。已有分镜时可以选 <b>只选已解析</b>。此操作会建立独立项目，保留原来的脚本和项目。</li>
+</ol>
+<h2>2　启动即梦网页自动反解</h2>
+<table><tr><th>方式</th><th>适用场景</th><th>操作和计费</th></tr>
+<tr><td>复用已有解析</td><td>同一视频已解析过</td><td>优先按完整链接复用，重新绑定当前商品，不复用旧商品事实、脚本或审核结论。</td></tr>
+<tr><td>即梦网页 RPA</td><td>保留即梦的视频反解技能</td><td>先点 <b>打开独立即梦窗口</b>，按网页要求登录。系统在新会话选技能、填入视频链接和标题、核验模型及费用。默认只在显示本次免费时发送。单条任务费用不明时可自行确认 <b>单次计费反解</b>。出现验证码或登录失效，处理后点 <b>继续</b>。</td></tr>
+<tr><td>手动回填</td><td>网页改版、链接失效或模型格式需手工整理</td><td>在第 1 步选原片，选择 <b>手动反解</b>，在第 2 步使用 <b>复制到即梦反解 / 回填</b>。只粘贴该视频的完整反解结果。</td></tr>
+</table>
+<p>点 <b>启动批量反解</b> 后即可继续选品。后台自动读取即梦原会话，校验任务编号、视频编号、分镜类型和时间范围，把结果写回提交时的商品。顶部有新结果提醒，打开 <b>批量反解 → 查看结果</b> 可逐镜预览、回看原片、下载原始 JSON，或进入脚本编排。即梦页面长时间未更新时会自动回查已记录的会话。若独立窗口断开，请恢复原会话后点 <b>取回原结果</b>，不会重新发送。部分成功的任务可先 <b>打开素材库</b>，重试会跳过已完成视频，并将完整结果另存为新项目。取消只能停止后续处理，已提交到服务商的请求可能仍会执行和计费。请先核对服务商记录。</p>
+<h2>3　核对推荐连线，编排脚本</h2>
+<ol>
+<li>在入库任务点 <b>打开素材库</b>，核对 ASIN 和站点，点击 <b>勾选卖点，编排脚本</b>。左侧是钩子、卖点和收尾。匹配分数来自主题规则，只供参考。</li>
+<li>逐镜核对参考视频、勾选我方卖点和配图。可调整顺序、增删卖点镜头、指定产品原文摘选和改写要求。全片统一风格，支持 15–60 秒。所有商品参数以选中的我方依据为准。</li>
+<li>点 <b>替换卖点并生成脚本</b> 使用公司文本模型，可能使用 API 额度。也可以 <b>复制匹配任务 / 回填</b>，将任务交给即梦或其他模型，原样保留返回 JSON 的编号、引用和镜头顺序。切换商品或更改编排后需重新复制任务。</li>
+</ol>
+<h2>4　从分镜画布交付</h2>
+<p>载入新稿后逐镜核对我方图片、参考原片、时间点、连续口播和画面。<b>下载制作包 ZIP</b> 包含脚本、逐段制作指令、字幕、我方商品图、引用依据和文件清单。勾选原片时仅打包可读取的 Kalodata MP4，单个不超过 100 MB，合计不超过 200 MB。失败时查看 <code>references/index.json</code> 和 <code>image-list.json</code>。原片只用于分析节奏，请核对素材授权。</p>
+<p>草稿也能下载，实际制作前需审阅。确认本稿后可进入镜头生成，按模型报价确认，之后审片和混剪。视频生成使用即梦 CLI，网页登录与 CLI 授权分别管理。工作台不会自动发布到 TikTok。</p>
+</main></body></html>

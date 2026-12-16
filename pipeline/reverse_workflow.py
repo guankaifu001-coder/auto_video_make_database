@@ -116,13 +116,28 @@ class Chat:
         items = self.page.locator('[class*="assistant-message-text"]')
         return items.last.inner_text() if items.count() else ""
 
-    def send(self, text: str) -> None:
+    def send(self, text: str, *, metered_once=False) -> None:
         editor = self.page.locator('[contenteditable="true"]:visible').last
         editor.click()
         self.page.keyboard.insert_text(text)
         self.page.wait_for_timeout(800)
-        assert_free_selection(self.page)
-        self.page.keyboard.press("Enter")
+        normalize = lambda t: re.sub(r"[\s\u200b\ufeff]+", "", t)
+        expected, actual = normalize(text), normalize(editor.inner_text())
+        if not expected or actual not in (expected, '视频反解'+expected):
+            raise RuntimeError("即梦输入框未完整接收任务或混入其他草稿，已停止发送")
+        send = self.page.locator('[class*="send-button"]:visible,[class*="submit-button"]:visible,[class*="send-btn"]:visible,[class*="submit-btn"]:visible')
+        if send.count() != 1:
+            raise RuntimeError('无法确认唯一的发送按钮，请检查即梦当前对话')
+        send.hover(timeout=3000)
+        self.page.wait_for_timeout(800)
+        if metered_once:
+            assert_selected_model(self.page)
+            if self.page.locator('[class*="assistant-message-text"]:visible').count():
+                raise RuntimeError("页面已有其他对话，不发送计费任务")
+        else:
+            assert_free_selection(self.page)
+        send.click(timeout=5000)
+        print('已点击发送，等待当前任务回复', flush=True)
 
     def wait_reply(self, before: int, timeout: int = 300) -> str:
         deadline = time.time() + timeout
@@ -145,7 +160,7 @@ MODEL_NAMES = [
     "自动模式", "Doubao 2.1 Lite", "Doubao 2.1 Pro", "GLM 5.4", "GLM 5.3 Flash",
     "Deepseek V4.1 Flash", "Deepseek V4 Pro", "Kimi K3.1 Pro", "Qwen 4 Max", "Qwen 3.8 Max",
 ]
-FREE_MODEL = "GLM 5.3 Flash"  # 实测「视频反解」+ 该模型 = 本次消耗 0 积分
+FREE_MODEL = "GLM 5.3 Flash"  # The UI must confirm the price separately.
 
 
 def _visible(page, pattern) -> bool:
@@ -153,19 +168,26 @@ def _visible(page, pattern) -> bool:
     return any(matches.nth(i).is_visible() for i in range(matches.count()))
 
 
-def assert_free_selection(page) -> None:
-    selected = page.locator('button, [role="button"], [aria-selected="true"], [aria-checked="true"]').filter(has_text=FREE_MODEL)
+def assert_selected_model(page) -> None:
+    selected = page.locator('.lv-select-view-value, [role="combobox"], [aria-selected="true"], [aria-checked="true"]').filter(has_text=re.compile(r"^\s*GLM 5\.3 Flash\s*$"))
     if not any(selected.nth(i).is_visible() for i in range(selected.count())):
-        raise RuntimeError("无法确认已选免费模型，已停止提交")
+        raise RuntimeError("未识别到当前选中的 GLM 5.3 Flash，已停止提交")
+
+
+def assert_free_selection(page) -> None:
+    assert_selected_model(page)
     if _visible(page, re.compile(r"(?:本次|预计)?消耗\s*[1-9]\d*\s*积分")):
         raise RuntimeError("检测到需消耗积分，已停止提交")
-    if not _visible(page, re.compile(r"(?<![\d.])0\s*积分|(?:本次|此次|当前|该模型|此模型|费用|消耗|价格).{0,12}免费")):
-        raise RuntimeError("无法确认当前操作免费或0积分，已停止提交")
+    if not _visible(page.locator('[role="tooltip"]:visible,[class*="tooltip-content"]:visible,[class*="send-button"]:visible,[class*="submit-button"]:visible'), re.compile(r"^(?:(?:本次|此次|预计|当前|该模型|此模型|费用|消耗|价格|发送|操作|需|：|\s)*)?(?:0\s*积分|免费)$")):
+        raise RuntimeError("即梦未明确显示本次免费或0积分，已暂停。可选择手动回填或单次计费反解")
 
 
 def ensure_free_model(page) -> str:
     """Only continue with positive UI evidence; a model name alone is not a price guarantee."""
     try:
+        if hasattr(page,"locator") and page.locator(".lv-select-view-value:visible").filter(has_text=FREE_MODEL).count():
+            assert_selected_model(page)
+            return FREE_MODEL
         for name in MODEL_NAMES:
             loc = page.get_by_text(name, exact=True)
             if loc.count():
@@ -174,13 +196,13 @@ def ensure_free_model(page) -> str:
         page.wait_for_timeout(900)
         target = page.get_by_text(FREE_MODEL, exact=True)
         if not target.count():
-            raise RuntimeError("找不到免费模型，已停止提交")
+            raise RuntimeError("找不到指定模型 GLM 5.3 Flash，已停止提交")
         target.last.click()
         page.wait_for_timeout(700)
-        assert_free_selection(page)
+        assert_selected_model(page)
         return FREE_MODEL
     except Exception as exc:
-        raise RuntimeError(f"免费模型校验未通过，已停止提交：{exc}") from exc
+        raise RuntimeError(f"模型校验未通过，已停止提交：{exc}") from exc
 
 
 def validate_analysis(analysis: dict) -> None:
@@ -223,7 +245,50 @@ def other_signatures(video_id: str) -> set[str]:
     return out
 
 
-def analyze_one(page, item: dict, force: bool = False, shots_dir: Path | None = None) -> dict:
+def bound_analysis(text, token, video_id):
+    data = extract_json(text)
+    if not isinstance(data,dict) or data.get('analysisId') != token or data.get('videoId') != video_id:
+        return {}
+    validate_analysis(data)
+    return data
+
+
+REPLY_SELECTOR = '.final-output-message:visible, .final-output-message pre:visible, [class*="assistant-message-text"]:visible, [class*="assistant-message"]:visible pre, [class*="assistant-message"]:visible code, [class*="markdown"]:visible pre, [class*="markdown-body"]:visible'
+
+def wait_bound_reply(page, token, video_id, timeout=540, folder=None):
+    """Read only responses that carry the opaque id we sent in this conversation."""
+    deadline = time.monotonic() + timeout
+    last = ''
+    last_size = None
+    while time.monotonic() < deadline:
+        page.wait_for_timeout(3200)
+        replies = page.locator(REPLY_SELECTOR)
+        texts = replies.all_inner_texts()
+        candidates = [text for text in texts if token in text and "segments" in text]
+        sizes = (len(texts),len(candidates),max(map(len,texts),default=0))
+        if sizes != last_size:
+            print('回复区 / 编号匹配 / 字数', *sizes, flush=True)
+            last_size = sizes
+        for raw in sorted(candidates,key=len,reverse=True):
+            if '示例内容必须替换' in raw:
+                continue
+            if folder:
+                (folder/'response.txt').write_text(raw, encoding='utf-8')
+            try:
+                valid = bound_analysis(raw, token, video_id)
+            except (ValueError,TypeError):
+                continue
+            if valid:
+                if last == raw:
+                    return raw
+                last = raw
+                break
+        if texts and not candidates and re.search('无法读取|无法下载|链接已失效|无法访问',texts[-1]) and len(texts[-1])<400:
+            raise RuntimeError('即梦无法读取原片，请检查原片链接或改用手动上传')
+    raise RuntimeError('未收到本次视频对应的有效反解 JSON。已保留原会话，请核对后再取回结果。')
+
+
+def analyze_one(page, item: dict, force: bool = False, shots_dir: Path | None = None, metered_once: bool = False, dispatch_only: bool = False) -> dict:
     video_id, url = item["videoId"], item["url"]
     target = ANALYSES / f"{video_id}.json"
     if target.exists() and not force:
@@ -239,38 +304,58 @@ def analyze_one(page, item: dict, force: bool = False, shots_dir: Path | None = 
     if not login_ok(page):
         raise SystemExit("即梦未登录：请先在 Edge 里扫码登录后再跑")
 
-    # 每次用新对话，避免模型复用上一条视频的结论
-    try:
-        page.get_by_text("新建对话", exact=True).first.click()
-        page.wait_for_timeout(1800)
-    except Exception:
-        page.reload(wait_until="domcontentloaded")
-        page.wait_for_timeout(4000)
-
+    # The workspace can asynchronously restore an old conversation after navigating.
+    create = page.get_by_text(re.compile(r"^新建对话$|^新对话$|^开启新对话$")).filter(visible=True)
     chat = Chat(page)
+    if create.count():
+        create.first.click(timeout=5000)
+        page.wait_for_timeout(2200)
+    if page.locator('[class*="assistant-message-text"]:visible').count():
+        raise RuntimeError("即梦仍显示上次对话。请先新建空白对话，再点继续")
     model = ensure_free_model(page)
-    if model:
-        print(f"  模型：{model}（0 积分）")
-    before = chat.assistant_count()
-
+    print(f"已选模型 {model}，发送前核对费用", flush=True)
     editor = page.locator('[contenteditable="true"]:visible').last
+    editor.click()
+    page.wait_for_timeout(320)
+    draft = editor.inner_text()
+    for widget in editor.locator('.document-placeholder-widget[contenteditable="false"]').all():
+        draft = draft.replace(widget.inner_text(), '')
+    if re.sub(r'[\s\u200b\ufeff]+','',draft):
+        raise RuntimeError("即梦输入框已有草稿，请新建空白对话后继续")
     editor.click()
     page.keyboard.type("/")
     page.wait_for_timeout(1200)
-    page.get_by_text("视频反解", exact=False).first.click()
+    choice=page.locator('[class*="option-name-"]:visible').filter(has_text=re.compile(r'^视频反解$'))
+    if not choice.count():
+        raise RuntimeError("请检查即梦是否提供视频反解技能")
+    choice.last.click(timeout=6000)
     page.wait_for_timeout(1500)
-
-    chat.send(reference_analysis_prompt(url,item.get('title','')))
-    print("  已发送，等待反解 ...")
-    reply = chat.wait_reply(before, timeout=360)
-    analysis = extract_json(reply)
-    if not analysis:
-        print("  JSON 缺失，追问一次")
-        before2 = chat.assistant_count()
-        chat.send(FOLLOWUP)
-        reply2 = chat.wait_reply(before2, timeout=240)
-        reply = reply + "\n\n---\n" + reply2
-        analysis = extract_json(reply)
+    if page.locator('[class*="assistant-message-text"]:visible').count():
+        raise RuntimeError("仍有其他会话内容，已停止发送")
+    import secrets
+    token = "REV-" + secrets.token_hex(8)
+    identity = dict(analysisId=token, videoId=video_id)
+    prompt = reference_analysis_prompt(url,item.get('title',''),identity=identity)
+    prompt += "\n请直接读取以上视频并完成视频反解，最后用一个 json 代码块返回完整 JSON。务必原样保留顶层 analysisId 和 videoId 两个字符串。不要生成任何视频或图片。"
+    record = ANALYSES / 'submitted.json'
+    if metered_once and record.exists():
+        raise RuntimeError('此任务已提交过，不能再次计费')
+    chat.send(prompt, metered_once=metered_once)
+    record.write_text(json.dumps(identity),encoding='utf-8')
+    print("已发送，等待与任务编号、视频来源一致的解析", flush=True)
+    if dispatch_only:
+        from pipeline.reverse_recovery import workspace_url
+        # Home can switch to a workspace in the same or a new tab after submission.
+        for _ in range(6):
+            page.wait_for_timeout(1000)
+            for target_page in page.context.pages:
+                link=workspace_url(target_page.url)
+                if link and target_page.get_by_text(token,exact=False).count():
+                    (ANALYSES/'workspace.txt').write_text(link,encoding='utf8')
+                    return {'pending':True}
+        return {'pending':True}
+    reply = wait_bound_reply(page, token, video_id, folder=ANALYSES)
+    analysis = bound_analysis(reply, token, video_id)
 
     # 校验：结果必须来自这条链接，不能是历史对话里别的视频
     md5s = re.findall(r"\b[0-9a-f]{32}\b", reply)
@@ -287,13 +372,15 @@ def analyze_one(page, item: dict, force: bool = False, shots_dir: Path | None = 
             duplicate_of = md5
         elif sig and sig in prior:
             suspect = "复用其他视频结果"
+    if analysis and suspect and metered_once:
+        raise RuntimeError("疑似与其他原片重复，已停止，不会自动重复计费")
     if analysis and suspect:
         print(f"  校验失败（{suspect}），要求重做一次")
         before3 = chat.assistant_count()
         chat.send(f"你上面的 JSON 是其他视频的结果或对不上链接。请只针对这条链接 {url}（视频 {video_id}）重新反解；若无法读取该链接，直接说无法读取，不要套用别的视频。")
         reply3 = chat.wait_reply(before3, timeout=300)
         reply = reply + "\n\n---\n" + reply3
-        analysis = extract_json(reply3)
+        analysis = bound_analysis(reply3, token, video_id)
         if analysis:
             md5s = re.findall(r"\b[0-9a-f]{32}\b", reply3)
             if md5s:

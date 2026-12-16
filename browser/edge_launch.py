@@ -36,7 +36,6 @@ def main() -> None:
             f"--user-data-dir={PROFILE}",
             "--no-first-run",
             "--no-default-browser-check",
-            "--disable-blink-features=AutomationControlled",
             URL,
         ], close_fds=True)
         for _ in range(40):

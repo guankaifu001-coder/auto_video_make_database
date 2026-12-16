@@ -1,3 +1,4 @@
+import {escapeLineValueQuotes} from './quote-compat.mjs';
 // Format-only compatibility. Never infer observations, labels or timestamps.
 function compatibleJson(raw){
  let output='',quoted=false,escaped=false;const fixes=new Set();
@@ -25,9 +26,9 @@ function syntaxMessage(error,text){
  const nearby=text.slice(Math.max(0,offset-40),Math.min(text.length,offset+65)).replace(/[\r\n]+/g,' ');
  return `JSON格式错误：第${line}行、第${column}列附近。出错位置附近：${nearby}。常见原因是文字中含未转义的英文双引号，例如印有 \"标签\" 应在JSON中写为 \\"标签\\"。请使用“复制格式修复任务”仅修复格式；原文保留，不猜测或补写镜头。`;
 }
-export function extractStructuredResult(input,field='segments'){
+function extractStructuredResultStrict(input,field='segments'){
  const label=field==='rows'?'镜头评估':'镜头';
- const raw=String(input||'').trim();if(!raw)throw Error('还没有粘贴内容');
+ let raw=String(input||'').trim();let unwrapped=false;if(raw.startsWith('\"')){try{const decoded=JSON.parse(raw);if(typeof decoded==='string'&&decoded.trim().startsWith('{')){raw=decoded.trim();unwrapped=true;}}catch{}}if(!raw)throw Error('还没有粘贴内容');
  const candidates=[],failures=[];let truncated=false;
  for(let i=0;i<raw.length;i++){
   if(raw[i]!=='{')continue;
@@ -61,8 +62,18 @@ export function extractStructuredResult(input,field='segments'){
   throw Error('未找到JSON，请粘贴即梦的完整分析返回，不是任务提示词或视频链接。');
  }
  if(!Array.isArray(result.analysis[field]))throw Error(`${field} 必须是${label}数组，请整理结构，不补写观察。`);
- if(!result.analysis[field].length)throw Error(`${label}列表为空（${field}: []），没有可回填的镜头；请重新获取完整结果，不要补造镜头。`);
- return result;
+ if(field!=='matches'&&!result.analysis[field].length)throw Error(`${label}列表为空（${field}: []），没有可回填的镜头；请重新获取完整结果，不要补造镜头。`);
+ if(unwrapped)result.warnings.push('已解开外层JSON字符串包装，未修改字段内容');return result;
+}
+export function extractStructuredResult(input,field='segments'){
+ try{return extractStructuredResultStrict(input,field);}catch(original){
+  const repaired=escapeLineValueQuotes(String(input||''));
+  if(!repaired.count)throw original;
+  let result;try{result=extractStructuredResultStrict(repaired.text,field);}catch{throw original;}
+  result.warnings.push(`已在本地兼容文字字段内未转义的英文双引号（${repaired.count}处）；原文保留，未补写镜头或时间`);
+  result.formatRepairs={kind:'line-value-quote-escaping',insertedEscapes:repaired.count};
+  return result;
+ }
 }
 export const extractAnalysisResult=input=>extractStructuredResult(input,'segments');
 export const extractAnalysisJson=input=>extractAnalysisResult(input).analysis;

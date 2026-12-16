@@ -1,0 +1,4 @@
+// The shortcut navigates the existing production step; it never mounts another app.
+function open(){document.querySelector('.workflow [data-action="step"][data-id="5"]')?.click();if(location.hash==='#jimeng')history.replaceState(null,'',location.pathname+location.search);}
+function install(){const bar=document.querySelector('.workflow-service-bar');if(!bar||bar.querySelector('[data-jimeng-entry]'))return;const link=document.createElement('a');link.dataset.jimengEntry='true';link.href='#jimeng';link.textContent='镜头生成与审片';link.style.cssText='font-size:12px;padding:7px 11px;border:1px solid #dce3ee;border-radius:6px;background:white;color:#315f48;text-decoration:none';link.onclick=e=>{e.preventDefault();open();};bar.append(link);if(location.hash==='#jimeng')open();}
+window.addEventListener('hashchange',()=>{if(location.hash==='#jimeng')open();});install();new MutationObserver(install).observe(document.body,{childList:true,subtree:true});

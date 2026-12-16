@@ -29,7 +29,7 @@ test('missing quotes, unknown keys and times are never invented',()=>{
  assert.throws(()=>extractAnalysisJson('{"镜头":[{}]}'),/缺少.*segments/);
  const result=extractAnalysisJson('{"segments":[{"label":"B"}]}');assert.equal(result.segments[0].start,undefined);
 });
-test('unescaped quoted product labels report context without silently rewriting observations',()=>{
+test('unescaped quoted product labels in separate lines retain words with explicit warning',()=>{
  const raw='{\n"product":"铭牌印有 "Automatic Cat Litter Box" 字样",\n"segments":[{"label":"B","start":0,"end":2}]}';
- assert.throws(()=>extractAnalysisJson(raw),e=>e.message.includes('未转义')&&e.message.includes('Automatic Cat Litter Box')&&e.message.includes('第2行'));
+ const result=extractAnalysisResult(raw);assert.equal(result.analysis.product,'铭牌印有 "Automatic Cat Litter Box" 字样');assert.match(result.warnings.join('；'),/未转义/);
 });

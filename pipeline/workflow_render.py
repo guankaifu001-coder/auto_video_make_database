@@ -32,7 +32,8 @@ def render_video(payload,output,progress,cancelled,allowed_root):
   length=int(match[1])*3600+int(match[2])*60+float(match[3])
   total=float(shots[-1]['end'])
   if length>total+.15:raise ValueError('配音超过脚本时长，请缩短文案或加快语速，避免截断')
- clips=[];timepoint=0
+ from pipeline.caption_timing import cues_for_shot,burn_cues
+ cues=[];clips=[];timepoint=0
  for index,shot in enumerate(shots):
   start,end=float(shot['start']),float(shot['end']);duration=end-start
   if not all(math.isfinite(v) for v in (start,end,duration)) or abs(start-timepoint)>.02 or duration<=0:raise ValueError('镜头时间必须是连续的有效正数')
@@ -47,24 +48,10 @@ def render_video(payload,output,progress,cancelled,allowed_root):
    if not shot.get('hasAudio'):
     index=args.index('-t');args[index:index]=['-f','lavfi','-i','anullsrc=channel_layout=stereo:sample_rate=48000']
    args[-1:-1]=['-map','0:v','-map','0:a:0' if shot.get('hasAudio') else '1:a:0','-c:a','aac','-ar','48000','-ac','2','-af','apad','-shortest']
-  subtitle=shot.get('text','').strip()
-  if subtitle:
-   from PIL import Image,ImageDraw,ImageFont
-   font_path=Path('C:/Windows/Fonts/msyh.ttc');font=ImageFont.truetype(str(font_path),25) if font_path.exists() else ImageFont.load_default()
-   overlay=Image.new('RGBA',(576,1024));draw=ImageDraw.Draw(overlay);lines=[];line=''
-   for char in subtitle:
-    if char=='\n' or draw.textlength(line+char,font=font)>510:lines.append(line);line='' if char=='\n' else char
-    else:line+=char
-   if line:lines.append(line)
-   if len(lines)>5:raise ValueError(f'第{index+1}镜字幕超过5行，请缩短文案后重试')
-   height=len(lines)*37+24;draw.rounded_rectangle((16,984-height,560,984),radius=9,fill=(0,0,0,160))
-   for n,line in enumerate(lines):draw.text((288,996-height+n*37),line,font=font,anchor='mt',fill='white')
-   caption=output/f'caption-{index}.png';overlay.save(caption)
-   input_end=args.index('-f') if payload.get('keepClipAudio') and not shot.get('hasAudio') else args.index('-t');args=args[:input_end]+['-i',str(caption)]+args[input_end:]
-   if payload.get('keepClipAudio') and not shot.get('hasAudio'):
-    args=[('2:a:0' if x=='1:a:0' else x) for x in args]
-   filter_index=args.index('-vf');vf=args[filter_index+1];suffix='[captioned]' if payload.get('keepClipAudio') else '';args[filter_index:filter_index+2]=['-filter_complex',f'[0:v]{vf}[base];[base][1:v]overlay=0:0:format=auto'+suffix]
-   if payload.get('keepClipAudio'):args=[('[captioned]' if x=='0:v' else x) for x in args]
+  local_cues=cues_for_shot(shot)
+  cues.extend(local_cues)
+  if local_cues and payload.get('burnCaptions',True):
+   args=burn_cues(args,local_cues,start,output,index,payload.get('keepClipAudio'),shot.get('hasAudio'))
   run_encoder(args,cancelled);clips.append(clip);progress({'message':f'已合成{index+1}/{len(shots)}镜','completed':index+1,'total':len(shots)})
  concat=output/'concat.txt';concat.write_text(''.join("file '"+p.name+"'\n" for p in clips),encoding='utf-8');target=output/'video.mp4'
  args=['-f','concat','-safe','0','-i',str(concat)]
@@ -73,5 +60,5 @@ def render_video(payload,output,progress,cancelled,allowed_root):
  args+=['-c:v','copy','-movflags','+faststart',str(target)];run_encoder(args,cancelled)
  def stamp(value):
   ms=round(float(value)*1000);return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
- (output/'subtitles.srt').write_text('\n\n'.join(f'{i+1}\n{stamp(s["start"])} --> {stamp(s["end"])}\n{s.get("text","")}' for i,s in enumerate(shots)),encoding='utf-8')
+ (output/'subtitles.srt').write_text('\n\n'.join(f'{i+1}\n{stamp(s["start"])} --> {stamp(s["end"])}\n{s.get("text","")}' for i,s in enumerate(cues)),encoding='utf-8')
  return {'file':'video.mp4','subtitles':'subtitles.srt','duration':timepoint,'width':576,'height':1024,'method':'owned_media_local_ffmpeg','audio':'uploaded' if audio else 'original_clips' if payload.get('keepClipAudio') else 'silent','paidCalls':0}

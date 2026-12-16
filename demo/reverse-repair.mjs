@@ -1,5 +1,5 @@
-import {extractAnalysisResult} from './reverse-json.mjs?v=20261210-images-1';
-import {formatRepairPrompt} from './reverse-prompt.mjs?v=20261210-images-1';
+import {extractAnalysisResult} from './reverse-json.mjs?v=20261211-quote-compat-1';
+import {formatRepairPrompt} from './reverse-prompt.mjs?v=20261211-quote-compat-1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const REPAIR_RULES=['保留全部字段、镜头顺序、时间与观察，不增加我方商品资料','只修复JSON格式，不重新分析视频、不生成或支付','来源变化或内容变化必须停止，保留原稿供人核对'];
 export const repairSession=(s,id)=>s.reverseRepairSessions?.[id]||null;

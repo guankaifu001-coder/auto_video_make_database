@@ -392,3 +392,18 @@ body.canvas-fullscreen-open{overflow:hidden}
 .pd-specs span{display:flex;gap:6px}
 .pd-specs b{color:#6b7280;font-weight:500}
 
+
+/* 候选分页 */
+.cand-pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:var(--ink-2,#4a463d)}
+.cand-pager .cand-step{border:1px solid var(--line,#e3ded2);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;color:inherit}
+.cand-pager .cand-step:disabled{opacity:.4;cursor:default}
+.cand-nums{display:flex;gap:4px}
+.cand-nums button{min-width:30px;height:30px;border:1px solid var(--line,#e3ded2);background:#fff;border-radius:8px;cursor:pointer;font:inherit}
+.cand-nums button.active{background:#1c1b18;color:#fff;border-color:#1c1b18}
+.cand-gap{color:#9a9488;padding:0 2px}
+@media(max-width:640px){.cand-pager{align-items:flex-start}.cand-nums{order:3;width:100%}}
+
+.cand-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cand-win{border:1px solid var(--line,#e3ded2);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:inherit}
+.cand-win.active{background:#1c1b18;color:#fff;border-color:#1c1b18}
+.chip.soft{opacity:.75}

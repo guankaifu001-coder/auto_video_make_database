@@ -1,21 +1,31 @@
+import {currentCanvas,webScript} from './canvas-stage.mjs';
+import {showReceipt} from './script-receipt.mjs';
+import {creationContext as scriptContext} from './generation-package.mjs?v=20261211-segment-script-1';
+import {matchingRetry} from './script-review.mjs';
+import {installBatch} from './catalog-batch.mjs?v=20261216-folder-1';
+import {installSharedLibrary} from './shared-library-ui.mjs?v=20261211-ownership-2';
+import {installWorkbenchCanvas} from './workbench-canvas-ui.mjs?v=20261216-folder-1';
+import {installReverseHistory} from './reverse-history-ui.mjs?v=20261210-history-1';
+import {historyImportPayload,ownProductSnapshot} from './reverse-history.mjs?v=20261210-history-1';
+import {backendBase} from './backend-base.mjs';
 import {installRepairAssistant,startRepair} from './reverse-repair.mjs?v=20261210-images-1';
-import {installSellingPlan,getSellingPlan,captureSellingPlan,planRecipeIssues} from './selling-plan.mjs?v=20261210-plan-1';
+import {installSellingPlan,getSellingPlan,captureSellingPlan,planRecipeIssues} from './selling-plan.mjs?v=20261210-canvas-sync-1';
 import {mountVideoDurations,rememberVideoDuration} from './video-duration-label.mjs?v=20261210-duration-1';
 import {installCanvasStudio,closeCanvasFullscreen} from './canvas-studio.mjs?v=20261209-studio-1';
 import {canvasLibrary} from './canvas-library.mjs?v=20261209-studio-1';
 import {syncCanvasChain,installCanvasPorts} from './canvas-ports.mjs?v=20261210-evidence-1';
-import {captureRecipeConnections,recipeConnectionIssues} from './selling-match.mjs?v=20261210-plan-1';
-import {installSellingMatching} from './selling-match-ui.mjs?v=20261210-plan-1';
+import {captureRecipeConnections,recipeConnectionIssues} from './selling-match.mjs?v=20261210-user-flow-1';
+import {installSellingMatching} from './selling-match-ui.mjs?v=20261210-user-flow-1';
 import {totalDuration} from './duration.mjs?v=20261209-duration-1';
-import {projectNext} from './operator-flow.mjs?v=20261209-duration-1';
+import {projectNext} from './operator-flow.mjs?v=20261210-user-flow-1';
 import {categoryOfProduct,categoryOfAsset,categoryLibrary,recipeCategoryIssues,syncCategoryState} from './library-category.mjs?v=20261209-studio-1';
-import {installProduction,renderAssessment,renderProduction,acceptMixJob} from './production-ui.mjs?v=20261210-plan-1';
+import {installProduction,renderAssessment,renderProduction,acceptMixJob} from './production-ui.mjs?v=20261216-folder-1';
 import {referenceAnalysisPrompt,formatRepairPrompt} from './reverse-prompt.mjs?v=20261210-json-1';
-import {installWorkflow,submit as submitWorkflow,show as showWorkflow,upload as uploadWorkflow,uploadOwned,rebaseMedia,base as workflowBase,request as workflowRequest} from './workflow-ui.mjs?v=20261209-operator-1';
+import {installWorkflow,submit as submitWorkflow,show as showWorkflow,upload as uploadWorkflow,uploadOwned,rebaseMedia,base as workflowBase,request as workflowRequest} from './workflow-ui.mjs?v=20261216-folder-1';
 import {copyText} from './clipboard.mjs?v=20261209-operator-1';
 import {productType} from './product-match.mjs?v=20261209-operator-1';
 import {productFromVersion} from './product-context.mjs?v=20261210-evidence-1';
-import {extractAnalysisJson,extractAnalysisResult,batchFromResults,importReverseBatch,migrateReverseReview} from './reverse-import.mjs?v=20261210-json-1';
+import {extractAnalysisJson,extractAnalysisResult,batchFromResults,importReverseBatch,migrateReverseReview} from './reverse-import.mjs?v=20261211-ownership-2';
 import {pollReverseJob} from './reverse-client.mjs?v=20261209-operator-1';
 import {aggregateEntry} from './catalog-model.mjs?v=20261209-operator-1';
 import {batchSources} from './batch-products.mjs?v=20261209-operator-1';
@@ -29,20 +39,21 @@ import {loadState,storeState,storeFile,loadFile,clearState,clearFiles} from './s
 import {mountShotPreview} from './shot-preview.mjs?v=20261209-operator-1';
 import {handoffText,renderImportFeedback} from './handoff.mjs?v=20261210-images-1';
 import {languageExport} from './i18n.mjs?v=20261209-operator-1';
-import {mountComposerBoard} from './composer-board.mjs?v=20261210-plan-1';
-import {findVersion,candidateById,firstVersion,buildQueue,filterCandidatePicks,renderOurProducts,cachedProductImage} from './our-products.mjs?v=20261210-workbench-2';
-import {shell,renderBatch,renderAnalysis,renderLibrary,renderComposer,renderDelivery} from './views.mjs?v=20261210-flow-qa-1';
+import {mountComposerBoard} from './composer-board.mjs?v=20261210-user-flow-1';
+import {findVersion,candidateById,firstVersion,buildQueue,filterCandidatePicks,renderOurProducts,cachedProductImage} from './our-products.mjs?v=20261214-single-1';
+import {shell,renderBatch,renderAnalysis,renderLibrary,renderComposer,renderDelivery} from './views.mjs?v=20261216-folder-1';
 const $=s=>document.querySelector(s);
 const productDefaults={rev:1,name:'请先选择我方商品',size:'',material:'',storage:'',bed:'',facts:[],images:[]};
 let dragged=null;
-const view={handoff:false,step:0,video:'V01',libraryKind:'H',libraryQuery:'',asset:null,preview:null,compare:false,deliveryTab:'script',bulk:null};
+const view={handoff:false,step:0,video:'V01',libraryKind:'all',libraryQuery:'',asset:null,preview:null,compare:false,deliveryTab:'script',bulk:null};
+let reverseHistory,workbenchCanvas,unifiedLibrary;
 let state,snapshot,candidates=[],fileUrls=new Map(),renderSerial=0,sample=null,sampleTab='overview',sampleSelected=[];
 let shotPreviewHandle=null,shotPreviewSerial=0;
 const allSources=()=>[...state.sources,...(state.referenceSources||[])];
-const ctx=()=>({state,view,snapshot,candidates,catalog:catalog.manifest,issues:r=>recipeIssues(r,state.library,state.product,allSources()),active:()=>active(),media:s=>s?.fileKey?fileUrls.get(s.fileKey)||'':s?.url||''});
+const ctx=()=>({sharedLibrary:()=>unifiedLibrary?.render()||'',state,view,snapshot,candidates,catalog:catalog.manifest,issues:r=>recipeIssues(r,state.library,state.product,allSources()),active:()=>active(),media:s=>s?.fileKey?fileUrls.get(s.fileKey)||'':s?.url||''});
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('visible'),3200);}
-function persist(){try{state.workspaceStep=view.step;state.workspaceVideo=view.video;storeState(state);return true;}catch{toast('本机保存失败，请导出备份；视频文件需单独保留');return false;}}
-function render(){if(view.step!==3)closeCanvasFullscreen();
+function persist(){try{state.workspaceStep=view.step;state.workspaceVideo=view.video;state.workspaceCanvasMode=!!view.creativeCanvas;storeState(state);reverseHistory?.capture(state);return true;}catch{toast('本机保存失败，请导出备份；视频文件需单独保留');return false;}}
+function render(){const referencePanel=document.querySelector('.reference-assistant');if(referencePanel)view.referenceAssistantOpen=referencePanel.open;if(view.step!==3&&view.step!==4)closeCanvasFullscreen();
  syncCategoryState(state);
  if(state.workspaceStep!==view.step||state.workspaceVideo!==view.video)persist();
  renderSerial++;
@@ -50,19 +61,24 @@ function render(){if(view.step!==3)closeCanvasFullscreen();
  if(view.step===1&&!view.sampleOpen&&!view.handoff&&$('#analysis-workspace')){
   // Update editor fields and selected controls without replacing any player.
   const template=document.createElement('template');template.innerHTML=renderAnalysis(ctx());
-  for(const selector of ['#analysis-source-fields','#analysis-fields','.video-tabs']){
+  for(const selector of ['#analysis-status','#analysis-source-fields','#analysis-fields','.video-tabs']){
    const current=$(selector),next=template.content.querySelector(selector);if(current&&next)current.innerHTML=next.innerHTML;
   }
   document.querySelectorAll('[data-analysis-player]').forEach(panel=>{const hidden=panel.dataset.analysisPlayer!==view.video;if(hidden&&!panel.hidden)panel.querySelector('video')?.pause();panel.hidden=hidden;});
   document.querySelectorAll('.analysis-product-group [data-action="video"]').forEach(button=>{
-   const id=button.dataset.id,s=source(id);button.classList.toggle('primary',id===view.video);button.textContent=`视频${s.slot} · ${analysis(id)?.segments.length?'已有拆解':'填写拆解'}`;
+   const id=button.dataset.id,s=source(id);button.classList.toggle('primary',id===view.video);button.textContent=`视频 ${s.slot||state.sources.indexOf(s)+1} · ${analysis(id)?.segments.length?'已有拆解':'填写拆解'}`;
   });
   wireMedia();return;
  }
- const html=shell(ctx(),view.sampleOpen?renderSample(sample,sampleTab,sampleSelected):[renderBatch,renderAnalysis,renderLibrary,renderComposer,renderAssessment,renderProduction][view.step](ctx()));
- if(view.step===5){const players=new Map([...document.querySelectorAll('video[data-prod-preview]')].map(v=>[v.dataset.prodPreview,v]));const template=document.createElement('template');template.innerHTML=html;template.content.querySelectorAll('video[data-prod-preview]').forEach(next=>{const old=players.get(next.dataset.prodPreview);if(old&&old.getAttribute('src')===next.getAttribute('src'))next.replaceWith(old);});$('#app').replaceChildren(template.content);}else $('#app').innerHTML=html;
+ const canvas=currentCanvas(state);
+ const generation=view.step===4&&(canvas?.rewriteJob||webScript(canvas)&&!view.flowBoard)&&!state.legacyAssessment;
+ const composing=view.step===4&&!generation&&!state.legacyAssessment&&state.product?.asin;
+ const showAssessment=composing?c=>renderComposer({...c,view:{...c.view,creativeCanvas:true}}):generation?()=>'<section class="wb-canvas-host wb-generation"><iframe title="当前工作台创作画布" id="workbench-creative-canvas" data-generation="true" data-owner="'+encodeURIComponent(JSON.stringify([canvas.productKey,state.sharedProject?.id||state.libraryProjectId,canvas.rewriteJob?.id||canvas.scriptRequestId]))+'" src="canvas-design.html?workbench=1&amp;stage=5&amp;v=20261216-folder-1"></iframe></section>':renderAssessment;
+ const html=shell(ctx(),view.sampleOpen?renderSample(sample,sampleTab,sampleSelected):[renderBatch,renderAnalysis,renderLibrary,renderComposer,showAssessment,renderProduction][view.step](ctx()));
+ const priorCanvas=document.querySelector('#workbench-creative-canvas');if(priorCanvas&&((view.step===3&&view.creativeCanvas)||generation)){const template=document.createElement('template');template.innerHTML=html;const nextFrame=template.content.querySelector('#workbench-creative-canvas');if(nextFrame&&nextFrame.dataset.generation===priorCanvas.dataset.generation&&nextFrame.dataset.owner===priorCanvas.dataset.owner){const syncText=document.querySelector('.wb-canvas-sync-status')?.textContent;for(const selector of ['header','.heading','.batch-strip','.workflow.six','.studio-aside','.wb-canvas-toolbar']){const current=selector==='header'?$('#app>header'):$(selector),next=template.content.querySelector(selector);if(current&&next)current.replaceWith(next);}for(const selector of ['.product-modal','.preview-modal']){const current=$(selector),next=template.content.querySelector(selector);if(current&&next)current.replaceWith(next);else if(current)current.remove();else if(next)document.querySelector('.studio-main>footer')?.before(next);}if(syncText&&$('.wb-canvas-sync-status'))$('.wb-canvas-sync-status').textContent=syncText;}else $('#app').innerHTML=html;}else if(view.step===5){const players=new Map([...document.querySelectorAll('video[data-prod-preview]')].map(v=>[v.dataset.prodPreview,v]));const template=document.createElement('template');template.innerHTML=html;template.content.querySelectorAll('video[data-prod-preview]').forEach(next=>{const old=players.get(next.dataset.prodPreview);if(old&&old.getAttribute('src')===next.getAttribute('src'))next.replaceWith(old);});$('#app').replaceChildren(template.content);}else $('#app').innerHTML=html;
+ document.dispatchEvent(new Event("studio-view-mounted"));
  wireMedia();syncShotPreview();hydrateMedia();
- if(view.step===3)mountComposerBoard();
+ if(view.step===3&&!view.creativeCanvas)mountComposerBoard();workbenchCanvas?.mount();
 }
 const source=(id=view.video)=>allSources().find(s=>s.id===id);
 const analysis=(id=view.video)=>state.analyses[id];
@@ -90,19 +106,21 @@ function seedOwnAssets(){
  if(!added)return toast('这些卖点已经在素材库里了');
  persist();render();toast(`已用产品资料生成 ${added} 条我方卖点素材`);
 }
-function pickOurProduct(spuCode,asin){
-  let hit=findVersion(spuCode,asin);
+function pickOurProduct(spuCode,asin,site='',sku=''){
+  let hit=findVersion(spuCode,asin,site,sku);
   if(!hit&&!asin)hit=firstVersion(spuCode);
   if(!hit){toast('没有找到这个产品版本');return;}
   const {spu,version}=hit;
-  if(state.product.ourPick?.spu===spu.spu&&state.product.ourPick?.asin===version.asin&&state.product.ourPick?.site===version.site&&!state.product.requiresContextReview){toast('当前已是这个商品，已保留你的工作进度');return;}
-  if(state.product.ourPick?.spu!==spu.spu||state.product.ourPick?.asin!==version.asin)state.candidatePicks=[];
+  if(state.product.ourPick?.spu===spu.spu&&state.product.ourPick?.asin===version.asin&&state.product.ourPick?.site===version.site&&(!sku||state.product.sku===sku)&&!state.product.requiresContextReview){toast('当前已是这个商品，已保留你的工作进度');return;}
+  if(state.product.ourPick?.spu!==spu.spu||state.product.ourPick?.asin!==version.asin||state.product.ourPick?.site!==version.site)state.candidatePicks=[];
+  state.candPage=1;
   state.product=productFromVersion(hit,state.product);syncCategoryState(state);view.libraryCategory='current';view.asset=null;view.preview=null;view.bulk=null;
   for(const asset of state.library)if(asset.adapted){asset.adapted=false;asset.rev++;}
   state.recipes.forEach(r=>r.checks=[]);
-  persist();view.step=0;render();toast(`已选 ${spu.spu} · ${version.site} ${version.asin}；请核对规格与五点`);
+  persist();view.step=0;render();
+  document.querySelector('#candidates-panel')?.scrollIntoView({block:'start',behavior:'smooth'});
 }
-const BRIDGE=`${location.protocol}//${location.hostname}:3015`;
+const BRIDGE=backendBase();
 
 let reverseBusy=false;
 async function autoDecompose(){
@@ -218,9 +236,23 @@ document.addEventListener('input',e=>{if(e.target.matches('[data-handoff-raw]'))
 document.addEventListener('change',async e=>{const el=e.target;
   if(el.matches('[data-shot-field]')&&active()?.integrated){const r=active(),shot=r.integrated.shots[Number(el.dataset.shot)];if(shot){shot[el.dataset.shotField]=el.value;delete r.integrated.translations;delete r.integrated.translationMethod;r.integrated.prompt=scriptPrompt(r.integrated.shots,r.productSnapshot);r.integrated.voiceover=scriptVoiceover(r.integrated.shots);r.integrated.edited=true;r.checks=[];persist();const prompt=$('[data-integrated="prompt"]'),voice=$('[data-integrated="voiceover"]');if(prompt)prompt.value=r.integrated.prompt;if(voice)voice.value=r.integrated.voiceover;if($('#delivery-status'))$('#delivery-status').innerHTML='<b>镜头已修改</b><br>提示词与口播已重算，请重新完成人工检查。';toast('镜头已更新');}return;}if(el.matches('[data-analysis-duration]')){const value=el.value;source().duration=value===''?null:Number(value);invalidateSource(view.video);persist();return;}if(el.matches('[data-catalog-choice]')){toggleCatalogProduct(el.dataset.catalogChoice,el.checked);return;}if(el.matches('[data-sample-asset]')){sampleSelected=sampleSelected.filter(x=>x!==el.dataset.sampleAsset);if(el.checked)sampleSelected.push(el.dataset.sampleAsset);updateSampleCount();return;}if(el.matches('[data-handoff-file]')){const f=el.files[0];if(!f)return;if(f.size>1024*1024){toast('请导入1MB以内的文本结果');return;}const sid=el.dataset.handoffFile;state.handoffDrafts||={};state.handoffDrafts[sid]=await f.text();persist();render();toast('文件已带入，请点击回填并核对');return;}if(el.matches('[data-library-category]')){view.libraryCategory=el.value;view.asset=null;view.libraryQuery='';render();return;}if(el.id==='sample-select-all'){sampleSelected=el.checked?sample.assets.map(a=>a.id):[];document.querySelectorAll('[data-sample-asset]').forEach(x=>x.checked=el.checked);updateSampleCount();return;}if(el.matches('[data-catalog-filter]')){updateCatalogFilter(el.dataset.catalogFilter,el.value);render();return;}if(el.id==='catalog-record-date'){await chooseCatalog(catalog.selectedKey,el.value);return;}handleReferenceChange(el);if(el.matches('[data-selection]')){if(!canvasLibrary(state).some(a=>a.id===el.value)){el.checked=false;toast('该素材不属于当前商品品类，请重新选择');return;}const k=el.dataset.selection,id=el.value;if(k==='S'){state.selection.selling=state.selection.selling.filter(x=>x!==id);if(el.checked)state.selection.selling.push(id);}else state.selection[k==='H'?'hook':'cta']=id;persist();render();}if(el.matches('[data-duration]')){const r=active();r.parts[Number(el.dataset.duration)].duration=Number(el.value);touchRecipe(r);persist();render();}if(el.matches('[data-review]')){const r=active(),issues=recipeIssues(r,state.library,state.product,allSources());if(issues.length){el.checked=false;toast(issues[0]);return;}const n=Number(el.dataset.review);r.checks=r.checks.filter(x=>x!==n);if(el.checked)r.checks.push(n);persist();render();}if(el.id==='recipe-select'){applyRecipe(el.value);view.bulk=null;persist();render();}if(el.matches('[data-local-file]')){const f=el.files[0];if(!f)return;if(!f.type.startsWith('video/')){toast('请选择视频文件');return;}if(f.size>200*1024*1024){toast('本地视频限制200MB');return;}const s=source(el.dataset.localFile);if(!confirmReplacement(s))return;const key=uid();try{await storeFile(key,f);Object.assign(s,{rev:s.rev+1,url:'',fileKey:key,fileName:f.name,title:f.name,sourceKind:'local',duration:null,productId:null,stats:null,selectedContext:null,includedFields:[]});state.analyses[s.id]=emptyAnalysis();invalidateSource(s.id);fileUrls.set(key,URL.createObjectURL(f));persist();render();toast('已保存本机视频，请核对实际时长');}catch{toast('本地视频保存失败，请保留原件');}}
  if(el.id==='asset-media-input'){const files=[...el.files];el.value='';const a=state.library.find(x=>x.id===view.asset);if(!a)return;a.media=a.media||[];for(const f of files){const isImage=f.type.startsWith('image/');if(!isImage&&!f.type.startsWith('video/'))continue;if(f.size>25*1024*1024){toast(`${f.name} 超过25MB，请先压缩`);continue;}const key=uid();try{await storeFile(key,f);a.media.push({fileKey:key,kind:isImage?'image':'video',filename:f.name,size:f.size,addedAt:new Date().toISOString()});fileUrls.set(key,URL.createObjectURL(f));}catch{toast('素材保存失败');}}for(const k of ['title','adaptedText','adaptedVisual','factId','level']){const e2=$(`#asset-${k}`);if(e2)a[k]=e2.value.trim();}if($('#asset-adapted'))a.adapted=$('#asset-adapted').checked;if(a.adapted)a.adaptationProductKey=adaptationProductKey(state.product);persist();render();hydrateMedia();toast('素材已添加');return;}if(el.id==='restore-input'){const f=el.files[0];el.value='';if(f)await restoreBackup(f);return;}if(el.id==='import-analysis'){const f=el.files[0];if(!f)return;if(f.size>300000){toast('文本文件请小于300KB');return;}analysis().raw=(await f.text()).slice(0,60000);dirtyAnalysis();persist();render();toast('原文已导入，请填写并校对结构表');}});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,id=b.dataset.id;if(action==='toggle-evidence'){view.evidenceOpen=!view.evidenceOpen;render();return;}
-  if(action==='continue-project'){saveVisible();view.sampleOpen=false;view.handoff=false;view.step=projectNext(state).step;render();return;}
-  if(action==='copy-open-handoff'){window.open('https://jimeng.jianying.com/ai-tool/generate','_blank','noopener');copy(handoffText('prompt',id,state));return;}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,id=b.dataset.id;if(action==='retry-product-image'){const frame=b.closest('.pd-image-frame'),img=frame?.querySelector('img');if(!img)return;try{const response=await fetch('catalog/product-images.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('图片缓存清单暂时不可用');const index=await response.json(),url=index[b.dataset.url]||b.dataset.url;frame.querySelector('.product-image-fallback').hidden=true;img.hidden=false;img.src=url+(url.includes('?')?'&':'?')+'retry='+Date.now();}catch(err){toast(err.message);}return;}if(action==='toggle-evidence'){view.evidenceOpen=!view.evidenceOpen;render();return;}
+  if((action==='continue-project'&&view.step===0||action==='step'&&id==='1'&&view.step===0)&&state.candidatePicks?.length===1&&document.querySelector('.single-foot:not([hidden])')){
+   document.querySelector('.single-foot [data-cq=add]').click();return;
+  }
+  if(action==='continue-project'){
+   saveVisible();view.sampleOpen=false;view.handoff=false;
+   view.step=projectNext(state).step;
+   if(view.step===3)view.creativeCanvas=true;
+   render();
+   if(view.step===0){
+    const focus=state.product?.asin||state.product?.sku?document.querySelector('#candidates-panel'):document.querySelector('#our-query');
+    focus?.scrollIntoView({block:'start',behavior:'smooth'});
+    if(focus?.id==='our-query')focus.focus({preventScroll:true});
+   }
+   return;
+  }
+  if(action==='copy-open-handoff'){const prompt=handoffText('prompt',id,state);reverseHistory?.track(source(id),state.product,prompt).catch(err=>toast('任务记录暂存失败：'+err.message));window.open('https://jimeng.jianying.com/ai-tool/generate','_blank','noopener');copy(prompt);return;}
   if(action==='save-reference'){const a=state.library.find(x=>x.id===view.asset);if(!a)return;const next={...a,title:$('#reference-title').value.trim(),categoryKey:$('#reference-category').value,confirmed:$('#reference-confirmed').checked};if(a.origin==='own'){next.text=$('#reference-own-text').value.trim();next.visual=$('#reference-own-visual').value.trim();}if(!next.title){toast('请填写素材标题');return;}if(next.confirmed){if(next.superseded){toast('该镜头已被新反解替换，请使用当前镜头');return;}if(next.origin==='own'&&(!next.text||!next.visual)){toast('先填写我方文案与画面构想，再确认可用');return;}if(next.categoryKey==='unknown'){toast('请先选择明确的素材品类');return;}if(next.sourceId){const src=allSources().find(x=>x.id===next.sourceId);const issues=validateSegment(next,src);if(issues.length){toast(issues[0]);return;}}}Object.assign(a,next,{rev:a.rev+1});state.recipes.forEach(r=>r.checks=[]);persist();render();toast('参考素材已保存，已有组合需同步版本');return;}
   if(action==='catalog-play-video'){openVideoPreview({url:b.dataset.videoUrl,poster:b.dataset.videoPoster,title:b.dataset.videoTitle});return;}
   if(action==='open-sample'){saveVisible();view.samplePreviousStep=view.step;view.step=1;view.sampleOpen=true;sampleTab='overview';render();if(!sample){try{const response=await fetch('samples/7709047852214799638/analysis.json');if(!response.ok)throw Error('样本读取失败');sample=await response.json();sampleSelected=sample.assets.map(a=>a.id);render();}catch(e){view.sampleOpen=false;render();toast(e.message);}}return;}
@@ -239,29 +271,47 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-acti
   if(action==='catalog-reset'){catalog.filters={kind:'daily',query:'',category:'',sub:'',leaf:'',site:'',date:''};catalog.page=0;render();return;}
   if(action==='apply-reference'){applyReference();return;}
   if(action==='info-all'||action==='info-none'){state.referenceSelection.fields=action==='info-all'?[...new Set([...DEFAULT_INFO_FIELDS,'商品价格','运费','品牌','上架时间'])]:[];persist();render();return;}
-  if(action==='step'){saveVisible();view.sampleOpen=false;view.step=Number(id);if(view.step===1&&source()?.enabled===false)view.video=state.sources.find(s=>s.enabled!==false)?.id||'V01';if(view.step===3&&!state.selection.hook){const f=k=>categoryLibrary(state.library,state.product,allSources(),state.analysisRecords||{}).find(a=>a.kind===k&&a.confirmed&&a.origin!=='demo');const h=f('H'),s=f('S'),c=f('C');state.selection={hook:h?h.id:'',selling:s?[s.id]:[],cta:c?c.id:''};persist();}view.preview=null;render();}
+  if(action==='library-tab'){saveVisible();view.step=2;view.libraryTab=id;view.sampleOpen=false;view.preview=null;render();return;}
+  if(action==='step'){saveVisible();view.sampleOpen=false;if(id==='2'&&view.step!==2)view.libraryTab='assets';view.step=Number(id);view.flowBoard=view.step===4&&!!state.canvasCreation?.segmentMatches?.length&&!state.canvasCreation?.approvedHash;if(view.step===1&&source()?.enabled===false)view.video=state.sources.find(s=>s.enabled!==false)?.id||'V01';if(view.step===3)view.creativeCanvas=true;if(view.step===3&&!state.selection.hook){const f=k=>categoryLibrary(state.library,state.product,allSources(),state.analysisRecords||{}).find(a=>a.kind===k&&a.confirmed&&a.origin!=='demo');const h=f('H'),s=f('S'),c=f('C');state.selection={hook:h?h.id:'',selling:s?[s.id]:[],cta:c?c.id:''};persist();}view.preview=null;render();}
   if(action==='video'){if(!state.sources.some(s=>s.id===id&&s.enabled!==false)||id===view.video)return;saveVisible();view.video=id;render();}
   if(action==='save-source')saveSource(id);
   if(action==='save-batch'){state.batch=$('#batch-name').value.trim()||'三视频素材研究';persist();toast('批次已保存');}
   if(action==='fresh-analysis'){if(!confirm('清空当前拆解表并开始真实分析？已入库的演示素材保留。'))return;state.analyses[view.video]=emptyAnalysis();invalidateSource(view.video);persist();render();}
-  if(b.dataset.action==='pick-video'){const id=b.dataset.id,url=b.dataset.url;state.candidatePicks=state.candidatePicks||[];const exists=state.candidatePicks.some(p=>p.id===id);if(b.checked&&!exists)state.candidatePicks.push({id,url,productId:b.dataset.productId||'',title:b.dataset.productTitle||''});if(!b.checked)state.candidatePicks=state.candidatePicks.filter(p=>p.id!==id);persist();const count=$('#cand-count');if(count)count.textContent=String(state.candidatePicks.length);b.closest('.cand-video')?.classList.toggle('is-picked',b.checked);const go=document.querySelector('[data-action="go-decompose"]');if(go)go.disabled=!state.candidatePicks.length;return;}
-  if(b.dataset.action==='preview-candidate'&&b.tagName==='FIGURE'){const box=b;const base=box.dataset.url,cover=box.dataset.cover||'';const old=box.querySelector('video');if(old){old.remove();box.classList.remove('playing');return;}box.classList.add('playing');const v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.addEventListener('loadedmetadata',()=>rememberVideoDuration(base,v.duration));v.src=base;if(cover)v.poster=cover;v.addEventListener('error',()=>{box.classList.remove('playing');box.classList.add('play-failed');let tip=box.querySelector('.play-tip');if(!tip){tip=document.createElement('span');tip.className='play-tip';tip.textContent='直链被拒（403），勾选后交给拆解';box.appendChild(tip);}});box.insertBefore(v,box.firstChild);return;}
+  if(action==='pick-video'){
+   const {id,url,productId,productTitle}=b.dataset;
+   if(!b.checked)return;
+   state.candidatePicks=[{id,url,productId,title:productTitle}];persist();
+   document.querySelectorAll('.cand-video').forEach(el=>el.classList.toggle('is-picked',el.contains(b)));
+   const foot=document.querySelector('.single-foot');
+   foot.hidden=false;foot.querySelector('#cand-count').textContent='1';
+   foot.querySelector('[data-video-selected]').textContent=id;
+   foot.querySelector('[data-action="go-decompose"]').disabled=false;
+   return;
+  }
+  if(e.target.closest('.pickbox'))return;
+  if(b.dataset.action==='preview-candidate'&&b.tagName==='FIGURE'){if(e.target.closest('video,.video-playback-actions'))return;const box=b;const base=box.dataset.url,cover=box.dataset.cover||'';const old=box.querySelector('video');if(old){old.remove();box.classList.remove('playing');return;}box.classList.add('playing');const v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.addEventListener('loadedmetadata',()=>rememberVideoDuration(base,v.duration));v.src=base;if(cover)v.poster=cover;v.addEventListener('error',()=>{box.classList.remove('playing');box.classList.add('play-failed');let tip=box.querySelector('.play-tip');if(!tip){tip=document.createElement('span');tip.className='play-tip';tip.textContent='暂时不能预览，请核对原片链接';box.appendChild(tip);}});box.insertBefore(v,box.firstChild);return;}
   if(b.dataset.action==='go-decompose'){
- const picks=filterCandidatePicks(state.product,state.candidatePicks||[]);if(!picks.length){toast('请先勾选对应类型视频');return;}
+ const picks=filterCandidatePicks(state.product,state.candidatePicks||[]);if(picks.length!==1){toast(state.candidatePicks?.length?'已选视频与当前商品类型或来源不一致，请重新核对；未清空你的选择':'请选择一条参考视频');return;}
  saveVisible();const oldSources=allSources();state.referenceSources=oldSources.filter(s=>!picks.some(p=>p.url===s.url));
- state.sources=picks.map((p,i)=>{const old=oldSources.find(s=>s.url===p.url);if(old)return old;const hit=candidateById(p.id);return {id:`CAND-${p.id}`,rev:1,slot:i+1,title:hit?.item.title||p.title||'候选视频',url:p.url,productId:hit?.item.productId||p.productId||'',sourceKind:'candidate',enabled:true,duration:null};});
+ state.sources=picks.map((p,i)=>{const old=oldSources.find(s=>s.url===p.url);if(old)return {...old,enabled:true,slot:i+1};const hit=candidateById(p.id);return {id:`CAND-${p.id}`,rev:1,slot:i+1,title:hit?.item.title||p.title||'候选视频',url:p.url,productId:hit?.item.productId||p.productId||'',sourceKind:'candidate',enabled:true,duration:null};});
  state.sources.forEach(s=>state.analyses[s.id] ||= emptyAnalysis());state.batchProducts=state.sources.map(s=>({key:s.id}));view.step=1;view.video=state.sources[0].id;view.handoff=false;persist();render();toast(`已带入${picks.length}条视频，请复制指令到即梦反解后回填`);return;}
 
-    if(action==='pick-spu'){pickOurProduct(b.dataset.id,'');return;}
+    if(action==='pick-spu'){pickOurProduct(b.dataset.id,b.dataset.exactAsin||'',b.dataset.site,b.dataset.sku);return;}
    if(action==='set-main-image'){const idx=Number(b.dataset.index)||0;const imgs=state.product.images||[];if(idx>0&&idx<imgs.length){state.product.images=[imgs[idx],...imgs.filter((_,i)=>i!==idx)];state.product.rev=(state.product.rev||0)+1;persist();render();toast('已设为主图');}return;}
    if(action==='toggle-product-detail'){state.ourDetail=!state.ourDetail;persist();render();return;}
-   if(action==='use-image-asset'){const url=b.dataset.url||'';const idx=Number(b.dataset.index)||0;if(!url)return;const id=nextAssetId('S');state.library.push({id,rev:1,kind:'S',categoryKey:categoryOfProduct(state.product).id,createdForProduct:clone(state.product),title:`产品图${idx+1}`,text:`产品图素材：${state.product.name}`,visual:'静态产品图，适合产品定格或细节展示',origin:'own',confirmed:true,adapted:true,adaptedText:`产品图素材：${state.product.name}`,adaptedVisual:'',factId:'',tag:'B4美好呈现',level:'未分级',audience:'',buyingPoint:'',reason:'来自 DTC 产品图库',sourceId:null,media:[{kind:'image',fileKey:`product-${Date.now()}-${idx}`,filename:`product-${idx+1}.jpg`,size:0,serverMedia:{url}}]});persist();render();toast(`已加入素材库（${id}）`);return;}
+   if(action==='use-image-asset'){const url=b.dataset.url||'';const idx=Number(b.dataset.index)||0;if(!url)return;const owner=JSON.stringify([state.product.asin,state.product.market]);const response=await fetch(cachedProductImage(url)||url);if(!response.ok)throw Error('图片暂时不可用，请先重试加载');const blob=await response.blob();try{const decoded=await createImageBitmap(blob);decoded.close();}catch{throw Error('图片源没有返回有效图片，请先同步产品图库');}const file=new File([blob],`product-${idx+1}.webp`,{type:blob.type.startsWith('image/')?blob.type:'image/webp'});const serverMedia=await uploadWorkflow(file);if(JSON.stringify([state.product.asin,state.product.market])!==owner)throw Error('当前商品已切换，图片未写入其他商品素材库');const id=nextAssetId('S');state.library.push({id,rev:1,kind:'S',categoryKey:categoryOfProduct(state.product).id,createdForProduct:clone(state.product),title:`产品图${idx+1}`,text:`产品图素材：${state.product.name}`,visual:'静态产品图，适合产品定格或细节展示',origin:'own',confirmed:true,adapted:true,adaptedText:`产品图素材：${state.product.name}`,adaptedVisual:'',factId:'',tag:'B4美好呈现',level:'未分级',audience:'',buyingPoint:'',reason:'来自 DTC 产品图库',sourceId:null,media:[{kind:'image',filename:file.name,size:file.size,sourceUrl:url,serverMedia}]});persist();render();toast(`已加入素材库（${id}）`);return;}
    if(action==='use-fact-asset'){const fact=(state.product.facts||[]).find(x=>x.id===b.dataset.id);if(!fact||!fact.text)return;const id=nextAssetId('S');state.library.push({id,rev:1,kind:'S',categoryKey:categoryOfProduct(state.product).id,createdForProduct:clone(state.product),title:fact.text.slice(0,18),text:fact.text,visual:'',origin:'own',confirmed:true,adapted:true,adaptedText:fact.text,adaptedVisual:'',factId:fact.id,tag:'B1使用场景',level:'未分级',audience:'',buyingPoint:'',reason:'来自我方产品资料',sourceId:null});persist();render();toast(`已加入卖点素材（${id}）`);return;}
     if(action==='our-more'){state.ourLimit=(Number(state.ourLimit)||8)>8?8:999;persist();render();return;}
-  if(action==='our-cat'){state.ourCategory=id;persist();render();return;}
-  if(action==='pick-our-product'){const parts=String(id||'').split('::');pickOurProduct(parts[0],parts[1]);return;}
+  if(action==='cand-page'){state.candPage=Math.max(1,Number(b.dataset.page)||1);persist();render();const panel=document.querySelector('#candidates-panel');if(panel)panel.scrollIntoView({block:'start',behavior:'smooth'});return;}
+  if(action==='cand-window'){state.candWindow=b.dataset.window||'all';state.candPage=1;persist();render();return;}
+  if(action==='our-cat'){state.ourQuery='';state.ourCategory=id;persist();render();return;}
+  if(action==='pick-our-product'){const parts=String(id||'').split('::');pickOurProduct(parts[0],parts[1],b.dataset.site,b.dataset.sku);return;}
  if(action==='download-queue'){const queue=buildQueue(filterCandidatePicks(state.product,state.candidatePicks||[]),state.product.ourPick||{});if(!queue.count){toast('先勾选候选视频');return;}download(`反解队列-${queue.count}条.json`,JSON.stringify(queue,null,2),'application/json');toast(`已导出${queue.count}条反解队列`);return;}
- if(action==='clear-queue'){state.candidatePicks=[];persist();render();toast('已清空勾选');return;}
+ if(action==='clear-queue'){
+  state.candidatePicks=[];persist();
+  for(const el of document.querySelectorAll('.cand-video.is-picked')){el.classList.remove('is-picked');el.querySelector('input').checked=false;}
+  document.querySelector('.single-foot').hidden=true;return;
+ }
  if(action==='load-reverse'){loadReverseBatch();return;}
  if(action==='auto-decompose'){autoDecompose();return;}
  if(action==='manual-handoff'){view.handoff=true;persist();render();return;}
@@ -276,10 +326,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-acti
  if(action==='attach-product-image'){attachProductImage();return;}
  if(action==='return-video'){document.querySelector('#return-video-input')?.click();return;}
     if(action==='repair-reverse-format'){const raw=state.handoffDrafts?.[id]||state.analyses?.[id]?.raw||'';await copy(formatRepairPrompt(raw));return;}
-    if(action==='parse-raw'||action==='handoff-parse'){const sid=action==='handoff-parse'?id:view.video;const src=source(sid);if(!src){toast('没有找到来源视频');return;}const pasteArea=document.querySelector(`[data-handoff-raw="${sid}"]`);const rawArea=(action==='handoff-parse'?pasteArea:document.querySelector('[data-analysis-field="raw"]'))||pasteArea;const raw=(rawArea&&rawArea.value)||((state.analyses[sid]||{}).raw)||'';try{const result=extractAnalysisResult(raw),parsed=result.analysis;const vid=String(src.url||'').split('/').pop().replace(/\.mp4.*$/,'');const res=importReverseBatch(state,{videos:[{videoId:vid,url:src.url,title:src.title,raw,analysis:parsed,sourceId:src.id,sourceRev:src.rev}]});state=res.state;state.analyses[sid].importWarnings=result.warnings;state.handoffDrafts||={};delete state.handoffDrafts[sid];if(state.handoffImportErrors)delete state.handoffImportErrors[sid];view.video=sid;view.handoff=false;persist();render();toast(`已回填 ${sid}：${(parsed.segments||[]).length} 个镜头，素材库新增 ${res.added} 条${result.warnings.length?"（已兼容格式，原文保留）":""}`);}catch(e){const message=String(e.message||e);state.handoffDrafts||={};state.handoffDrafts[sid]=raw;state.handoffImportErrors||={};state.handoffImportErrors[sid]=message;startRepair(state,sid,raw);persist();document.querySelectorAll('[data-import-feedback]').forEach(x=>x.remove());if(rawArea)(rawArea.closest('label')||rawArea).insertAdjacentHTML('afterend',renderImportFeedback(sid,message,state));toast('尚未回填，原因已显示在输入框下方，原文已保留');}return;}
+    if(action==='parse-raw'||action==='handoff-parse'){const sid=action==='handoff-parse'?id:view.video;const src=source(sid);if(!src){toast('没有找到来源视频');return;}const pasteArea=document.querySelector(`[data-handoff-raw="${sid}"]`);const rawArea=(action==='handoff-parse'?pasteArea:document.querySelector('[data-analysis-field="raw"]'))||pasteArea;const raw=(rawArea&&rawArea.value)||((state.analyses[sid]||{}).raw)||'';try{const result=extractAnalysisResult(raw),parsed=result.analysis;const vid=String(src.url||'').split('/').pop().replace(/\.mp4.*$/,'');const res=importReverseBatch(state,{videos:[{videoId:vid,url:src.url,title:src.title,raw,importWarnings:result.warnings,analysis:parsed,sourceId:src.id,sourceRev:src.rev}]});state=res.state;state.analyses[sid].importWarnings=result.warnings;state.handoffDrafts||={};delete state.handoffDrafts[sid];if(state.handoffImportErrors)delete state.handoffImportErrors[sid];view.video=sid;view.handoff=false;persist();render();toast(`已回填 ${sid}：${(parsed.segments||[]).length} 个镜头，素材库新增 ${res.added} 条${result.warnings.length?"（已兼容格式，原文保留）":""}`);}catch(e){const message=String(e.message||e);state.handoffDrafts||={};state.handoffDrafts[sid]=raw;state.handoffImportErrors||={};state.handoffImportErrors[sid]=message;startRepair(state,sid,raw);persist();document.querySelectorAll('[data-import-feedback]').forEach(x=>x.remove());if(rawArea)(rawArea.closest('label')||rawArea).insertAdjacentHTML('afterend',renderImportFeedback(sid,message,state));toast('尚未回填，原因已显示在输入框下方，原文已保留');}return;}
 if(action==='handoff-close'){view.handoff=false;persist();render();return;}
   if(action==='auto-run'){autoDecompose();return;}
-  if(action==='copy-handoff'){copy(handoffText(b.dataset.kind,b.dataset.id,state));return;}
+  if(action==='copy-handoff'){const text=handoffText(b.dataset.kind,b.dataset.id,state);if(b.dataset.kind==='prompt')reverseHistory?.track(source(b.dataset.id),state.product,text).catch(err=>toast('任务记录暂存失败：'+err.message));copy(text);return;}
   if(action==='demo-one'){if(analysis().segments.length&&!confirm('替换当前拆解表为演示内容？旧素材不删除。'))return;state.analyses[view.video]=demoAnalysis(Math.max(0,state.sources.findIndex(s=>s.id===view.video))%3);invalidateSource(view.video);persist();render();toast('已载入演示，不代表原片反解');}
   if(action==='demo-all'){if(!confirm('替换三份拆解表并新增演示素材与两套脚本？已有产品、素材与脚本保留。'))return;for(let i=0;i<3;i++){const sid=`V0${i+1}`;if(source(sid).enabled===false)continue;state.analyses[sid]=demoAnalysis(i);state.analyses[sid].segments.forEach(s=>bankAsset(s,state.analyses[sid],source(sid)));}const hs=state.library.filter(a=>a.kind==='H'&&a.origin==='demo'),ss=state.library.filter(a=>a.kind==='S'&&a.origin==='demo');if(hs.length>=2&&ss.length>=4){createCurrent({hook:hs[0].id,selling:ss.slice(0,3).map(a=>a.id),cta:'C00'},'示例01 · 功能钩子＋卖点123');createCurrent({hook:hs[1].id,selling:ss.slice(1,4).map(a=>a.id),cta:'C00'},'示例02 · 场景钩子＋卖点234');}view.step=3;persist();render();toast('演示流程已建立，演示来源不能标记制作就绪');}
   if(action==='add-segment'){saveVisible();analysis().segments.push(newSegment(id));dirtyAnalysis();persist();render();}
@@ -318,8 +368,8 @@ if(action==='handoff-close'){view.handoff=false;persist();render();return;}
 
   if(action==='remove-media'){const a=state.library.find(x=>x.id===view.asset);if(a){a.media=(a.media||[]).filter(m=>m.fileKey!==el.dataset.id);persist();render();}return;}if(action==='reset-demo')resetDemo();
 });
-try{const response=await fetch('kalodata-snapshot.json');if(!response.ok)throw Error('数据快照无法读取');snapshot=await response.json();const seen=new Set();for(const r of snapshot.rows)for(let i=1;i<=3;i++){const url=r[`成交金额最高视频${i}`];if(/^https:\/\/live\.kalowave\.cn\/video\/\d+\.mp4$/.test(url)&&!seen.has(url)){candidates.push({url,title:r['商品名称'],productId:r['商品ID'],rank:i,stats:{date:r['统计时间'],gmv:r['成交金额'],sales:r['销量'],videoGmv:r['视频成交'],site:r['国家站点']}});seen.add(url);}}const stored=loadState();state=stored?.schema===2&&Array.isArray(stored.sources)?stored:newState();rebaseMedia(state);if(Number.isInteger(state.workspaceStep)&&state.workspaceStep>=0&&state.workspaceStep<=5)view.step=state.workspaceStep;if(state.sources.some(s=>s.id===state.workspaceVideo))view.video=state.workspaceVideo;state.candidatePicks=filterCandidatePicks(state.product,state.candidatePicks||[]);migrateReverseReview(state);migrateAdaptationPolicy(state);syncCategoryState(state);if(state.product?.ourPick&&!state.product.contextIsolationVersion)state.product.requiresContextReview=true;
-for(const s of (state.sources||[])){const a=state.analyses&&state.analyses[s.id];if(a&&s.sourceKind==='reverse'&&(a.origin==='manual'||!a.origin)){a.origin='reverse';if(!a.product)a.product=(state.product.ourPick&&state.product.ourPick.spuTitle)||state.product.name||'';if(!a.category)a.category=(state.product.ourPick&&state.product.ourPick.category)||a.category||'';}};state.referenceSelection ||= {productId:snapshot.rows[0]['商品ID'],fields:[...DEFAULT_INFO_FIELDS],videoSlots:[1,2,3],durations:{}};if(state.referenceRow)snapshot.rows=[state.referenceRow,...snapshot.rows.filter(r=>r['商品ID']!==state.referenceRow['商品ID'])];persist();render();setupWorkflow();initCatalog(state.referenceSelection).then(()=>{catalog.selectedProducts=state.catalogSelections||[];if(!state.sources.some(s=>s.id===view.video&&s.enabled!==false))view.video=state.sources.find(s=>s.enabled!==false)?.id;render();}).catch(e=>{catalog.error=e.message;render();});}catch(e){$('#app').textContent=`工作台暂时无法打开：${e.message}。请通过本机预览地址访问。`;}
+try{const response=await fetch('kalodata-snapshot.json');if(!response.ok)throw Error('数据快照无法读取');snapshot=await response.json();const seen=new Set();for(const r of snapshot.rows)for(let i=1;i<=3;i++){const url=r[`成交金额最高视频${i}`];if(/^https:\/\/live\.kalowave\.cn\/video\/\d+\.mp4$/.test(url)&&!seen.has(url)){candidates.push({url,title:r['商品名称'],productId:r['商品ID'],rank:i,stats:{date:r['统计时间'],gmv:r['成交金额'],sales:r['销量'],videoGmv:r['视频成交'],site:r['国家站点']}});seen.add(url);}}const stored=loadState();state=stored?.schema===2&&Array.isArray(stored.sources)?stored:newState();rebaseMedia(state);view.creativeCanvas=!!state.workspaceCanvasMode;if(Number.isInteger(state.workspaceStep)&&state.workspaceStep>=0&&state.workspaceStep<=5)view.step=state.workspaceStep;if(new URLSearchParams(location.search).get('library')==='videos'){view.step=2;view.libraryTab='videos';}if(state.sources.some(s=>s.id===state.workspaceVideo))view.video=state.workspaceVideo;state.candidatePicks=filterCandidatePicks(state.product,state.candidatePicks||[]);migrateReverseReview(state);migrateAdaptationPolicy(state);syncCategoryState(state);if(state.product?.ourPick&&!state.product.contextIsolationVersion)state.product.requiresContextReview=true;
+for(const s of (state.sources||[])){const a=state.analyses&&state.analyses[s.id];if(a&&s.sourceKind==='reverse'&&(a.origin==='manual'||!a.origin)){a.origin='reverse';if(!a.product)a.product=(state.product.ourPick&&state.product.ourPick.spuTitle)||state.product.name||'';if(!a.category)a.category=(state.product.ourPick&&state.product.ourPick.category)||a.category||'';}};state.referenceSelection ||= {productId:snapshot.rows[0]['商品ID'],fields:[...DEFAULT_INFO_FIELDS],videoSlots:[1,2,3],durations:{}};if(state.referenceRow)snapshot.rows=[state.referenceRow,...snapshot.rows.filter(r=>r['商品ID']!==state.referenceRow['商品ID'])];persist();render();setupWorkflow();openScriptLink().catch(error=>toast(error.message));initCatalog(state.referenceSelection).then(()=>{catalog.selectedProducts=state.catalogSelections||[];if(!state.sources.some(s=>s.id===view.video&&s.enabled!==false))view.video=state.sources.find(s=>s.enabled!==false)?.id;render();}).catch(e=>{catalog.error=e.message;render();});}catch(e){$('#app').textContent=`工作台暂时无法打开：${e.message}。请通过本机预览地址访问。`;}
 
 function handleReferenceChange(el){
  const selection=state.referenceSelection;
@@ -386,9 +436,26 @@ async function applyCatalogBatch(selections){
 
 function catalogRecordDate(key){const entry=catalog.manifest.entries.find(e=>e.key===key);return catalog.filters.date||aggregateEntry(entry,catalog.filters)?.observationDate||entry.latest;}
 
-document.addEventListener('error',event=>{const img=event.target;if(img?.matches?.('img[data-our-product-image]')){img.hidden=true;img.closest('.our-product-image')?.querySelector('.our-image-fallback')?.removeAttribute('hidden');}},true);
+document.addEventListener('error',event=>{const img=event.target;if(img?.matches?.('img[data-product-gallery-image]')){img.hidden=true;const frame=img.closest('.pd-image-frame');if(frame)frame.querySelector('.product-image-fallback').hidden=false;const thumb=img.closest('.our-thumb');if(thumb)thumb.querySelector('.our-thumb-error').hidden=false;}if(img?.matches?.('img[data-our-product-image]')){img.hidden=true;img.closest('.our-product-image')?.querySelector('.our-image-fallback')?.removeAttribute('hidden');}},true);
 
-function setupWorkflow(){installRepairAssistant({getState:()=>state,persist,copy,toast,apply:(sid,raw,result)=>{const src=source(sid);if(!src)throw Error('视频来源不存在');const vid=String(src.url||'').split('/').pop().replace(/\.mp4.*$/,'');const res=importReverseBatch(state,{videos:[{videoId:vid,url:src.url,title:src.title,raw,analysis:result.analysis,sourceId:src.id,sourceRev:src.rev}]});state=res.state;state.analyses[sid].importWarnings=[...result.warnings,'格式修复助手已校验；仅修复格式，观察内容仍须人工核对'];if(state.handoffDrafts)delete state.handoffDrafts[sid];if(state.handoffImportErrors)delete state.handoffImportErrors[sid];view.video=sid;view.handoff=false;persist();render();toast('修正版已回填，请对照原片核对镜头，未自动批准入库');}});installSellingPlan({getState:()=>state,persist,render,toast,prepare:()=>{const r=createCurrent();if(r)integrate();}});installCanvasStudio({getState:()=>state,persist,render,toast});installCanvasPorts({getState:()=>state,persist,render,toast});installSellingMatching({getState:()=>state,persist,render,toast});installProduction({getState:()=>state,active,persist,render,copy,toast,selectRecipe:id=>{applyRecipe(id);persist();},navigate:step=>{saveVisible();view.step=step;render();},tasks:showWorkflow});installWorkflow({getState:()=>state,toast,saveVisible,loadFile,
+function restoreHistory(record){
+ const payload=historyImportPayload(record);const known=allSources().find(x=>x.historyRecordId===record.id);
+ if(known){view.video=known.id;if(!state.sources.some(x=>x.id===known.id)){state.referenceSources=state.referenceSources.filter(x=>x.id!==known.id);state.sources.push(known);}known.enabled=true;view.step=1;view.handoff=false;persist();render();return;}
+ saveVisible();state.sources.push(payload.source);const result=importReverseBatch(state,{videos:[payload.video]});state=result.state;view.video=payload.source.id;view.step=1;view.handoff=false;persist();render();toast('历史参考解析已复用；我方商品保持当前选择，来源仍需校对');
+}
+function resumeHistory(record){
+ const current=ownProductSnapshot(state.product);if(record.ourProduct?.key&&current?.key!==record.ourProduct.key)throw Error('此任务属于 '+(record.ourProduct.asin||record.ourProduct.sku)+' '+record.ourProduct.market+'，请先选择对应我方商品再回填，避免记到其他商品。');
+ let src=allSources().find(x=>x.url===record.video.url);if(!src){src={...clone(record.sourceSnapshot),id:'REQ-'+record.id,enabled:true};state.sources.push(src);}else if(!state.sources.some(x=>x.id===src.id)){state.referenceSources=state.referenceSources.filter(x=>x.id!==src.id);state.sources.push(src);}src.enabled=true;state.analyses[src.id]||=emptyAnalysis();view.video=src.id;view.step=1;view.handoff=true;persist();render();
+}
+function setupWorkflow(){unifiedLibrary=installSharedLibrary({getState:()=>state,persist,refresh:()=>render(),toast,imageUrl:url=>cachedProductImage(url)||url,mediaUrl:id=>BRIDGE+'/api/media/'+id,request:async(path,options={})=>{const r=await fetch(BRIDGE+path,{...options,headers:{'Content-Type':'application/json',...options.headers}}),d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'素材库服务请求失败');return d;},upload:async file=>{if(!/^(image|video|audio)\//.test(file.type)||file.size>200*1024*1024)throw Error('请选择200MB以内的媒体');const r=await fetch(BRIDGE+'/api/media',{method:'POST',headers:{'Content-Type':file.type,'X-File-Type':file.type,'X-File-Name':encodeURIComponent(file.name)},body:file}),d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'上传失败');return d.media.id;}});if(view.step===2)queueMicrotask(render);workbenchCanvas=installWorkbenchCanvas({getState:()=>state,toast,mode:value=>{saveVisible();view.creativeCanvas=value;persist();render();},edit:()=>{view.step=3;view.creativeCanvas=true;persist();render();},
+ production:()=>{if(!state.canvasCreation?.approvedHash){toast('请先确认当前稿');return;}view.step=5;view.creativeCanvas=false;persist();render();window.scrollTo(0,0);},
+ apply:(next,adopt,submitted,flowBoard)=>{
+  state=next;
+  if(submitted||adopt||flowBoard){view.flowBoard=!!flowBoard;state.legacyAssessment=!!adopt;view.step=4;view.creativeCanvas=false;}
+  persist();
+  if(submitted||adopt||flowBoard){render();window.scrollTo(0,0);}
+  else if(view.step===4&&document.querySelector('[data-generation]'))render();
+ }});workbenchCanvas.mount();reverseHistory=installReverseHistory({getState:()=>state,toast,restore:restoreHistory,resume:resumeHistory});installRepairAssistant({getState:()=>state,persist,copy,toast,apply:(sid,raw,result)=>{const src=source(sid);if(!src)throw Error('视频来源不存在');const vid=String(src.url||'').split('/').pop().replace(/\.mp4.*$/,'');const res=importReverseBatch(state,{videos:[{videoId:vid,url:src.url,title:src.title,raw,importWarnings:result.warnings,analysis:result.analysis,sourceId:src.id,sourceRev:src.rev}]});state=res.state;state.analyses[sid].importWarnings=[...result.warnings,'格式修复助手已校验；仅修复格式，观察内容仍须人工核对'];if(state.handoffDrafts)delete state.handoffDrafts[sid];if(state.handoffImportErrors)delete state.handoffImportErrors[sid];view.video=sid;view.handoff=false;persist();render();toast('修正版已回填，请对照原片核对镜头，未自动批准入库');}});installSellingPlan({getState:()=>state,persist,render,toast,prepare:()=>{const r=createCurrent();if(r)integrate();}});installCanvasStudio({getState:()=>state,persist,render,toast});installCanvasPorts({getState:()=>state,persist,render,toast});installSellingMatching({getState:()=>state,persist,render,toast});installProduction({getState:()=>state,active,persist,render,copy,toast,selectRecipe:id=>{applyRecipe(id);persist();},navigate:step=>{saveVisible();view.step=step;render();},tasks:showWorkflow});installWorkflow({getState:()=>state,toast,saveVisible,loadFile,
  reverse:results=>{const imported=applyReverseBatch(batchFromResults(results),false);if(!imported)throw Error('自动回填未完成，请在任务中心核对原来源后重新导入');return imported;},
  adapt:applyAdapted,
  mix:acceptMixJob,
@@ -396,8 +463,8 @@ function setupWorkflow(){installRepairAssistant({getState:()=>state,persist,copy
  audio:job=>{const r=matchingRecipe(job);r.audioMedia={...job.result.media,url:workflowBase()+job.result.audioUrl,duration:job.result.duration,scriptHash:job.payload.scriptHash};if(r.returnedVideo)r.returnedVideo.reviewed=false;r.checks=[];persist();render();toast(job.result.warning||'本地配音已回传，请试听');},
  video:job=>{const r=state.recipes.find(x=>x.id===job.payload.recipeId);if(!r||scriptFingerprint(r)!==job.payload.scriptHash||job.kind==='render'&&(r.audioMedia?.id||null)!==(job.payload.audioId||null))throw Error('脚本或配音已变化，成片未覆盖，仍可在任务中心下载');r.returnedVideo={url:workflowBase()+job.result.videoUrl,jobId:job.id,recipeRev:r.rev,scriptHash:job.payload.scriptHash,reviewed:false,method:job.result.method};persist();render();toast('成片已回传并关联当前脚本，待人工审片');},
  knowledge:(data,code)=>{if(state.product.ourPick?.spu!==code)throw Error('当前产品已切换，知识库结果未写入');state.product.knowledge={product:data.product,sources:data.sources,loadedAt:new Date().toISOString()};state.product.facts=state.product.facts.filter(f=>f.source!=='美鹰知识库');const specs=data.product.specs||[];for(const spec of specs)if(spec.text)state.product.facts.push({id:'KB'+state.product.facts.length,text:`${spec.title||'规格'}：${spec.text}`,verified:false,source:'美鹰知识库'});state.product.rev++;state.recipes.forEach(r=>r.checks=[]);view.showProduct=true;persist();render();},
- shared:project=>{state.sharedProject={id:project.id,revision:project.revision};persist();},
- loadShared:project=>{if(!project.state?.sources||!project.state?.library)throw Error('共享项目格式无效');state=project.state;migrateAdaptationPolicy(state);syncCategoryState(state);state.sharedProject={id:project.id,revision:project.revision};view.step=0;view.handoff=false;view.video=state.sources.find(s=>s.enabled!==false)?.id;persist();render();toast('已读取共享项目');}
+ shared:project=>{state.batch=project.state.batch||state.batch;state.sharedProject={id:project.id,name:project.name||project.state.batch,revision:project.revision};persist();},
+ loadShared:loadStoredProject
 });}
 async function adaptBatch(){
  saveVisible();const assets=state.library.filter(a=>a.confirmed&&a.origin!=='demo');if(!assets.length){toast('请先校对来源素材，再进行我方产品改编');return;}
@@ -470,3 +537,24 @@ async function localVoiceover(){
 }
 document.addEventListener('input',e=>{if(e.target.matches('[data-handoff-raw]')){state.handoffDrafts||={};state.handoffDrafts[e.target.dataset.handoffRaw]=e.target.value;if(state.handoffImportErrors)delete state.handoffImportErrors[e.target.dataset.handoffRaw];document.querySelectorAll('[data-import-feedback]').forEach(x=>{if(x.dataset.importFeedback===e.target.dataset.handoffRaw)x.remove();});persist();return;}const el=e.target;if(!el.matches('[data-translation]'))return;const r=active();if(!r?.integrated)return;r.integrated.translations||={};const lang=el.dataset.lang,index=Number(el.dataset.index);r.integrated.translations[lang]||=[];r.integrated.translations[lang][index]||={};r.integrated.translations[lang][index][el.dataset.translation]=el.value;r.integrated.translationMethod='edited_translation_pending_review';r.checks=[];persist();});
 
+
+installBatch({state:()=>state,toast,more:()=>{saveVisible();view.step=0;view.handoff=false;view.sampleOpen=false;persist();render();
+ const focus=state.product?.ourPick?document.querySelector('#candidates-panel'):document.querySelector('#our-query');
+ focus?.scrollIntoView({block:'start'});focus?.focus({preventScroll:true});},load:project=>{saveVisible();loadStoredProject(project);}});
+function loadStoredProject(project){if(!project.state?.sources||!project.state?.library)throw Error('共享项目格式无效');state=project.state;migrateAdaptationPolicy(state);syncCategoryState(state);state.sharedProject={id:project.id,name:project.name||project.state.batch,revision:project.revision};view.creativeCanvas=!!state.workspaceCanvasMode;view.step=Number.isInteger(state.workspaceStep)&&state.workspaceStep>=0&&state.workspaceStep<=5?state.workspaceStep:projectNext(state).step;view.handoff=false;view.video=state.sources.find(s=>s.id===state.workspaceVideo&&s.enabled!==false)?.id||state.sources.find(s=>s.enabled!==false)?.id;persist();render();toast('已恢复方案与上次制作进度');}
+
+async function openScriptLink(){
+ const id=new URLSearchParams(location.search).get('script');
+ if(!id||!/^[a-f0-9]{32}$/.test(id))return;
+ const {job}=await workflowRequest('/api/jobs/'+id);
+ if(job.kind!=='product_rewrite'||job.status!=='done')throw Error('这版脚本尚未完成，可在任务与项目中查看');
+ const canvas=state.canvasCreation,record=canvas?.rewriteJob;
+ if(record&&!canvas.sequenceEdited){
+  const context=scriptContext(state);
+  if(job.payload.context.productKey===context.productKey&&job.payload.context.requestId===context.requestId&&
+   (job.id===record.id||matchingRetry([job],record,context))){
+   view.step=4;view.creativeCanvas=false;state.legacyAssessment=false;persist();render();return;
+  }
+ }
+ showReceipt(job);
+}

@@ -17,8 +17,8 @@ test('images belong to the displayed exact variant, including truthful missing s
  assert.equal(mainProductImage({images:[]}), '');assert.equal(mainProductImage({images:['javascript:alert(1)']}),'');
 });
 import {renderCandidates,renderOurProducts} from '../demo/our-products.mjs';
-test('real candidate renderer shows none for purifier instead of broad pet fallback',()=>{
- const product={name:'智能宠物空气净化器',ourPick:{spu:'FAP25-1112',asin:'B0GDFFY4Z1',site:'DE',category:'宠物家具'}};
+test('real candidate renderer shows none for unknown product instead of broad pet fallback',()=>{
+ const product={name:'QA未识别的独立设备',ourPick:{spu:'FAP25-1112',asin:'B0GDFFY4Z1',site:'DE',category:'宠物家具'}};
  const html=renderCandidates({state:{product,candidatePicks:[]}});
  assert.ok(html.includes('candidate-no-match'));assert.ok(html.includes('无匹配商品'));assert.ok(!html.includes('<article class="cand">'));
  const rows=renderOurProducts({state:{product,ourCategory:'宠物家具'}});assert.ok(rows.includes('catalog/product-images/'));assert.ok(rows.includes('data-original-src='));
@@ -29,7 +29,7 @@ test('pet bed has no forced litter reference and stale cross-type selections can
  const picks=[{id:'old',url:'https://live.kalowave.cn/video/123.mp4'}];
  assert.deepEqual(matchingCandidates(product,candidates).items,[]);
  assert.deepEqual(filterCandidatePicks(product,picks),[]);
- const html=renderCandidates({state:{product,candidatePicks:picks}});
+ const html=renderCandidates({state:{product:{...product,name:'QA未识别的独立设备'},candidatePicks:picks}});
  assert.ok(html.includes('无匹配商品'));assert.ok(!html.includes('同类目近似'));assert.match(html,/data-action="go-decompose" disabled/);
 });
 
@@ -37,4 +37,17 @@ test('observed German tofu consumable is not a cat toilet despite misleading tit
  const title='COTTECOTA 7+1 Katzentoilette, 6 l Bio-Tofu (pflanzlich), Vanille, Kaffee und Lavendel, natürlicher Katzenbettung, staubfrei, klumpende natürliche Streu';
  assert.equal(productType({title}).id,'cat-litter');assert.deepEqual(matchingCandidates({name:'JUMMICO 自洁式猫砂盆'},[{title}]).items,[]);
  assert.equal(productType({title:'Automatic Self Cleaning Cat Litter Box 90L, suitable for tofu litter'}).id,'litter-box');
+});
+
+import vanityDaily from '../demo/catalog/recommend-GB-vanity.json' with {type:'json'};
+import {candidateById,buildQueue} from '../demo/our-products.mjs';
+test('visible daily vanity video selections survive validation and resolve the same source metadata',()=>{
+ const item=vanityDaily.items.find(x=>x.productId==='1729969718770506709');
+ const video=Object.values(item.days).flatMap(d=>d.videos||[])[1];
+ const pick={id:video.url.split('/').pop().replace('.mp4',''),url:video.url};
+ const product={name:'化妆台',ourPick:{spu:'QA-vanity',category:'化妆台'}};
+ assert.deepEqual(filterCandidatePicks(product,[pick]),[pick]);
+ assert.equal(candidateById(pick.id).item.productId,item.productId);
+ assert.equal(buildQueue([pick],product.ourPick).count,1);
+ assert.deepEqual(filterCandidatePicks({name:'空气净化器',ourPick:{spu:'QA-purifier'}},[pick]),[]);
 });

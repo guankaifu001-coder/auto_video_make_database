@@ -21,3 +21,9 @@ body.creative-layout[data-studio-theme=dark]{--studio-bg:#181b20;--studio-surfac
 @media(prefers-reduced-motion:reduce){.creative-layout *{scroll-behavior:auto!important;transition:none!important}}
 /* Keep the initial creative space focused; advanced tasks open on demand. */
 .creative-layout .node[data-node=reverse],.creative-layout .node[data-node=match],.creative-layout .node[data-node=review],.creative-layout .node[data-node=clips],.creative-layout .node[data-node=mix],.creative-layout .node[data-node=script]{display:none}.creative-layout .node[data-node].selected,.creative-layout .node[data-node=script].has-output{display:block}.creative-layout[data-studio-theme=dark] .node{border-color:#343a45!important}.creative-layout[data-studio-theme=dark] .creative-card-thumbs:empty{display:none}
+
+.workbench-embedded .bound-product-search{display:none}.workbench-embedded .app{height:calc(100vh - 64px)}.workbench-embedded .top .project-title{font-size:12px}.workbench-embedded .asset-note{font-size:11px}
+
+/* Reserve the inspector lane: an iframe scrollbar must not hide the primary action. */
+@media(min-width:851px) and (max-width:1300px){.creative-layout.detail-open .creative-composer{left:calc((100% - 448px)/2 + 25px);width:min(690px,calc(100% - 590px));min-width:0}.creative-layout.detail-open .creative-composer>footer,.creative-layout.detail-open .creative-modes{flex-wrap:wrap}.creative-layout.detail-open .creative-modes>span{display:none}.creative-layout.detail-open .canvas-bottom{right:465px}}
+@media(max-width:850px){.creative-layout.detail-open .creative-composer{display:none}.creative-layout.detail-open .inspector{max-width:calc(100% - 25px)}}

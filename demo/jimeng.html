@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>即梦视频生成 · 美鹰工作台</title><link rel="icon" href="data:,"><link rel="stylesheet" href="jimeng-generator.css?v=20261211-embedded-1"></head>
+<body><header class="top"><a class="brand" href="./">M <span>美鹰内容工作台</span></a><nav><a href="./">返回创作工作台</a><a href="tutorial.html" target="_blank" rel="noreferrer">原流程教程 ↗</a></nav><span class="badge">即梦 CLI 已接入</span></header>
+<main><div class="page-heading"><div><p class="eyebrow">从脚本到真实视频</p><h1>即梦视频生成</h1><p>选择图片与模型，先获取报价，确认后生成。视频完成后自动回到工作台素材库。</p></div><button id="reload">检查连接</button></div>
+<div id="connection" role="status">正在读取本机即梦账号和视频模型…</div>
+<div class="layout"><section class="panel form-panel"><div class="panel-title"><h2>生成设置</h2><span>每次生成 1 个视频</span></div><form id="generation-form">
+<label>片段标题<input id="title" maxlength="100" value="产品展示视频" required></label>
+<div class="form-grid"><label>视频模型<select id="model" required><option value="">读取实时目录…</option></select></label><label>生成方式<select id="mode"></select></label></div>
+<div class="form-grid three"><label>时长（秒）<input id="duration" type="number" value="5" min="1" step="1" required></label><label>画幅<select id="ratio"></select></label><label>清晰度<select id="resolution"></select></label></div>
+<p id="model-hint" class="muted small"></p>
+<label>我方参考图片 <small>首帧 / 尾帧按排列顺序读取</small></label><div id="images" class="image-list"></div><label class="upload">＋ 上传图片<input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+<label>生成提示词<textarea id="prompt" rows="7" required placeholder="填写已审阅的画面、动作、运镜和产品约束。请选择与产品相同的参考图片。"></textarea></label>
+<div id="handoff" hidden class="notice"><span>发现从工作台带来的已审阅脚本。</span><label>选取整条或单个镜头<select id="handoff-shot"></select></label><button id="use-handoff" type="button">填入该脚本与配图</button></div>
+<label>关联已审阅的分段剧本（选填）<select id="segment"><option value="">独立生成，先归档到素材库</option></select></label><p class="muted small">关联后使用原片段的提示词和时长。生成不等于审片通过；可回原工作台继续审核和混剪。</p>
+<label class="checkbox"><input id="upload-consent" type="checkbox" required><span>我确认可将提示词与所选产品图片上传至当前即梦账号，用于本次创作。</span></label>
+<button class="primary full" id="quote-button" type="submit">保存生成草稿并获取报价</button><p class="muted small">这一步会创建即梦画布并上传素材，但不会提交视频生成或批准积分消费。</p>
+</form></section>
+<section class="right"><section class="panel"><div class="panel-title"><h2>任务与结果</h2><button id="refresh-tasks">刷新列表</button></div><div id="task-list"></div></section><details class="panel instructions" open><summary>使用说明</summary><ol><li>从工作台复制已审阅的镜头，或填写提示词；上传你自己的产品图。</li><li>选择模型、生成方式、时长、画幅和清晰度。可选值来自即梦实时目录，不支持的参数会阻止提交。</li><li>点击“保存生成草稿并获取报价”，等待真实报价。</li><li>核对账号、任务和积分上限，勾选消费确认后点击“确认积分并生成”。</li><li>生成中点击“查询进度”；页面打开时也会定时查询，关闭页面不取消远端任务。</li><li>完成后播放和下载。关联了分段剧本的任务，可归档为该片段的新版本，之后到工作台审片。</li></ol><p>报价不是免费承诺；本次积分上限在即梦服务端执行。失败或状态未知不会自动重提，也不会用示例视频冒充成功。</p><p>即梦 CLI 负责图片/视频/音频等创作，不提供本工作台的脚本反解接口；原有脚本人工交接仍可用。当前入口只允许服务电脑本机使用。</p></details></section></div>
+</main><div id="message" role="status" aria-live="polite"></div><script type="module" src="jimeng-generator.mjs?v=20261211-embedded-1"></script></body></html>

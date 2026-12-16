@@ -1,5 +1,5 @@
-"""Cache exact DTC variant main images for same-origin LAN display; no login data is exported."""
-import hashlib,io,json,sys,urllib.parse,urllib.request
+"""Cache all exact DTC variant gallery images for same-origin LAN display; no login data is exported."""
+import argparse,hashlib,io,json,sys,urllib.parse,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
@@ -7,12 +7,16 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
 from connectors import dtc
 
+def image_urls(data,asin=None):
+ return list(dict.fromkeys(url for category in data.get("categories",[]) for spu in category.get("spus",[]) for version in spu.get("versions",[]) if not asin or version.get("asin")==asin for url in version.get("images",[]) if isinstance(url,str) and url))
+
 def main():
+ parser=argparse.ArgumentParser();parser.add_argument("--asin");args=parser.parse_args()
  source=ROOT/'demo/catalog/our-products.json';folder=ROOT/'demo/catalog/product-images';folder.mkdir(exist_ok=True)
  manifest=folder.parent/'product-images.json'
  index=json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else {}
  data=json.loads(source.read_text(encoding='utf-8'))
- urls=list(dict.fromkeys(v['images'][0] for c in data['categories'] for s in c['spus'] for v in s['versions'] if v.get('images') and isinstance(v['images'][0],str)))
+ urls=image_urls(data,args.asin)
  opener=dtc.login();host=urllib.parse.urlparse(dtc.BASE).netloc
  def cache(url):
   if urllib.parse.urlparse(url).netloc!=host:return url,None

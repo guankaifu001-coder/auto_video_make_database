@@ -38,7 +38,11 @@ def free_chat(prompt,cancelled):
   finally:page.close()
 
 class Executor:
- def __init__(self,store):self.store=store
+ def __init__(self,store):
+  self.store=store
+  from pipeline.grok_web import GrokWeb
+  self._web=GrokWeb(store)
+ def web(self):return self._web
  def __call__(self,job,progress,cancelled):
   kind=job['kind'];payload=job['payload'];out=self.store.root/'outputs'/job['id'];out.mkdir(parents=True,exist_ok=True)
   if kind=='mix':
@@ -49,13 +53,49 @@ class Executor:
    manifest={'planId':payload['planId'],'productKey':payload['productKey'],'rows':[{k:v for k,v in s.items() if k!='mediaPath'} for s in payload['shots']],'duration':result['duration'],'audio':result['audio'],'captions':bool(payload.get('captions'))}
    (out/'mix-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
    import shutil
-   folder=self.store.root/payload['plan']['relativePath']/('mix-'+job['id'][:8]);folder.mkdir(exist_ok=True);shutil.copy2(out/'video.mp4',folder/'final.mp4');shutil.copy2(out/'mix-manifest.json',folder/'manifest.json')
+   folder=self.store.root/payload['plan']['relativePath']/('mix-'+job['id'][:8]);folder.mkdir(parents=True,exist_ok=True);shutil.copy2(out/'video.mp4',folder/'final.mp4');shutil.copy2(out/'mix-manifest.json',folder/'manifest.json')
+   from pipeline.clip_library import ClipLibrary
+   try:result['archive']=ClipLibrary(self.store).export_mix(payload['productKey'],job['id'],out)
+   except OSError:result['archiveWarning']='本地视频库导出失败，成片仍可下载'
    return {**result,'method':'reviewed_segments_mix','planId':payload['planId'],'videoUrl':f'/api/output/{job["id"]}/video.mp4','subtitleUrl':f'/api/output/{job["id"]}/subtitles.srt','manifestUrl':f'/api/output/{job["id"]}/mix-manifest.json','relativePath':str(folder.relative_to(self.store.root))}
+  if kind=='grok_photos':
+   from pipeline.grok_photos import execute
+   return execute(self,job,progress,cancelled)
+  if kind=='catalog_batch':
+   from pipeline.catalog_batch import execute_batch
+   return execute_batch(self,job,out,progress,cancelled)
   if kind=='reverse':return self.reverse(job,out,progress,cancelled)
   if kind=='translate':return self.translate(payload,out,progress,cancelled)
   if kind=='voiceover':
    from pipeline.workflow_speech import synthesize
    return synthesize(payload,out,progress,cancelled,self.store)
+  if kind=='dreamina_sync':
+   import hashlib,shutil
+   from PIL import Image
+   from pipeline.dreamina_bridge import sync_canvas
+   packet=payload.get('packet') or {}
+   identity=hashlib.sha256(json.dumps(packet,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+   folder=self.store.root/'dreamina-sync'/identity;folder.mkdir(parents=True,exist_ok=True)
+   def resolve_image(media_id):
+    media=self.store.media(media_id)
+    if not media['mime'].startswith('image/'):raise ValueError('即梦同步只接受我方图片')
+    source=Path(media['path'])
+    with Image.open(source) as image:
+     fmt=image.format;image.verify()
+    ext={'PNG':'png','JPEG':'jpg','WEBP':'webp','GIF':'gif'}.get(fmt)
+    if not ext:raise ValueError('即梦同步暂不支持该图片格式')
+    target=folder/(hashlib.sha256(media_id.encode()).hexdigest()+'.'+ext)
+    if not target.exists():shutil.copy2(source,target)
+    return target
+   return sync_canvas(packet,folder,resolve_image,progress,cancelled,linked=payload.get('linked') is True)
+  if kind=='script':
+   from pipeline.script_task import execute_script
+   return execute_script(payload,out,progress,cancelled,free_chat)
+  if kind=='product_rewrite':
+   from pipeline.product_rewrite import execute_rewrite
+   from pipeline.rewrite_provider import RewriteProvider
+   provider=RewriteProvider(self.store.root)
+   return execute_rewrite(payload,out,progress,cancelled,lambda prompt,cancelled:provider.chat(prompt,cancelled,payload.get('providerFingerprint')))
   if kind=='adapt':return self.adapt(payload,out,progress,cancelled)
   if kind=='refresh':return self.refresh(payload,progress,cancelled)
   if kind=='render':
@@ -79,11 +119,22 @@ class Executor:
    # Each item gets an isolated output directory, avoiding cross-job cache contamination.
    itemdir=out/f'item-{i}';itemdir.mkdir(exist_ok=True);queue=itemdir/'queue.json';queue.write_text(json.dumps({'items':[{**item,'videoId':video_id}]},ensure_ascii=False),encoding='utf-8')
    args=[sys.executable,'-m','pipeline.workflow_reverse_item','--queue',str(queue),'--output',str(itemdir)]
+   if job['kind']=='catalog_batch':args.append('--dispatch-only')
+   if job.get('metered_once') and job['kind']=='catalog_batch' and len(items)==1:args.append('--metered-once')
    with (itemdir/'log.txt').open('w',encoding='utf-8') as log:
     proc=subprocess.Popen(args,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,env={**os.environ,'PYTHONIOENCODING':'utf-8'},creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    last_stage=''
     while proc.poll() is None:
+     if job['kind']=='catalog_batch':
+      phase=('已发送，正在接收即梦分镜' if (itemdir/'response.txt').exists() else
+       '已发送，等待即梦提取画面与口播' if (itemdir/'submitted.json').exists() else '正在连接即梦并核对技能与费用')
+      if phase!=last_stage:
+       progress({'phase':phase});last_stage=phase
      if cancelled():proc.terminate();proc.wait();raise Cancelled('已取消，已经完成的结果保留')
      time.sleep(.25)
+   if job['kind']=='catalog_batch' and (itemdir/'submitted.json').is_file():
+    from pipeline.workflow_jobs import AwaitingReply
+    raise AwaitingReply('已发送，后台将自动取回原会话')
    file=itemdir/f'{video_id}.json';row={**item,'videoId':video_id,'ok':False}
    if file.exists():
     data=json.loads(file.read_text(encoding='utf-8'));row.update(ok=bool(data.get('analysis')),analysis=data.get('analysis'),error=data.get('failed_reason',''),needs_attention=data.get('needs_attention',False));rawfile=itemdir/f'{video_id}.md';row['raw']=rawfile.read_text(encoding='utf-8') if rawfile.exists() else ''
@@ -91,7 +142,8 @@ class Executor:
    results.append(row);progress({'results':results,'message':f'反解{i+1}/{len(items)}','completed':i+1,'total':len(items)})
    if row.get('needs_attention') or any(t in row.get('error','') for t in ['免费','登录','积分','验证码']):raise NeedsAttention(row['error'])
   valid=[{'video_id':r['videoId'],'video_url':r['url'],'title':r.get('title',''),'analysis':r['analysis']} for r in results if r['ok']]
-  if not valid:raise ValueError('没有成功反解的视频；逐条错误保留在任务记录中')
+  if not valid:raise ValueError(next((r['error'][:260] for r in results if r.get('error')), '没有成功反解的视频，请检查视频链接'))
+  if job['kind']=='catalog_batch':return {'results':results}
   if valid:
    batch=rw.build_batch(valid,job['payload'].get('product',''));rw.write_excel(batch,out/'analysis.xlsx')
   return {'results':results,'excelUrl':f'/api/output/{job["id"]}/analysis.xlsx' if valid else None}

@@ -1,5 +1,7 @@
+import {captureLibraryOwner} from './library-ownership.mjs';
+import {ownProductSnapshot} from './reverse-history.mjs?v=20261210-history-1';
 import {clone} from './domain.mjs?v=20261209-duration-1';
-export {extractAnalysisJson,extractAnalysisResult} from './reverse-json.mjs?v=20261210-json-1';
+export {extractAnalysisJson,extractAnalysisResult} from './reverse-json.mjs?v=20261211-quote-compat-1';
 export function batchFromResults(results){return {kind:'meiying_reverse_batch',schema:'three-frequency-v1',videos:results.filter(r=>r?.ok&&r.analysis).map(r=>({videoId:r.videoId,url:r.url,title:r.title||'',sourceId:r.sourceId,sourceRev:r.sourceRev,productId:r.productId,raw:r.raw||'',analysis:clone(r.analysis)}))};}
 export function migrateReverseReview(state){
  if(state.reverseReviewPolicy===1)return;
@@ -42,7 +44,7 @@ export function importReverseBatch(input,batch){
   sourceIds.push(src.id);if(oldAnalysis?.importFingerprint===fingerprint)continue;
   if(oldAnalysis)state.analysisRecords[`${src.id}:v${src.rev}:a${oldAnalysis.rev}`]={...clone(oldAnalysis),sourceSnapshot:clone(src),savedAt:new Date().toISOString()};
   src.duration=duration;src.sourceKind='reverse';src.enabled=true;
-  const analysis={origin:'reverse',raw:video.raw||JSON.stringify(a,null,2),rev:(oldAnalysis?.rev||0)+1,product:a.product||src.title||'',category:a.category||src.selectedContext?.['三级品类']||'',scriptType:a.script_type||'',language:a.language||'',dna:a.dna||'',notes:a.notes||'',segments,originalStructured:clone(a),importFingerprint:fingerprint};
+  const analysis={projectSnapshot:captureLibraryOwner(state),ourProductSnapshot:ownProductSnapshot(state.product),importedAt:new Date().toISOString(),origin:'reverse',importWarnings:clone(video.importWarnings||[]),raw:video.raw||JSON.stringify(a,null,2),rev:(oldAnalysis?.rev||0)+1,product:a.product||src.title||'',category:a.category||src.selectedContext?.['三级品类']||'',scriptType:a.script_type||'',language:a.language||'',dna:a.dna||'',notes:a.notes||'',segments,originalStructured:clone(a),importFingerprint:fingerprint};
   state.analyses[src.id]=analysis;const analysisRef=`${src.id}:v${src.rev}:a${analysis.rev}`;state.analysisRecords[analysisRef]={...clone(analysis),sourceSnapshot:clone(src),savedAt:new Date().toISOString()};
   const currentKeys=new Map(segments.map(s=>[s.key,s.kind]));
   for(const old of state.library)if(old.sourceId===src.id&&old.sourceRev===src.rev&&!old.superseded&&currentKeys.get(old.segmentKey)!==old.kind){

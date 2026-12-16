@@ -3,8 +3,8 @@ import {isCanvasFullscreen,renderCanvasStudioHeader} from './canvas-studio.mjs?v
 import {syncCanvasChain,renderPorts,canvasConnections,canvasEdgeActive,canvasEdgeReviewed,curvePath,COMBO_NODE} from './canvas-ports.mjs?v=20261209-match-1';
 import {renderAssetSummary} from './asset-details.mjs?v=20261209-studio-1';
 import {assetDuration,roundSeconds} from './duration.mjs?v=20261209-duration-1';
-import {productSellingCards,sellingConnections,connectionIssues,matchProductKey} from './selling-match.mjs?v=20261209-match-1';
-import {renderSellingReview} from './selling-match-ui.mjs?v=20261209-match-1';
+import {productSellingCards,sellingConnections,connectionIssues,matchProductKey} from './selling-match.mjs?v=20261210-user-flow-1';
+import {renderSellingReview} from './selling-match-ui.mjs?v=20261210-user-flow-1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const POS_KEY='meiying_board_pos_v4_compact';
 const COLS={H:{x:16,label:'A · 钩子'},V:{x:272,label:'B · 爆款卖点解析 · 绿色'},P:{x:536,label:'B · 我方产品卖点 · 蓝色'},C:{x:800,label:'C · 收尾'}};

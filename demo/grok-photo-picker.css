@@ -1,0 +1,26 @@
+#grok-photo-picker{width:min(1200px,95vw);max-height:93vh;padding:0;border:none;border-radius:14px;color:#162539;font:14px/1.55 "Microsoft YaHei UI",sans-serif;box-shadow:0 20px 80px #132b5330}
+#grok-photo-picker[open]{display:flex;flex-direction:column}
+#grok-photo-picker::backdrop{background:#0d223977}
+#grok-photo-picker :is(header,footer,.gp-actions){display:flex;gap:12px;justify-content:space-between;align-items:center}
+#grok-photo-picker :is(header,footer){padding:14px 20px;border-block:1px solid #e5ecf5}
+#grok-photo-picker main{overflow:auto;padding:0 20px 16px}
+#grok-photo-picker header b{font-size:17px}
+#grok-photo-picker .gp-actions{justify-content:flex-start;margin:14px 0}
+#grok-photo-picker small{display:block;color:#546784;font-weight:400}
+#grok-photo-picker button{font:inherit;padding:8px 15px;border:1px solid #cedbe9;border-radius:7px;cursor:pointer;white-space:nowrap;color:#274169;background:white}
+#grok-photo-picker .gp-main{background:#223969;color:#fff}
+#grok-photo-picker button:disabled{opacity:.45;cursor:default}
+#grok-photo-picker .gp-grid{overflow:auto;max-height:47vh;border:1px solid #dae4ee;border-radius:9px}
+#grok-photo-picker table{width:100%;border-spacing:0}
+#grok-photo-picker :is(th,td){padding:8px;min-width:95px;text-align:center;border-bottom:1px solid #e6ecf3}
+#grok-photo-picker th{background:#f6f9fd;font-size:12px}
+#grok-photo-picker thead th{position:sticky;top:0;z-index:1}
+#grok-photo-picker th:first-child{min-width:180px;position:sticky;left:0;text-align:left}
+#grok-photo-picker thead th:first-child{z-index:2}
+#grok-photo-picker img{width:96px;height:89px;object-fit:contain;display:block;margin:auto}
+#grok-photo-picker article{display:flex;gap:18px;padding:12px;border-bottom:1px solid #dce4ee}
+#grok-photo-picker article img{width:160px;height:150px;flex:none;margin:0}
+#grok-photo-picker input{accent-color:#226854;width:16px;height:16px;cursor:pointer}
+#grok-photo-picker textarea{display:block;width:99%;margin:8px 0 12px}
+#grok-photo-picker [role=status]{overflow-wrap:anywhere;color:#255980}
+#grok-photo-picker [hidden]{display:none!important}

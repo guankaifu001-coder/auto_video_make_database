@@ -1,10 +1,12 @@
-import {recipeConnectionIssues} from './selling-match.mjs?v=20261209-match-1';
+import {installShotGeneration} from './shot-generation-ui.mjs?v=20261216-folder-1';
+import {assessmentRepairPrompt,checkAssessmentRepair} from './assessment-repair.mjs?v=20261211-assessment-repair-1';
+import {recipeConnectionIssues} from './selling-match.mjs?v=20261210-user-flow-1';
 import {categoryRecipes,recipeCategoryIssues} from './library-category.mjs?v=20261209-studio-1';
-import {adaptationContext,adaptationPrompt,parseAssessment,assessmentIssues,approveAssessment,reviewFingerprint,SCORE_PARTS,planPayload,canonical,mixSelectionFingerprint} from './segment-flow.mjs?v=20261209-match-1';
-import {referenceInputIssues,refreshRecipeInputs,matchReturnedFile,productionNext,selectedClip} from './operator-flow.mjs?v=20261209-duration-1';
-import {request,upload,base,submit} from './workflow-ui.mjs?v=20261209-operator-1';
+import {adaptationContext,adaptationPrompt,parseAssessment,assessmentIssues,approveAssessment,reviewFingerprint,SCORE_PARTS,planPayload,canonical,mixSelectionFingerprint} from './segment-flow.mjs?v=20261211-assessment-repair-1';
+import {referenceInputIssues,refreshRecipeInputs,matchReturnedFile,productionNext,selectedClip,clipTrimIssue} from './operator-flow.mjs?v=20261210-user-flow-1';
+import {request,upload,base,submit,saveCurrentSolution} from './workflow-ui.mjs?v=20261216-folder-1';
 import {storeFile,loadFile,removeStoredFile} from './storage.mjs?v=20261209-operator-1';
-export {renderAssessment,renderProduction} from './production-views.mjs?v=20261209-matching-1';
+export {renderAssessment,renderProduction} from './production-views.mjs?v=20261216-folder-1';
 let h,importTimer,batchBusy=false;
 const state=()=>h.getState(),active=()=>h.active();
 function context(){if(!active())throw Error('请先选择参考组合');return adaptationContext(active(),state().product);}
@@ -21,7 +23,7 @@ function readyPlan(){const {r,c}=currentValid();if(!r.segmentPlan||canonical(r.s
 function invalidate(a,row){if(row)row.reviewed=false;else a.rows.forEach(x=>x.reviewed=false);a.approved=false;const r=active();r.mixContinuity=false;const box=document.querySelector('[data-prod-review-all]');if(box)box.checked=false;const status=document.querySelector('.production-state');if(status){status.textContent='有内容修改，需重新确认';status.classList.remove('ok');}}
 async function reloadPlan(r=active()){if(!r?.segmentPlan)throw Error('先确认剧本，系统将自动准备片段');r.segmentPlan=(await request('/api/segment-plans/'+r.segmentPlan.id)).plan;}
 async function registerPlan(){const {r,c}=currentValid();if(r.segmentPlan&&canonical(r.segmentPlan.context)===canonical(c)&&r.planFingerprint===reviewFingerprint(r.assessment))return r.segmentPlan;
- const health=await request('/api/health');if(health.durationPolicy!=='from-reviewed-segments')throw Error('后台仍在运行旧版，请先重启工作台后台服务，再刷新页面；已有剧本和视频保留。');
+ const health=await request('/api/health');if(health.durationPolicy!=='from-reviewed-segments'||health.workerProtocol!==4)throw Error('后台仍在运行旧版，请先重启工作台后台服务，再刷新页面；已有剧本和视频保留。');
  const fingerprint=reviewFingerprint(r.assessment),payload=planPayload(r.assessment,c);const plan=(await request('/api/segment-plans',{method:'POST',body:JSON.stringify(payload)})).plan;
  if(active()?.id!==r.id||canonical(context())!==canonical(c)||reviewFingerprint(r.assessment)!==fingerprint)throw Error('准备片段时内容发生变化，已保留归档，请重新确认当前稿');
  const changed=r.segmentPlan?.id!==plan.id;r.segmentPlan=plan;r.planFingerprint=fingerprint;if(changed){r.mixOrder=plan.segments.map(x=>x.id);r.mixContinuity=false;r.productionFocus=productionNext(plan,r.mixSelection||{}).segmentId;}h.persist();return plan;
@@ -30,7 +32,7 @@ function preserveAssessment(r){if(r.assessment){r.assessmentHistory||=[];r.asses
 function importAssessment(raw,{quiet=false}={}){const r=active();if(!r)return false;
  try{const errors=intake();if(errors.length)throw Error(errors[0]);const c=context();if(r.productionRequest&&canonical(r.productionRequest)!==canonical(c))throw Error('商品或组合已改变，请重新复制当前评估任务');if(raw===r.lastParsedAssessmentRaw)return true;
  const a=parseAssessment(raw,c);preserveAssessment(r);r.productionPaste=raw;r.assessment=a;r.lastParsedAssessmentRaw=raw;r.productionImportError='';r.mixContinuity=false;refresh();h.toast('已自动回填适配结果，请审阅内容');return true;
- }catch(e){r.productionImportError=e.message;h.persist();const msg=document.querySelector('[data-prod-import-message]');if(msg)msg.textContent=e.message+' 原稿已保留；可继续粘贴或重新取得完整返回。';if(!quiet)h.toast(e.message);return false;}
+ }catch(e){r.productionImportError=e.message;h.persist();const msg=document.querySelector('[data-prod-import-message]');if(msg)msg.textContent=e.message+' 原稿已保留。';const repair=document.querySelector('.assessment-format-repair');if(repair)repair.hidden=false;if(!quiet)h.toast(e.message);return false;}
 }
 function download(name,body,type='application/json'){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function openJimeng(){window.open('https://jimeng.jianying.com/ai-tool/generate','_blank','noopener');}
@@ -48,9 +50,10 @@ async function uploadBatch(){if(batchBusy)throw Error('正在回传，请稍候'
  }finally{batchBusy=false;}
 }
 function rowChanged(el,row,a){invalidate(a,row);const root=el.closest('[data-row]');const box=root?.querySelector('[data-prod-reviewed]');if(box)box.checked=false;const text=root?.querySelector('[data-row-copy]'),visual=root?.querySelector('[data-row-visual]');if(text)text.textContent=row.text||'本段无口播';if(visual)visual.textContent=row.visual;const score=root?.querySelector('[data-score-total]');if(score)score.textContent=SCORE_PARTS.reduce((n,[k])=>n+(Number(row.scores[k].value)||0),0)+'/100 · 待重新确认';}
-export function installProduction(options){h=options;
+export function installProduction(options){h=options;installShotGeneration({getState:state,persist:h.persist,toast:h.toast});
  document.addEventListener('input',e=>{const el=e.target,r=active();if(!r)return;
- if(el.matches('[data-prod-paste]')){r.productionPaste=el.value;r.productionImportError='';const msg=document.querySelector('[data-prod-import-message]');if(msg)msg.textContent='';h.persist();clearTimeout(importTimer);const rid=r.id,text=el.value;if(text.trim().endsWith('}')||text.trim().endsWith('```'))importTimer=setTimeout(()=>{if(active()?.id===rid)importAssessment(text,{quiet:true});},650);return;}
+ if(el.matches('[data-assess-repair]')){r.assessmentRepairCandidate=el.value;r.assessmentRepairError='';h.persist();return;}
+ if(el.matches('[data-prod-paste]')){r.productionPaste=el.value;r.productionImportError='';const msg=document.querySelector('[data-prod-import-message]');if(msg)msg.textContent='';const repair=document.querySelector('.assessment-format-repair');if(repair)repair.hidden=true;h.persist();clearTimeout(importTimer);const rid=r.id,text=el.value;if(text.trim().endsWith('}')||text.trim().endsWith('```'))importTimer=setTimeout(()=>{if(active()?.id===rid)importAssessment(text,{quiet:true});},650);return;}
  const a=r.assessment;if(el.matches('[data-prod-style]')&&a){a.style=el.value;invalidate(a);document.querySelectorAll('[data-prod-reviewed]').forEach(x=>x.checked=false);h.persist();return;}
  if(el.matches('[data-prod-field]')&&a){const row=a.rows[Number(el.dataset.index)],field=el.dataset.prodField;if(field==='factIds')row[field]=el.value.split(/[,，\s]+/).filter(Boolean);else if(['blockers','risks'].includes(field))row[field]=el.value.split('\n').map(x=>x.trim()).filter(Boolean);else if(field.startsWith('score-'))row.scores[field.slice(6)].value=el.value===''?NaN:Number(el.value);else if(field.startsWith('reason-'))row.scores[field.slice(7)].reason=el.value;else row[field]=el.value;if(field!=='reviewNote')rowChanged(el,row,a);h.persist();}
  });
@@ -75,6 +78,9 @@ export function installProduction(options){h=options;
  if(act==='production'){if(!assessmentIssues(r?.assessment,context(),true).length)await registerPlan();h.navigate(5);return;}
  if(act==='copy-assess'||act==='copy-assess-open'){const c=prepareInputs();r.productionRequest=c;h.persist();if(act==='copy-assess-open')openJimeng();await h.copy(adaptationPrompt(c));}
  if(act==='manual'){const c=prepareInputs();preserveAssessment(r);r.productionRequest=c;const d={requestId:c.requestId,productKey:c.productKey,productRev:c.productRev,rows:c.parts.map(p=>({assetId:p.assetId,title:p.title||p.assetId,text:'',visual:'',factIds:[],scores:Object.fromEntries(SCORE_PARTS.map(([k])=>[k,{value:0,reason:'人工待评估，请填写依据'}])),blockers:[],risks:[]}))};r.assessment=parseAssessment(JSON.stringify(d),c);r.lastParsedAssessmentRaw=null;refresh();}
+ if(act==='repair-assess-copy'){const raw=r.productionPaste||'';r.assessmentRepairOriginal=raw;r.assessmentRepairContext=context();await h.copy(assessmentRepairPrompt(raw,r.productionImportError||'JSON未通过校验',r.assessmentRepairContext));h.persist();}
+ if(act==='download-assess-original')download('适配返回-原稿-'+r.id+'.txt',r.productionPaste||'','text/plain');
+ if(act==='apply-assess-repair'){const original=r.assessmentRepairOriginal||r.productionPaste||'',candidate=r.assessmentRepairCandidate||'',c=context();try{if(r.assessmentRepairContext&&canonical(c)!==canonical(r.assessmentRepairContext))throw Error('修复期间商品或脚本已改变，请重新复制当前任务');checkAssessmentRepair(original,candidate,c);r.assessmentRepairHistory||=[];r.assessmentRepairHistory.push({original,candidate,at:new Date().toISOString()});if(!importAssessment(candidate))throw Error(r.productionImportError);h.toast('格式修正版已回填，原始错误返回已留档；仍需人工审阅');}catch(err){r.assessmentRepairError=err.message;h.persist();const msg=document.querySelector('[data-assess-repair-status]');if(msg)msg.textContent=err.message;throw err;}}
  if(act==='parse-assess')importAssessment(r.productionPaste||'');
  if(act==='approve'){const errors=intake();if(errors.length)throw Error(errors[0]);approveAssessment(r.assessment,context());h.persist();h.toast('剧本已确认，正在自动准备片段…');await registerPlan();h.navigate(5);h.toast('片段已准备好，按下一待办生成即可');}
  if(act==='register'){await registerPlan();refresh();}
@@ -85,8 +91,9 @@ export function installProduction(options){h=options;
  if(act==='focus-next'){const next=productionNext(r.segmentPlan,r.mixSelection||{});if(next.segmentId)r.productionFocus=next.segmentId;refresh();if(next.action==='mix')document.querySelector('.operator-mix')?.scrollIntoView({behavior:'smooth',block:'start'});}
  if(act==='discard-return'){const item=r.pendingClipReturns.find(x=>x.id===id);if(item?.status!=='uploading')item.status='discarded';refresh();}
  if(act==='upload-batch')await uploadBatch();
+ if(act==='save-solution'){const project=await saveCurrentSolution();h.toast('方案已保存：商品、素材、匹配、脚本与视频版本可一起恢复');return;}
  if(act==='export-final'){readyPlan();download('最终剧本-'+r.segmentPlan.id.slice(0,8)+'.json',JSON.stringify({plan:r.segmentPlan,assessment:r.assessment},null,2));}
- if(act==='review-clip'||act==='unreview-clip'){readyPlan();const note=document.querySelector(`[data-prod-clip-note="${id}"]`)?.value?.trim()||'人工确认：已播放并核对本版本的商品外观、机构动作、文案与声音，可用于当前方案。';await request('/api/clips/'+id+'/review',{method:'POST',body:JSON.stringify({reviewed:act==='review-clip',note})});await reloadPlan(r);r.mixContinuity=false;if(act==='review-clip'){const next=productionNext(r.segmentPlan,r.mixSelection||{});r.productionFocus=next.segmentId||r.productionFocus;}refresh();}
+ if(act==='review-clip'||act==='unreview-clip'){readyPlan();if(act==='review-clip'){const seg=r.segmentPlan.segments.find(s=>s.versions.some(v=>v.id===id));const clip=seg?.versions.find(v=>v.id===id),issue=clipTrimIssue(seg,clip,r.mixSelection?.[seg?.id]?.inPoint??0);if(issue)throw Error(issue);}const note=document.querySelector(`[data-prod-clip-note="${id}"]`)?.value?.trim()||'人工确认：已播放并核对本版本的商品外观、机构动作、文案与声音，可用于当前方案。';await request('/api/clips/'+id+'/review',{method:'POST',body:JSON.stringify({reviewed:act==='review-clip',note})});await reloadPlan(r);r.mixContinuity=false;if(act==='review-clip'){const next=productionNext(r.segmentPlan,r.mixSelection||{});r.productionFocus=next.segmentId||r.productionFocus;}refresh();}
  if(act==='move-up'||act==='move-down'){readyPlan();const order=r.mixOrder||r.segmentPlan.segments.map(s=>s.id),i=order.indexOf(id),j=i+(act==='move-up'?-1:1);if(i>0&&i<order.length-1&&j>0&&j<order.length-1)[order[i],order[j]]=[order[j],order[i]];r.mixOrder=order;r.mixContinuity=false;refresh();}
  if(act==='mix'){readyPlan();if(!r.mixContinuity)throw Error('先预览片段，再确认下方的衔接检查');const order=r.mixOrder||r.segmentPlan.segments.map(s=>s.id);const rows=order.map(sid=>{const seg=r.segmentPlan.segments.find(s=>s.id===sid),clip=selectedClip(seg,r.mixSelection||{}),inPoint=r.mixSelection?.[sid]?.inPoint??0;if(!clip?.reviewed)throw Error(seg.code+'需要先播放确认');if(Number(inPoint)+seg.duration>clip.metadata.duration+.04)throw Error(seg.code+'视频长度不足或裁剪越界');return {segmentId:sid,clipId:clip.id,in:Number(inPoint),duration:seg.duration};});await submit('mix',{recipeId:r.id,planId:r.segmentPlan.id,productKey:context().productKey,rows,keepAudio:!!r.mixKeepAudio,captions:!!r.mixCaptions},{auto:true});}
  if(act==='download-srt'){if(!r.mixResult?.subtitleUrl)throw Error('暂无字幕');window.open(base()+r.mixResult.subtitleUrl+'?download=1','_blank');}
